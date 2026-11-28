@@ -1,11 +1,12 @@
 
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Advanced Shop Management System</title>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Advanced Shop Management System</title>
+<style>
         /* --- Base Styles & Fonts --- */
         :root {
             --primary-color: #006400; /* Dark Green */
@@ -347,733 +348,696 @@
          }
         .urdu-font-force { font-family: 'Noto Nastaliq Urdu', serif !important; }
     </style>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
-</head>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&amp;display=swap" rel="stylesheet"/>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-    <div class="container">
-        <div class="language-toggle no-print">
-            <label for="language-switch" data-en="Language" data-ur="زبان">Language:</label>
-            <select id="language-switch">
-                <option value="en">English</option>
-                <option value="ur">Urdu (اردو)</option>
-            </select>
-        </div>
-
-        <h1 data-en="Shop Management System" data-ur="شاپ مینجمنٹ سسٹم">Shop Management System</h1>
-
-        <!-- Main Navigation -->
-        <nav class="main-nav no-print">
-            <div class="nav-tab active" data-page="dashboard-page" data-en="Dashboard" data-ur="ڈیش بورڈ">Dashboard</div>
-            <div class="nav-tab" data-page="sales-page" data-en="Sales" data-ur="فروخت">Sales</div>
-            <div class="nav-tab" data-page="purchases-page" data-en="Purchases" data-ur="خریداری">Purchases</div>
-            <div class="nav-tab" data-page="customers-page" data-en="Customers" data-ur="صارفین">Customers</div>
-            <div class="nav-tab" data-page="suppliers-page" data-en="Suppliers" data-ur="سپلائرز">Suppliers</div>
-            <div class="nav-tab" data-page="inventory-page" data-en="Inventory" data-ur="انوینٹری">Inventory</div>
-            <div class="nav-tab" data-page="reports-page" data-en="Reports" data-ur="رپورٹس">Reports</div>
-            <div class="nav-tab" data-page="settings-page" data-en="Settings" data-ur="سیٹنگز">Settings</div>
-        </nav>
-
-        <!-- Page: Dashboard -->
-        <div id="dashboard-page" class="page active">
-            <div class="section">
-                <div class="dashboard-summary">
-                    <div class="summary-card">
-                        <h4 data-en="Total Customers" data-ur="کل صارفین">Total Customers</h4>
-                        <p id="total-customers">0</p>
-                    </div>
-                    <div class="summary-card">
-                        <h4 data-en="Receivables (Lena Hai)" data-ur="واجبات (لینا ہے)">Receivables (Lena Hai)</h4>
-                        <p id="total-receivables" class="balance-negative">Rs 0.00</p>
-                    </div>
-                     <div class="summary-card">
-                        <h4 data-en="Payables (Dena Hai)" data-ur="واجب الادا (دینا ہے)">Payables (Dena Hai)</h4>
-                        <p id="total-payables" class="balance-positive">Rs 0.00</p>
-                    </div>
-                    <div class="summary-card">
-                        <h4 data-en="Low Stock Items" data-ur="کم اسٹاک آئٹمز">Low Stock Items</h4>
-                        <p id="low-stock-items" class="stock-low">0</p>
-                    </div>
-                    <div class="summary-card">
-                        <h4 data-en="Total Inventory Value" data-ur="کل انوینٹری مالیت">Total Inventory Value</h4>
-                        <p id="inventory-value">Rs 0.00</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Page: Sales -->
-        <div id="sales-page" class="page">
-            <div class="section">
-                <div class="section-header">
-                    <h2 data-en="Sales History" data-ur="فروخت کی سرگزشت">Sales History</h2>
-                    <div>
-                        <button id="add-sale-btn" class="btn btn-primary no-print" data-en="New Sale" data-ur="نئی فروخت">New Sale</button>
-                    </div>
-                </div>
-                <div style="overflow-x: auto;">
-                    <table class="data-table" id="sales-table">
-                        <thead>
-                            <tr>
-                                <th data-en="Date" data-ur="تاریخ">Date</th>
-                                <th data-en="Customer" data-ur="صارف">Customer</th>
-                                <th data-en="Amount" data-ur="رقم">Amount</th>
-                                <th data-en="Status" data-ur="حیثیت">Status</th>
-                                <th data-en="Actions" data-ur="کاروائیاں" class="no-print">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="sales-table-body"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <!-- Page: Purchases -->
-        <div id="purchases-page" class="page">
-             <div class="section">
-                <div class="section-header">
-                    <h2 data-en="Purchase History" data-ur="خریداری کی سرگزشت">Purchase History</h2>
-                    <div>
-                        <button id="add-purchase-btn" class="btn btn-primary no-print" data-en="New Purchase" data-ur="نئی خریداری">New Purchase</button>
-                    </div>
-                </div>
-                <div style="overflow-x: auto;">
-                    <table class="data-table" id="purchases-table">
-                        <thead>
-                            <tr>
-                                <th data-en="Date" data-ur="تاریخ">Date</th>
-                                <th data-en="Supplier" data-ur="سپلائر">Supplier</th>
-                                <th data-en="Amount" data-ur="رقم">Amount</th>
-                                <th data-en="Status" data-ur="حیثیت">Status</th>
-                                <th data-en="Actions" data-ur="کاروائیاں" class="no-print">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="purchases-table-body"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <!-- Page: Customers -->
-        <div id="customers-page" class="page">
-            <div id="customer-list-view">
-                <div class="section">
-                    <div class="section-header">
-                        <h2 data-en="Customers" data-ur="صارفین">Customers</h2>
-                        <div>
-                            <button id="add-customer-btn" class="btn btn-primary no-print" data-en="Add New Customer" data-ur="نیا صارف شامل کریں">Add New Customer</button>
-                        </div>
-                    </div>
-                     <div class="filter-controls no-print">
-                         <input type="text" id="customer-search" placeholder="Search Customers..." data-en-placeholder="Search Customers..." data-ur-placeholder="صارفین تلاش کریں...">
-                     </div>
-                    <div style="overflow-x: auto;">
-                        <table class="data-table" id="customer-table">
-                            <thead>
-                                <tr>
-                                    <th data-en="Name" data-ur="نام">Name</th>
-                                    <th data-en="Phone" data-ur="فون" class="hide-mobile">Phone</th>
-                                    <th data-en="Balance" data-ur="بیلنس">Balance</th>
-                                    <th data-en="Actions" data-ur="کاروائیاں" class="no-print">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="customer-table-body"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-            <div id="customer-details-view">
-                 <div class="section">
-                     <div class="section-header">
-                        <h2 id="details-customer-name">Customer Details</h2> <div>
-                            <button id="back-to-list-btn-customer" class="btn btn-secondary no-print" data-en="Back to List" data-ur="فہرست پر واپس">Back to List</button>
-                        </div>
-                     </div>
-                     <div id="customer-info"></div>
-                </div>
-                <div class="section">
-                    <div class="section-header">
-                        <h3 data-en="Transactions" data-ur="لین دین">Transactions</h3>
-                         <div class="filter-controls">
-                            <label for="customer-ledger-start-date" data-en="From:" data-ur="سے:">From:</label>
-                            <input type="date" id="customer-ledger-start-date">
-                            <label for="customer-ledger-end-date" data-en="To:" data-ur="تک:">To:</label>
-                            <input type="date" id="customer-ledger-end-date">
-                            <button id="customer-ledger-filter-btn" class="btn btn-primary btn-icon" data-en="Filter" data-ur="فلٹر کریں">Filter</button>
-                            <button id="customer-ledger-clear-filter-btn" class="btn btn-secondary btn-icon" data-en="Clear" data-ur="صاف کریں">Clear</button>
-                        </div>
-                         <div>
-                            <button id="add-manual-transaction-btn-customer" class="btn btn-primary no-print" data-en="Add Manual Transaction" data-ur="دستی لین دین شامل کریں">Add Transaction</button>
-                        </div>
-                    </div>
-                    <div style="overflow-x: auto;"> <table class="data-table" id="transaction-table-customer"></table></div>
-                    <div class="customer-balance-summary" style="text-align: right; margin-top: 15px; font-size: 1.1em; font-weight: bold;">
-                        <span data-en="Current Balance:" data-ur="موجودہ بیلنس:">Current Balance:</span> <span id="details-current-balance-customer">Rs 0.00</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Page: Suppliers -->
-        <div id="suppliers-page" class="page">
-            <div id="supplier-list-view">
-                <div class="section">
-                    <div class="section-header">
-                        <h2 data-en="Suppliers" data-ur="سپلائرز">Suppliers</h2>
-                        <div>
-                            <button id="add-supplier-btn" class="btn btn-primary no-print" data-en="Add New Supplier" data-ur="نیا سپلائر شامل کریں">Add New Supplier</button>
-                        </div>
-                    </div>
-                     <div class="filter-controls no-print">
-                         <input type="text" id="supplier-search" placeholder="Search Suppliers..." data-en-placeholder="Search Suppliers..." data-ur-placeholder="سپلائرز تلاش کریں...">
-                     </div>
-                    <div style="overflow-x: auto;">
-                        <table class="data-table" id="supplier-table">
-                            <thead>
-                                <tr>
-                                    <th data-en="Name" data-ur="نام">Name</th>
-                                    <th data-en="Phone" data-ur="فون" class="hide-mobile">Phone</th>
-                                    <th data-en="Balance" data-ur="بیلنس">Balance</th>
-                                    <th data-en="Actions" data-ur="کاروائیاں" class="no-print">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="supplier-table-body"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-            <div id="supplier-details-view">
-                 <div class="section">
-                     <div class="section-header">
-                        <h2 id="details-supplier-name">Supplier Details</h2> <div>
-                            <button id="back-to-list-btn-supplier" class="btn btn-secondary no-print" data-en="Back to List" data-ur="فہرست پر واپس">Back to List</button>
-                        </div>
-                     </div>
-                     <div id="supplier-info"></div>
-                </div>
-                <div class="section">
-                    <div class="section-header">
-                        <h3 data-en="Transactions" data-ur="لین دین">Transactions</h3>
-                         <div class="filter-controls">
-                            <label for="supplier-ledger-start-date" data-en="From:" data-ur="سے:">From:</label>
-                            <input type="date" id="supplier-ledger-start-date">
-                            <label for="supplier-ledger-end-date" data-en="To:" data-ur="تک:">To:</label>
-                            <input type="date" id="supplier-ledger-end-date">
-                            <button id="supplier-ledger-filter-btn" class="btn btn-primary btn-icon" data-en="Filter" data-ur="فلٹر کریں">Filter</button>
-                            <button id="supplier-ledger-clear-filter-btn" class="btn btn-secondary btn-icon" data-en="Clear" data-ur="صاف کریں">Clear</button>
-                        </div>
-                         <div>
-                            <button id="add-manual-transaction-btn-supplier" class="btn btn-primary no-print" data-en="Add Manual Transaction" data-ur="دستی لین دین شامل کریں">Add Transaction</button>
-                        </div>
-                    </div>
-                     <div style="overflow-x: auto;"> <table class="data-table" id="transaction-table-supplier"></table></div>
-                     <div class="supplier-balance-summary" style="text-align: right; margin-top: 15px; font-size: 1.1em; font-weight: bold;">
-                        <span data-en="Current Balance:" data-ur="موجودہ بیلنس:">Current Balance:</span> <span id="details-current-balance-supplier">Rs 0.00</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Page: Inventory -->
-        <div id="inventory-page" class="page">
-            <div class="section">
-                <div class="section-header">
-                    <h2 data-en="Product Inventory" data-ur="مصنوعات کی انوینٹری">Product Inventory</h2>
-                    <div>
-                        <button id="add-product-btn" class="btn btn-primary no-print" data-en="Add New Product" data-ur="نئی پروڈکٹ شامل کریں">Add New Product</button>
-                        <button id="adjust-stock-btn" class="btn btn-info no-print" data-en="Adjust Stock" data-ur="اسٹاک ایڈجسٹ کریں">Adjust Stock</button>
-                    </div>
-                </div>
-                 <div class="filter-controls no-print">
-                     <input type="text" id="product-search" placeholder="Search Products..." data-en-placeholder="Search Products..." data-ur-placeholder="پروڈکٹس تلاش کریں...">
-                 </div>
-                <div style="overflow-x: auto;">
-                    <table class="data-table" id="product-table">
-                        <thead>
-                            <tr>
-                                <th data-en="Product Name" data-ur="پروڈکٹ کا نام">Product Name</th>
-                                <th data-en="Category" data-ur="زمرہ">Category</th>
-                                <th data-en="SKU" data-ur="ایس کے یو">SKU</th>
-                                <th data-en="Sale Price" data-ur="فروخت کی قیمت">Sale Price</th>
-                                <th data-en="Purchase Price" data-ur="خریداری کی قیمت" class="hide-mobile">Purchase Price</th>
-                                <th data-en="Stock" data-ur="اسٹاک">Stock</th>
-                                <th data-en="Status" data-ur="حیثیت">Status</th>
-                                <th data-en="Actions" data-ur="کاروائیاں" class="no-print">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="product-table-body"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <!-- Page: Reports -->
-        <div id="reports-page" class="page">
-            <div class="section no-print">
-                <h2 data-en="Reports" data-ur="رپورٹس">Reports</h2>
-                <div class="filter-controls">
-                    <div class="form-group">
-                        <label for="report-type-select" data-en="Report Type" data-ur="رپورٹ کی قسم">Report Type</label>
-                        <select id="report-type-select">
-                            <option value="sales" data-en="Sales Report" data-ur="سیلز رپورٹ">Sales Report</option>
-                            <option value="purchases" data-en="Purchase Report" data-ur="پرچیز رپورٹ">Purchase Report</option>
-                            <option value="profit_loss" data-en="Profit & Loss Report" data-ur="نفع و نقصان کی رپورٹ">Profit & Loss Report</option>
-                            <option value="inventory" data-en="Inventory Report" data-ur="انوینٹری رپورٹ">Inventory Report</option>
-                            <option value="customer_ledger" data-en="Customer Ledger" data-ur="کسٹمر لیجر">Customer Ledger</option>
-                            <option value="supplier_ledger" data-en="Supplier Ledger" data-ur="سپلائر لیجر">Supplier Ledger</option>
-                        </select>
-                    </div>
-                     <div class="form-group">
-                        <label for="report-start-date" data-en="Start Date" data-ur="شروعاتی تاریخ">Start Date</label>
-                        <input type="date" id="report-start-date">
-                    </div>
-                     <div class="form-group">
-                        <label for="report-end-date" data-en="End Date" data-ur="اختتامی تاریخ">End Date</label>
-                        <input type="date" id="report-end-date">
-                    </div>
-                    <div class="form-group" id="report-entity-selector-div" style="display:none;">
-                        <label for="report-entity-select" data-en="Select Entity" data-ur="اینٹیٹی منتخب کریں">Select Entity</label>
-                        <select id="report-entity-select"></select>
-                    </div>
-                </div>
-                <div>
-                     <button id="generate-report-btn" class="btn btn-primary" data-en="Generate Report" data-ur="رپورٹ بنائیں">Generate Report</button>
-                     <button id="print-report-btn" class="btn btn-secondary" data-en="Print / PDF" data-ur="پرنٹ / پی ڈی ایف" disabled>Print / PDF</button>
-                     <button id="export-csv-btn" class="btn btn-success" data-en="Export to Excel (CSV)" data-ur="ایکسل میں ایکسپورٹ" disabled>Export to Excel (CSV)</button>
-                </div>
-            </div>
-            <div id="report-output">
-                <p data-en="Select a report type and date range, then click 'Generate Report'." data-ur="رپورٹ کی قسم اور تاریخ کی حد منتخب کریں، پھر 'رپورٹ بنائیں' پر کلک کریں۔">Select a report type and date range, then click 'Generate Report'.</p>
-            </div>
-        </div>
-
-        <!-- Page: Settings -->
-        <div id="settings-page" class="page">
-            <div class="section">
-                <h2 data-en="Settings" data-ur="سیٹنگز">Settings</h2>
-                <form id="settings-form">
-                    <div class="form-group">
-                        <label for="shop-name" data-en="Shop Name" data-ur="دکان کا نام">Shop Name</label>
-                        <input type="text" id="shop-name" class="ledger-input">
-                    </div>
-                    <div class="form-group">
-                        <label for="shop-phone" data-en="Shop Phone" data-ur="دکان کا فون">Shop Phone</label>
-                        <input type="tel" id="shop-phone" class="ledger-input">
-                    </div>
-                    <div class="form-group">
-                        <label for="shop-address" data-en="Shop Address" data-ur="دکان کا پتہ">Shop Address</label>
-                        <textarea id="shop-address" class="ledger-textarea"></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary" data-en="Save Settings" data-ur="سیٹنگز محفوظ کریں">Save Settings</button>
-                </form>
-            </div>
-             <div id="backup-restore-section" class="section no-print">
-                <h3 data-en="Backup & Restore" data-ur="بیک اپ اور بحال کریں">Backup & Restore</h3>
-                <button id="backup-btn" class="btn btn-secondary" data-en="Backup Data (JSON)" data-ur="ڈیٹا بیک اپ (JSON)">Backup Data (JSON)</button>
-                <label for="restore-file" class="btn btn-warning" data-en="Restore Data (JSON)" data-ur="ڈیٹا بحال کریں (JSON)">Restore Data (JSON)</label>
-                <input type="file" id="restore-file" accept=".json" style="display: none;">
-            </div>
-             <div class="section no-print">
-                 <h3 data-en="Data Import/Export" data-ur="ڈیٹا درآمد/برآمد">Data Import/Export</h3>
-                 <button id="export-customers-btn" class="btn btn-info" data-en="Export Customers" data-ur="صارفین برآمد کریں">Export Customers</button>
-                 <button id="export-products-btn" class="btn btn-info" data-en="Export Products" data-ur="مصنوعات برآمد کریں">Export Products</button>
-                 <button id="export-transactions-btn" class="btn btn-info" data-en="Export All Transactions" data-ur="تمام لین دین برآمد کریں">Export All Transactions</button>
-             </div>
-        </div>
-
-
-        <!-- Printable Report Area -->
-        <div id="printable-report-content" style="display: none;">
-            <h2 id="printable-report-title"></h2>
-            <h3 id="printable-report-period"></h3>
-            <div id="printable-report-table"></div>
-            <div id="printable-report-summary" style="margin-top: 20px; text-align: right; font-weight: bold; font-size: 1.1em;"></div>
-        </div>
-
-        <!-- Printable Bill/Invoice Area -->
-        <div id="printable-bill-invoice" class="printable-bill-invoice" style="display: none;">
-            <div class="shop-info">
-                <h2 id="print-shop-name">Your Shop Name</h2>
-                <p id="print-shop-phone">Phone: N/A</p>
-                <p id="print-shop-address">Address: N/A</p>
-            </div>
-            <h3 id="print-bill-type">Sale Invoice</h3>
-            <div class="header-info">
-                <div id="print-entity-info"></div>
-                <div id="print-transaction-info"></div>
-            </div>
-            <table class="item-table">
-                <thead><tr><th>#</th><th data-en="Product" data-ur="پروڈکٹ">Product</th><th data-en="Qty" data-ur="مقدار">Qty</th><th data-en="Unit Price" data-ur="فی یونٹ قیمت">Unit Price</th><th data-en="Item Total" data-ur="آئٹم کل">Item Total</th></tr></thead>
-                <tbody id="print-item-details"></tbody>
-            </table>
-            <div class="totals">
-                <p><span data-en="Grand Total:" data-ur="کل رقم:">Grand Total:</span> <span id="print-grand-total">Rs 0.00</span></p>
-                <p id="print-amount-paid-line"><span data-en="Amount Paid:" data-ur="ادا شدہ رقم:">Amount Paid:</span> <span id="print-amount-paid">Rs 0.00</span></p>
-                <p id="print-balance-due-line"><span data-en="Balance Due:" data-ur="بقایا رقم:">Balance Due:</span> <span id="print-balance-due">Rs 0.00</span></p>
-            </div>
-            <div class="footer-notes">
-                <p data-en="Thank you for your business!" data-ur="آپ کے کاروبار کا شکریہ!">Thank you for your business!</p>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- MODALS -->
-    <!-- Customer Form Modal -->
-    <div id="customer-form-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('customer-form-modal')">&times;</span>
-            <h3 id="customer-modal-title">Add New Customer</h3>
-            <form id="customer-form">
-                <input type="hidden" id="customer-id">
-                <div class="form-group">
-                    <label for="customer-name" data-en="Name" data-ur="نام">Name</label>
-                    <input type="text" id="customer-name" class="ledger-input" required>
-                </div>
-                <div class="form-group">
-                    <label for="customer-phone" data-en="Phone (Optional)" data-ur="فون (اختیاری)">Phone</label>
-                    <input type="tel" id="customer-phone" class="ledger-input">
-                </div>
-                <div class="form-group">
-                    <label for="customer-address" data-en="Address (Optional)" data-ur="پتہ (اختیاری)">Address</label>
-                    <textarea id="customer-address" class="ledger-textarea"></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" data-en="Save Customer" data-ur="صارف محفوظ کریں">Save Customer</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Supplier Form Modal -->
-    <div id="supplier-form-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('supplier-form-modal')">&times;</span>
-            <h3 id="supplier-modal-title">Add New Supplier</h3>
-            <form id="supplier-form">
-                <input type="hidden" id="supplier-id">
-                <div class="form-group">
-                    <label for="supplier-name" data-en="Name" data-ur="نام">Name</label>
-                    <input type="text" id="supplier-name" class="ledger-input" required>
-                </div>
-                <div class="form-group">
-                    <label for="supplier-phone" data-en="Phone (Optional)" data-ur="فون (اختیاری)">Phone</label>
-                    <input type="tel" id="supplier-phone" class="ledger-input">
-                </div>
-                <div class="form-group">
-                    <label for="supplier-address" data-en="Address (Optional)" data-ur="پتہ (اختیاری)">Address</label>
-                    <textarea id="supplier-address" class="ledger-textarea"></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" data-en="Save Supplier" data-ur="سپلائر محفوظ کریں">Save Supplier</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Product Form Modal -->
-    <div id="product-form-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('product-form-modal')">&times;</span>
-            <h3 id="product-modal-title">Add New Product</h3>
-            <form id="product-form">
-                <input type="hidden" id="product-id">
-                <div class="form-group">
-                    <label for="product-name" data-en="Product Name" data-ur="پروڈکٹ کا نام">Product Name</label>
-                    <input type="text" id="product-name" class="ledger-input" required>
-                </div>
-                <div class="form-group">
-                    <label for="product-category" data-en="Category (Optional)" data-ur="زمرہ (اختیاری)">Category</label>
-                    <input type="text" id="product-category" class="ledger-input">
-                </div>
-                <div class="form-group">
-                    <label for="product-sku" data-en="SKU / Barcode (Optional)" data-ur="ایس کے یو / بار کوڈ (اختیاری)">SKU / Barcode</label>
-                    <input type="text" id="product-sku" class="ledger-input">
-                </div>
-                <div class="form-group">
-                    <label for="product-sale-price" data-en="Sale Price (Rs)" data-ur="فروخت کی قیمت (روپے)">Sale Price</label>
-                    <input type="number" id="product-sale-price" class="ledger-input" step="0.01" min="0" required>
-                </div>
-                 <div class="form-group">
-                    <label for="product-purchase-price" data-en="Purchase Price (Rs)" data-ur="خریداری کی قیمت (روپے)">Purchase Price</label>
-                    <input type="number" id="product-purchase-price" class="ledger-input" step="0.01" min="0" required>
-                </div>
-                <div class="form-group">
-                    <label for="product-quantity" data-en="Initial Stock Quantity" data-ur="ابتدائی اسٹاک مقدار">Initial Stock Quantity</label>
-                    <input type="number" id="product-quantity" class="ledger-input" step="1" min="0" required>
-                </div>
-                <div class="form-group">
-                    <label for="product-low-stock" data-en="Low Stock Alert Level" data-ur="کم اسٹاک الرٹ لیول">Low Stock Alert Level</label>
-                    <input type="number" id="product-low-stock" class="ledger-input" step="1" min="0" value="5">
-                </div>
-                <button type="submit" class="btn btn-primary" data-en="Save Product" data-ur="پروڈکٹ محفوظ کریں">Save Product</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Stock Adjustment Modal -->
-    <div id="stock-adjustment-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('stock-adjustment-modal')">&times;</span>
-            <h3 data-en="Adjust Stock for" data-ur="اسٹاک ایڈجسٹ کریں">Adjust Stock for <span id="adj-product-name"></span></h3>
-            <form id="stock-adjustment-form">
-                <input type="hidden" id="adj-product-id">
-                <div class="form-group">
-                    <label for="adj-current-stock" data-en="Current Stock" data-ur="موجودہ اسٹاک">Current Stock</label>
-                    <input type="number" id="adj-current-stock" class="ledger-input" disabled>
-                </div>
-                <div class="form-group">
-                    <label for="adj-type" data-en="Adjustment Type" data-ur="ایڈجسٹمنٹ کی قسم">Adjustment Type</label>
-                    <select id="adj-type" class="ledger-select">
-                        <option value="add" data-en="Add Stock" data-ur="اسٹاک شامل کریں">Add Stock</option>
-                        <option value="deduct" data-en="Deduct Stock" data-ur="اسٹاک کم کریں">Deduct Stock</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="adj-quantity" data-en="Quantity to Adjust" data-ur="ایڈجسٹ کرنے کی مقدار">Quantity to Adjust</label>
-                    <input type="number" id="adj-quantity" class="ledger-input" min="1" required>
-                </div>
-                <div class="form-group">
-                    <label for="adj-reason" data-en="Reason (e.g., Damage, Theft)" data-ur="وجہ (مثلاً، نقصان، چوری)">Reason</label>
-                    <textarea id="adj-reason" class="ledger-textarea" required></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" data-en="Apply Adjustment" data-ur="ایڈجسٹمنٹ لاگو کریں">Apply Adjustment</button>
-            </form>
-        </div>
-    </div>
-
-
-    <!-- Manual Transaction Modal -->
-    <div id="transaction-form-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('transaction-form-modal')">&times;</span>
-            <h3><span data-en="Add Manual Transaction for" data-ur="کے لیے دستی لین دین شامل کریں"></span> <span id="transaction-modal-entity-name"></span></h3>
-            <form id="transaction-form">
-                <input type="hidden" id="transaction-id"> <!-- For editing manual transactions -->
-                <input type="hidden" id="transaction-entity-id">
-                <input type="hidden" id="transaction-entity-type">
-                <div class="form-group">
-                    <label for="transaction-date" data-en="Date" data-ur="تاریخ">Date</label>
-                    <input type="date" id="transaction-date" class="ledger-input" required>
-                </div>
-                <div class="form-group">
-                    <label for="transaction-type" data-en="Transaction Type" data-ur="لین دین کی قسم">Transaction Type</label>
-                    <select id="transaction-type" class="ledger-select" required>
-                        <option value="debit" data-en="Debit (Payment Made / Sale)" data-ur="ڈیبٹ (ادائیگی کی / فروخت)">Debit (Payment Made / Sale)</option>
-                        <option value="credit" data-en="Credit (Payment Received)" data-ur="کریڈٹ (ادائیگی وصول کی)">Credit (Payment Received)</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="transaction-amount" data-en="Amount (Rs)" data-ur="رقم (روپے)">Amount (Rs)</label>
-                    <input type="number" id="transaction-amount" class="ledger-input" step="0.01" min="0.01" required>
-                </div>
-                 <div class="form-group">
-                    <label for="transaction-description" data-en="Description" data-ur="تفصیل">Description</label>
-                    <textarea id="transaction-description" class="ledger-textarea" required></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" data-en="Save Transaction" data-ur="لین دین محفوظ کریں">Save Transaction</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Sale Form Modal -->
-    <div id="sale-form-modal" class="modal">
-        <div class="modal-content modal-lg">
-            <span class="modal-close" onclick="closeModal('sale-form-modal')">&times;</span>
-            <h3 data-en="New Sale / Invoice" data-ur="نئی فروخت / انوائس">New Sale / Invoice</h3>
-            <form id="sale-form">
-                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                    <div class="form-group" style="flex: 1;">
-                        <label for="sale-customer" data-en="Customer (Optional)" data-ur="صارف (اختیاری)">Customer</label>
-                        <select id="sale-customer" class="ledger-select"></select>
-                    </div>
-                    <div class="form-group" style="flex: 1;">
-                        <label for="sale-date" data-en="Date" data-ur="تاریخ">Date</label>
-                        <input type="date" id="sale-date" class="ledger-input" required>
-                    </div>
-                </div>
-
-                <div class="section">
-                    <h4 data-en="Add Products" data-ur="مصنوعات شامل کریں">Add Products</h4>
-                    <div class="item-entry-form">
-                         <div class="form-group">
-                            <label for="sale-product-select" data-en="Product" data-ur="پروڈکٹ">Product</label>
-                            <select id="sale-product-select" class="ledger-select"></select>
-                        </div>
-                        <div class="form-group">
-                            <label for="sale-item-qty" data-en="Quantity" data-ur="مقدار">Quantity</label>
-                            <input type="number" id="sale-item-qty" class="ledger-input" min="1" value="1">
-                        </div>
-                        <button type="button" id="add-sale-item-btn" class="btn btn-primary" data-en="Add Item" data-ur="آئٹم شامل کریں">Add Item</button>
-                    </div>
-                    <table class="data-table">
-                        <thead><tr><th data-en="Product" data-ur="پروڈکٹ">Product</th><th data-en="Qty" data-ur="مقدار">Qty</th><th data-en="Price" data-ur="قیمت">Price</th><th data-en="Total" data-ur="کل">Total</th><th></th></tr></thead>
-                        <tbody id="sale-items-table-body"></tbody>
-                    </table>
-                </div>
-
-                <div class="invoice-totals">
-                    <span data-en="Total Amount:" data-ur="کل رقم:">Total Amount:</span> <span id="sale-total-amount">Rs 0.00</span>
-                </div>
-
-                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                    <div class="form-group" style="flex: 1;">
-                        <label for="sale-payment-status" data-en="Payment Status" data-ur="ادائیگی کی حیثیت">Payment Status</label>
-                        <select id="sale-payment-status" class="ledger-select" required>
-                            <option value="paid" data-en="Paid (Cash Sale)" data-ur="ادا شدہ (نقد فروخت)">Paid (Cash Sale)</option>
-                            <option value="credit" data-en="Credit (Add to Khata)" data-ur="ادھار (کھاتہ میں شامل کریں)">Credit (Add to Khata)</option>
-                            <option value="partially_paid" data-en="Partially Paid" data-ur="جزوی طور پر ادا شدہ">Partially Paid</option>
-                        </select>
-                    </div>
-                    <div class="form-group" id="sale-amount-paid-div" style="flex: 1; display: none;">
-                        <label for="sale-amount-paid" data-en="Amount Paid" data-ur="ادا شدہ رقم">Amount Paid</label>
-                        <input type="number" id="sale-amount-paid" class="ledger-input" min="0" step="0.01">
-                    </div>
-                </div>
-                <button type="submit" class="btn btn-success" data-en="Complete Sale" data-ur="فروخت مکمل کریں">Complete Sale</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Purchase Form Modal -->
-    <div id="purchase-form-modal" class="modal">
-         <div class="modal-content modal-lg">
-            <span class="modal-close" onclick="closeModal('purchase-form-modal')">&times;</span>
-            <h3 data-en="New Purchase" data-ur="نئی خریداری">New Purchase</h3>
-            <form id="purchase-form">
-                 <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                    <div class="form-group" style="flex: 1;">
-                        <label for="purchase-supplier" data-en="Supplier" data-ur="سپلائر">Supplier</label>
-                        <select id="purchase-supplier" class="ledger-select" required></select>
-                    </div>
-                    <div class="form-group" style="flex: 1;">
-                        <label for="purchase-date" data-en="Date" data-ur="تاریخ">Date</label>
-                        <input type="date" id="purchase-date" class="ledger-input" required>
-                    </div>
-                </div>
-
-                <div class="section">
-                    <h4 data-en="Add Products" data-ur="مصنوعات شامل کریں">Add Products</h4>
-                     <div class="item-entry-form">
-                         <div class="form-group">
-                            <label for="purchase-product-select" data-en="Product" data-ur="پروڈکٹ">Product</label>
-                            <select id="purchase-product-select" class="ledger-select"></select>
-                        </div>
-                        <div class="form-group">
-                            <label for="purchase-item-qty" data-en="Quantity" data-ur="مقدار">Quantity</label>
-                            <input type="number" id="purchase-item-qty" class="ledger-input" min="1" value="1">
-                        </div>
-                        <div class="form-group">
-                            <label for="purchase-item-price" data-en="Unit Price" data-ur="فی یونٹ قیمت">Unit Price</label>
-                            <input type="number" id="purchase-item-price" class="ledger-input" min="0" step="0.01">
-                        </div>
-                        <button type="button" id="add-purchase-item-btn" class="btn btn-primary" data-en="Add Item" data-ur="آئٹم شامل کریں">Add Item</button>
-                    </div>
-                     <table class="data-table">
-                        <thead><tr><th data-en="Product" data-ur="پروڈکٹ">Product</th><th data-en="Qty" data-ur="مقدار">Qty</th><th data-en="Price" data-ur="قیمت">Price</th><th data-en="Total" data-ur="کل">Total</th><th></th></tr></thead>
-                        <tbody id="purchase-items-table-body"></tbody>
-                    </table>
-                </div>
-
-                 <div class="invoice-totals">
-                    <span data-en="Total Amount:" data-ur="کل رقم:">Total Amount:</span> <span id="purchase-total-amount">Rs 0.00</span>
-                </div>
-
-                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                    <div class="form-group" style="flex: 1;">
-                        <label for="purchase-payment-status" data-en="Payment Status" data-ur="ادائیگی کی حیثیت">Payment Status</label>
-                        <select id="purchase-payment-status" class="ledger-select" required>
-                            <option value="paid" data-en="Paid" data-ur="ادا شدہ">Paid</option>
-                            <option value="credit" data-en="Credit (Add to Khata)" data-ur="ادھار (کھاتہ میں شامل کریں)">Credit (Add to Khata)</option>
-                             <option value="partially_paid" data-en="Partially Paid" data-ur="جزوی طور پر ادا شدہ">Partially Paid</option>
-                        </select>
-                    </div>
-                    <div class="form-group" id="purchase-amount-paid-div" style="flex: 1; display: none;">
-                        <label for="purchase-amount-paid" data-en="Amount Paid" data-ur="ادا شدہ رقم">Amount Paid</label>
-                        <input type="number" id="purchase-amount-paid" class="ledger-input" min="0" step="0.01">
-                    </div>
-                </div>
-                <button type="submit" class="btn btn-success" data-en="Complete Purchase" data-ur="خریداری مکمل کریں">Complete Purchase</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Sale/Purchase Details Modal (Generic) -->
-    <div id="transaction-details-modal" class="modal">
-        <div class="modal-content modal-lg">
-            <span class="modal-close" onclick="closeModal('transaction-details-modal')">&times;</span>
-            <h3 id="transaction-details-title">Sale Details</h3>
-            <div id="transaction-details-content">
-                <p><strong><span data-en="Date:" data-ur="تاریخ:">Date:</span></strong> <span id="detail-date"></span></p>
-                <p><strong><span data-en="Associated Entity:" data-ur="متعلقہ اینٹیٹی:">Associated Entity:</span></strong> <span id="detail-entity"></span></p>
-                <p><strong><span data-en="Total Amount:" data-ur="کل رقم:">Total Amount:</span></strong> <span id="detail-total-amount"></span></p>
-                <p><strong><span data-en="Payment Status:" data-ur="ادائیگی کی حیثیت:">Payment Status:</span></strong> <span id="detail-payment-status"></span></p>
-                <p id="detail-amount-paid-row" style="display: none;"><strong><span data-en="Amount Paid:" data-ur="ادا شدہ رقم:">Amount Paid:</span></strong> <span id="detail-amount-paid"></span></p>
-
-                <h4 style="margin-top: 20px;" data-en="Items" data-ur="آئٹمز">Items</h4>
-                <div style="overflow-x: auto;">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th data-en="Product" data-ur="پروڈکٹ">Product</th>
-                                <th data-en="Quantity" data-ur="مقدار">Quantity</th>
-                                <th data-en="Unit Price" data-ur="فی یونٹ قیمت">Unit Price</th>
-                                <th data-en="Item Total" data-ur="آئٹم کل">Item Total</th>
-                            </tr>
-                        </thead>
-                        <tbody id="detail-items-table-body"></tbody>
-                    </table>
-                </div>
-            </div>
-            <div style="text-align: right; margin-top: 20px;">
-                <button id="print-bill-btn" class="btn btn-info no-print" data-en="Print Bill" data-ur="بل پرنٹ کریں">Print Bill</button>
-                <button id="delete-sale-purchase-btn" class="btn btn-danger no-print" data-en="Delete Transaction" data-ur="لین دین حذف کریں">Delete Transaction</button>
-                <button id="process-return-btn" class="btn btn-warning no-print" data-en="Process Return" data-ur="واپسی پروسیس کریں" style="display: none;">Process Return</button>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- Return/Refund Modal -->
-    <div id="return-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('return-modal')">&times;</span>
-            <h3 id="return-modal-title">Process Return</h3>
-            <p><span data-en="Transaction ID:" data-ur="لین دین ID:">Transaction ID:</span> <span id="return-transaction-id"></span></p>
-            <p><span data-en="Customer/Supplier:" data-ur="صارف/سپلائر:">Customer/Supplier:</span> <span id="return-entity-name"></span></p>
-            <p><span data-en="Original Amount:" data-ur="اصل رقم:">Original Amount:</span> <span id="return-original-amount"></span></p>
-
-            <h4 data-en="Items to Return" data-ur="واپس کرنے کے آئٹمز">Items to Return</h4>
-            <table class="data-table">
-                <thead><tr><th data-en="Product" data-ur="پروڈکٹ">Product</th><th data-en="Max Qty" data-ur="زیادہ سے زیادہ مقدار">Max Qty</th><th data-en="Return Qty" data-ur="واپس کی مقدار">Return Qty</th><th data-en="Price" data-ur="قیمت">Price</th></tr></thead>
-                <tbody id="return-items-table-body"></tbody>
-            </table>
-
-            <div class="form-group" style="margin-top: 15px;">
-                <label for="return-refund-amount" data-en="Refund/Credit Amount" data-ur="رقم کی واپسی/کریڈٹ">Refund/Credit Amount</label>
-                <input type="number" id="return-refund-amount" class="ledger-input" step="0.01" min="0" readonly>
-            </div>
-            <div class="form-group">
-                <label for="return-notes" data-en="Return Notes (Optional)" data-ur="واپسی کے نوٹس (اختیاری)">Return Notes</label>
-                <textarea id="return-notes" class="ledger-textarea"></textarea>
-            </div>
-            <button type="button" id="confirm-return-btn" class="btn btn-success" data-en="Confirm Return" data-ur="واپسی کی تصدیق کریں">Confirm Return</button>
-        </div>
-    </div>
-
-    <!-- Alert Modal -->
-    <div id="alert-modal" class="modal">
-        <div class="modal-content">
-             <span class="modal-close" onclick="closeModal('alert-modal')">&times;</span>
-             <h4 id="alert-title">Alert</h4>
-             <p id="alert-message" style="margin: 15px 0;"></p>
-             <div id="alert-buttons" style="text-align: right;">
-                 <button id="alert-ok-btn" class="btn btn-primary" onclick="closeModal('alert-modal')">OK</button>
-                 <button id="alert-confirm-btn" class="btn btn-danger" style="display: none;">Confirm</button>
-                 <button id="alert-cancel-btn" class="btn btn-secondary" style="display: none;" onclick="closeModal('alert-modal')">Cancel</button>
-             </div>
-        </div>
-    </div>
-
-
-    <script>
+<div class="container">
+<div class="language-toggle no-print">
+<label data-en="Language" data-ur="10101910" for="language-switch">Language:</label>
+<select id="language-switch">
+<option value="en">English</option>
+<option value="ur">Urdu (19191712)</option>
+</select>
+</div>
+<h1 data-en="Shop Management System" data-ur="121916 19141014191011 11111119">Shop Management System</h1>
+<!-- Main Navigation -->
+<nav class="main-nav no-print">
+<div class="nav-tab active" data-en="Dashboard" data-page="dashboard-page" data-ur="161412 10121916">Dashboard</div>
+<div class="nav-tab" data-en="Sales" data-page="sales-page" data-ur="1519121612">Sales</div>
+<div class="nav-tab" data-en="Purchases" data-page="purchases-page" data-ur="16191417191914">Purchases</div>
+<div class="nav-tab" data-en="Customers" data-page="customers-page" data-ur="131919151410">Customers</div>
+<div class="nav-tab" data-en="Suppliers" data-page="suppliers-page" data-ur="11161819181910">Suppliers</div>
+<div class="nav-tab" data-en="Inventory" data-page="inventory-page" data-ur="1910121410111914">Inventory</div>
+<div class="nav-tab" data-en="Reports" data-page="reports-page" data-ur="191612191111">Reports</div>
+<div class="nav-tab" data-en="Settings" data-page="settings-page" data-ur="111411101510">Settings</div>
+</nav>
+<!-- Page: Dashboard -->
+<div class="page active" id="dashboard-page">
+<div class="section">
+<div class="dashboard-summary">
+<div class="summary-card">
+<h4 data-en="Total Customers" data-ur="1918 131919151410">Total Customers</h4>
+<p id="total-customers">0</p>
+</div>
+<div class="summary-card">
+<h4 data-en="Receivables (Lena Hai)" data-ur="121914101912 (18141019 1310)">Receivables (Lena Hai)</h4>
+<p class="balance-negative" id="total-receivables">Rs 0.00</p>
+</div>
+<div class="summary-card">
+<h4 data-en="Payables (Dena Hai)" data-ur="12191410 1918191719 (17141019 1310)">Payables (Dena Hai)</h4>
+<p class="balance-positive" id="total-payables">Rs 0.00</p>
+</div>
+<div class="summary-card">
+<h4 data-en="Low Stock Items" data-ur="1919 1911111919 1418111910">Low Stock Items</h4>
+<p class="stock-low" id="low-stock-items">0</p>
+</div>
+<div class="summary-card">
+<h4 data-en="Total Inventory Value" data-ur="1918 1910121410111914 1919181412">Total Inventory Value</h4>
+<p id="inventory-value">Rs 0.00</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Page: Sales -->
+<div class="page" id="sales-page">
+<div class="section">
+<div class="section-header">
+<h2 data-en="Sales History" data-ur="1519121612 1914 111915101212">Sales History</h2>
+<div>
+<button class="btn btn-primary no-print" data-en="New Sale" data-ur="101814 1519121612" id="add-sale-btn">New Sale</button>
+</div>
+</div>
+<div style="overflow-x: auto;">
+<table class="data-table" id="sales-table">
+<thead>
+<tr>
+<th data-en="Date" data-ur="1219191416">Date</th>
+<th data-en="Customer" data-ur="13191915">Customer</th>
+<th data-en="Amount" data-ur="191619">Amount</th>
+<th data-en="Status" data-ur="1514131412">Status</th>
+<th class="no-print" data-en="Actions" data-ur="191919121918141916">Actions</th>
+</tr>
+</thead>
+<tbody id="sales-table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Page: Purchases -->
+<div class="page" id="purchases-page">
+<div class="section">
+<div class="section-header">
+<h2 data-en="Purchase History" data-ur="16191417191914 1914 111915101212">Purchase History</h2>
+<div>
+<button class="btn btn-primary no-print" data-en="New Purchase" data-ur="101814 16191417191914" id="add-purchase-btn">New Purchase</button>
+</div>
+</div>
+<div style="overflow-x: auto;">
+<table class="data-table" id="purchases-table">
+<thead>
+<tr>
+<th data-en="Date" data-ur="1219191416">Date</th>
+<th data-en="Supplier" data-ur="111618191819">Supplier</th>
+<th data-en="Amount" data-ur="191619">Amount</th>
+<th data-en="Status" data-ur="1514131412">Status</th>
+<th class="no-print" data-en="Actions" data-ur="191919121918141916">Actions</th>
+</tr>
+</thead>
+<tbody id="purchases-table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Page: Customers -->
+<div class="page" id="customers-page">
+<div id="customer-list-view">
+<div class="section">
+<div class="section-header">
+<h2 data-en="Customers" data-ur="131919151410">Customers</h2>
+<div>
+<button class="btn btn-primary no-print" data-en="Add New Customer" data-ur="101419 13191915 12191918 19191416" id="add-customer-btn">Add New Customer</button>
+</div>
+</div>
+<div class="filter-controls no-print">
+<input data-en-placeholder="Search Customers..." data-ur-placeholder="131919151410 12181912 19191416..." id="customer-search" placeholder="Search Customers..." type="text"/>
+</div>
+<div style="overflow-x: auto;">
+<table class="data-table" id="customer-table">
+<thead>
+<tr>
+<th data-en="Name" data-ur="101919">Name</th>
+<th class="hide-mobile" data-en="Phone" data-ur="151210">Phone</th>
+<th data-en="Balance" data-ur="1014181011">Balance</th>
+<th class="no-print" data-en="Actions" data-ur="191919121918141916">Actions</th>
+</tr>
+</thead>
+<tbody id="customer-table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="customer-details-view">
+<div class="section">
+<div class="section-header">
+<h2 id="details-customer-name">Customer Details</h2> <div>
+<button class="btn btn-secondary no-print" data-en="Back to List" data-ur="1513191112 1619 12191611" id="back-to-list-btn-customer">Back to List</button>
+</div>
+</div>
+<div id="customer-info"></div>
+</div>
+<div class="section">
+<div class="section-header">
+<h3 data-en="Transactions" data-ur="181410 171410">Transactions</h3>
+<div class="filter-controls">
+<label data-en="From:" data-ur="1110:" for="customer-ledger-start-date">From:</label>
+<input id="customer-ledger-start-date" type="date"/>
+<label data-en="To:" data-ur="1219:" for="customer-ledger-end-date">To:</label>
+<input id="customer-ledger-end-date" type="date"/>
+<button class="btn btn-primary btn-icon" data-en="Filter" data-ur="15181119 19191416" id="customer-ledger-filter-btn">Filter</button>
+<button class="btn btn-secondary btn-icon" data-en="Clear" data-ur="131915 19191416" id="customer-ledger-clear-filter-btn">Clear</button>
+</div>
+<div>
+<button class="btn btn-primary no-print" data-en="Add Manual Transaction" data-ur="17111214 181410 171410 12191918 19191416" id="add-manual-transaction-btn-customer">Add Transaction</button>
+</div>
+</div>
+<div style="overflow-x: auto;"> <table class="data-table" id="transaction-table-customer"></table></div>
+<div class="customer-balance-summary" style="text-align: right; margin-top: 15px; font-size: 1.1em; font-weight: bold;">
+<span data-en="Current Balance:" data-ur="191214121713 1014181011:">Current Balance:</span> <span id="details-current-balance-customer">Rs 0.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Page: Suppliers -->
+<div class="page" id="suppliers-page">
+<div id="supplier-list-view">
+<div class="section">
+<div class="section-header">
+<h2 data-en="Suppliers" data-ur="11161819181910">Suppliers</h2>
+<div>
+<button class="btn btn-primary no-print" data-en="Add New Supplier" data-ur="101419 111618191819 12191918 19191416" id="add-supplier-btn">Add New Supplier</button>
+</div>
+</div>
+<div class="filter-controls no-print">
+<input data-en-placeholder="Search Suppliers..." data-ur-placeholder="11161819181910 12181912 19191416..." id="supplier-search" placeholder="Search Suppliers..." type="text"/>
+</div>
+<div style="overflow-x: auto;">
+<table class="data-table" id="supplier-table">
+<thead>
+<tr>
+<th data-en="Name" data-ur="101919">Name</th>
+<th class="hide-mobile" data-en="Phone" data-ur="151210">Phone</th>
+<th data-en="Balance" data-ur="1014181011">Balance</th>
+<th class="no-print" data-en="Actions" data-ur="191919121918141916">Actions</th>
+</tr>
+</thead>
+<tbody id="supplier-table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="supplier-details-view">
+<div class="section">
+<div class="section-header">
+<h2 id="details-supplier-name">Supplier Details</h2> <div>
+<button class="btn btn-secondary no-print" data-en="Back to List" data-ur="1513191112 1619 12191611" id="back-to-list-btn-supplier">Back to List</button>
+</div>
+</div>
+<div id="supplier-info"></div>
+</div>
+<div class="section">
+<div class="section-header">
+<h3 data-en="Transactions" data-ur="181410 171410">Transactions</h3>
+<div class="filter-controls">
+<label data-en="From:" data-ur="1110:" for="supplier-ledger-start-date">From:</label>
+<input id="supplier-ledger-start-date" type="date"/>
+<label data-en="To:" data-ur="1219:" for="supplier-ledger-end-date">To:</label>
+<input id="supplier-ledger-end-date" type="date"/>
+<button class="btn btn-primary btn-icon" data-en="Filter" data-ur="15181119 19191416" id="supplier-ledger-filter-btn">Filter</button>
+<button class="btn btn-secondary btn-icon" data-en="Clear" data-ur="131915 19191416" id="supplier-ledger-clear-filter-btn">Clear</button>
+</div>
+<div>
+<button class="btn btn-primary no-print" data-en="Add Manual Transaction" data-ur="17111214 181410 171410 12191918 19191416" id="add-manual-transaction-btn-supplier">Add Transaction</button>
+</div>
+</div>
+<div style="overflow-x: auto;"> <table class="data-table" id="transaction-table-supplier"></table></div>
+<div class="supplier-balance-summary" style="text-align: right; margin-top: 15px; font-size: 1.1em; font-weight: bold;">
+<span data-en="Current Balance:" data-ur="191214121713 1014181011:">Current Balance:</span> <span id="details-current-balance-supplier">Rs 0.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Page: Inventory -->
+<div class="page" id="inventory-page">
+<div class="section">
+<div class="section-header">
+<h2 data-en="Product Inventory" data-ur="19131012171912 1914 1910121410111914">Product Inventory</h2>
+<div>
+<button class="btn btn-primary no-print" data-en="Add New Product" data-ur="101814 161912161911 12191918 19191416" id="add-product-btn">Add New Product</button>
+<button class="btn btn-info no-print" data-en="Adjust Stock" data-ur="1911111919 191416141111 19191416" id="adjust-stock-btn">Adjust Stock</button>
+</div>
+</div>
+<div class="filter-controls no-print">
+<input data-en-placeholder="Search Products..." data-ur-placeholder="16191216191111 12181912 19191416..." id="product-search" placeholder="Search Products..." type="text"/>
+</div>
+<div style="overflow-x: auto;">
+<table class="data-table" id="product-table">
+<thead>
+<tr>
+<th data-en="Product Name" data-ur="161912161911 1919 101919">Product Name</th>
+<th data-en="Category" data-ur="10191913">Category</th>
+<th data-en="SKU" data-ur="191411 1910 1412">SKU</th>
+<th data-en="Sale Price" data-ur="1519121612 1914 16141912">Sale Price</th>
+<th class="hide-mobile" data-en="Purchase Price" data-ur="16191417191914 1914 16141912">Purchase Price</th>
+<th data-en="Stock" data-ur="1911111919">Stock</th>
+<th data-en="Status" data-ur="1514131412">Status</th>
+<th class="no-print" data-en="Actions" data-ur="191919121918141916">Actions</th>
+</tr>
+</thead>
+<tbody id="product-table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Page: Reports -->
+<div class="page" id="reports-page">
+<div class="section no-print">
+<h2 data-en="Reports" data-ur="191612191111">Reports</h2>
+<div class="filter-controls">
+<div class="form-group">
+<label data-en="Report Type" data-ur="1916121911 1914 161119" for="report-type-select">Report Type</label>
+<select id="report-type-select">
+<option data-en="Sales Report" data-ur="11141810 1916121911" value="sales">Sales Report</option>
+<option data-en="Purchase Report" data-ur="1619141410 1916121911" value="purchases">Purchase Report</option>
+<option data-en="Profit &amp; Loss Report" data-ur="101517 12 1016131910 1914 1916121911" value="profit_loss">Profit &amp; Loss Report</option>
+<option data-en="Inventory Report" data-ur="1910121410111914 1916121911" value="inventory">Inventory Report</option>
+<option data-en="Customer Ledger" data-ur="1911111919 18141419" value="customer_ledger">Customer Ledger</option>
+<option data-en="Supplier Ledger" data-ur="111618191819 18141419" value="supplier_ledger">Supplier Ledger</option>
+</select>
+</div>
+<div class="form-group">
+<label data-en="Start Date" data-ur="12191217191214 1219191416" for="report-start-date">Start Date</label>
+<input id="report-start-date" type="date"/>
+</div>
+<div class="form-group">
+<label data-en="End Date" data-ur="19161212191914 1219191416" for="report-end-date">End Date</label>
+<input id="report-end-date" type="date"/>
+</div>
+<div class="form-group" id="report-entity-selector-div" style="display:none;">
+<label data-en="Select Entity" data-ur="19141011141114 1910121610 19191416" for="report-entity-select">Select Entity</label>
+<select id="report-entity-select"></select>
+</div>
+</div>
+<div>
+<button class="btn btn-primary" data-en="Generate Report" data-ur="1916121911 101019181416" id="generate-report-btn">Generate Report</button>
+<button class="btn btn-secondary" data-en="Print / PDF" data-ur="16191011 / 1614 1614 191415" disabled="" id="print-report-btn">Print / PDF</button>
+<button class="btn btn-success" data-en="Export to Excel (CSV)" data-ur="1914191118 191416 1914191116121911" disabled="" id="export-csv-btn">Export to Excel (CSV)</button>
+</div>
+</div>
+<div id="report-output">
+<p data-en="Select a report type and date range, then click 'Generate Report'." data-ur="1916121911 1914 161119 191219 1219191416 1914 1517 1910121610 1919141612 161019 '1916121911 101019181416' 1619 191819 1919141612">Select a report type and date range, then click 'Generate Report'.</p>
+</div>
+</div>
+<!-- Page: Settings -->
+<div class="page" id="settings-page">
+<div class="section">
+<h2 data-en="Settings" data-ur="111411101510">Settings</h2>
+<form id="settings-form">
+<div class="form-group">
+<label data-en="Shop Name" data-ur="17191910 1919 101919" for="shop-name">Shop Name</label>
+<input class="ledger-input" id="shop-name" type="text"/>
+</div>
+<div class="form-group">
+<label data-en="Shop Phone" data-ur="17191910 1919 151210" for="shop-phone">Shop Phone</label>
+<input class="ledger-input" id="shop-phone" type="tel"/>
+</div>
+<div class="form-group">
+<label data-en="Shop Address" data-ur="17191910 1919 161213" for="shop-address">Shop Address</label>
+<textarea class="ledger-textarea" id="shop-address"></textarea>
+</div>
+<button class="btn btn-primary" data-en="Save Settings" data-ur="111411101510 1915151216 19191416" type="submit">Save Settings</button>
+</form>
+</div>
+<div class="section no-print" id="backup-restore-section">
+<h3 data-en="Backup &amp; Restore" data-ur="101419 1916 191219 10151918 19191416">Backup &amp; Restore</h3>
+<button class="btn btn-secondary" data-en="Backup Data (JSON)" data-ur="16141119 101419 1916 (JSON)" id="backup-btn">Backup Data (JSON)</button>
+<label class="btn btn-warning" data-en="Restore Data (JSON)" data-ur="16141119 10151918 19191416 (JSON)" for="restore-file">Restore Data (JSON)</label>
+<input accept=".json" id="restore-file" style="display: none;" type="file"/>
+</div>
+<div class="section no-print">
+<h3 data-en="Data Import/Export" data-ur="16141119 1719141917/1019141917">Data Import/Export</h3>
+<button class="btn btn-info" data-en="Export Customers" data-ur="131919151410 1019141917 19191416" id="export-customers-btn">Export Customers</button>
+<button class="btn btn-info" data-en="Export Products" data-ur="19131012171912 1019141917 19191416" id="export-products-btn">Export Products</button>
+<button class="btn btn-info" data-en="Export All Transactions" data-ur="12191919 181410 171410 1019141917 19191416" id="export-transactions-btn">Export All Transactions</button>
+</div>
+</div>
+<!-- Printable Report Area -->
+<div id="printable-report-content" style="display: none;">
+<h2 id="printable-report-title"></h2>
+<h3 id="printable-report-period"></h3>
+<div id="printable-report-table"></div>
+<div id="printable-report-summary" style="margin-top: 20px; text-align: right; font-weight: bold; font-size: 1.1em;"></div>
+</div>
+<!-- Printable Bill/Invoice Area -->
+<div class="printable-bill-invoice" id="printable-bill-invoice" style="display: none;">
+<div class="shop-info">
+<h2 id="print-shop-name">Your Shop Name</h2>
+<p id="print-shop-phone">Phone: N/A</p>
+<p id="print-shop-address">Address: N/A</p>
+</div>
+<h3 id="print-bill-type">Sale Invoice</h3>
+<div class="header-info">
+<div id="print-entity-info"></div>
+<div id="print-transaction-info"></div>
+</div>
+<table class="item-table">
+<thead><tr><th>#</th><th data-en="Product" data-ur="161912161911">Product</th><th data-en="Qty" data-ur="1916171919">Qty</th><th data-en="Unit Price" data-ur="1514 14121011 16141912">Unit Price</th><th data-en="Item Total" data-ur="14181119 1918">Item Total</th></tr></thead>
+<tbody id="print-item-details"></tbody>
+</table>
+<div class="totals">
+<p><span data-en="Grand Total:" data-ur="1918 191619:">Grand Total:</span> <span id="print-grand-total">Rs 0.00</span></p>
+<p id="print-amount-paid-line"><span data-en="Amount Paid:" data-ur="191719 121713 191619:">Amount Paid:</span> <span id="print-amount-paid">Rs 0.00</span></p>
+<p id="print-balance-due-line"><span data-en="Balance Due:" data-ur="1016191419 191619:">Balance Due:</span> <span id="print-balance-due">Rs 0.00</span></p>
+</div>
+<div class="footer-notes">
+<p data-en="Thank you for your business!" data-ur="1416 1910 19191912101919 1919 1219191413!">Thank you for your business!</p>
+</div>
+</div>
+</div>
+<!-- MODALS -->
+<!-- Customer Form Modal -->
+<div class="modal" id="customer-form-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('customer-form-modal')">脳</span>
+<h3 id="customer-modal-title">Add New Customer</h3>
+<form id="customer-form">
+<input id="customer-id" type="hidden"/>
+<div class="form-group">
+<label data-en="Name" data-ur="101919" for="customer-name">Name</label>
+<input class="ledger-input" id="customer-name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label data-en="Phone (Optional)" data-ur="151210 (19161214191914)" for="customer-phone">Phone</label>
+<input class="ledger-input" id="customer-phone" type="tel"/>
+</div>
+<div class="form-group">
+<label data-en="Address (Optional)" data-ur="161213 (19161214191914)" for="customer-address">Address</label>
+<textarea class="ledger-textarea" id="customer-address"></textarea>
+</div>
+<button class="btn btn-primary" data-en="Save Customer" data-ur="13191915 1915151216 19191416" type="submit">Save Customer</button>
+</form>
+</div>
+</div>
+<!-- Supplier Form Modal -->
+<div class="modal" id="supplier-form-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('supplier-form-modal')">脳</span>
+<h3 id="supplier-modal-title">Add New Supplier</h3>
+<form id="supplier-form">
+<input id="supplier-id" type="hidden"/>
+<div class="form-group">
+<label data-en="Name" data-ur="101919" for="supplier-name">Name</label>
+<input class="ledger-input" id="supplier-name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label data-en="Phone (Optional)" data-ur="151210 (19161214191914)" for="supplier-phone">Phone</label>
+<input class="ledger-input" id="supplier-phone" type="tel"/>
+</div>
+<div class="form-group">
+<label data-en="Address (Optional)" data-ur="161213 (19161214191914)" for="supplier-address">Address</label>
+<textarea class="ledger-textarea" id="supplier-address"></textarea>
+</div>
+<button class="btn btn-primary" data-en="Save Supplier" data-ur="111618191819 1915151216 19191416" type="submit">Save Supplier</button>
+</form>
+</div>
+</div>
+<!-- Product Form Modal -->
+<div class="modal" id="product-form-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('product-form-modal')">脳</span>
+<h3 id="product-modal-title">Add New Product</h3>
+<form id="product-form">
+<input id="product-id" type="hidden"/>
+<div class="form-group">
+<label data-en="Product Name" data-ur="161912161911 1919 101919" for="product-name">Product Name</label>
+<input class="ledger-input" id="product-name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label data-en="Category (Optional)" data-ur="10191913 (19161214191914)" for="product-category">Category</label>
+<input class="ledger-input" id="product-category" type="text"/>
+</div>
+<div class="form-group">
+<label data-en="SKU / Barcode (Optional)" data-ur="191411 1910 1412 / 101919 191216 (19161214191914)" for="product-sku">SKU / Barcode</label>
+<input class="ledger-input" id="product-sku" type="text"/>
+</div>
+<div class="form-group">
+<label data-en="Sale Price (Rs)" data-ur="1519121612 1914 16141912 (19121610)" for="product-sale-price">Sale Price</label>
+<input class="ledger-input" id="product-sale-price" min="0" required="" step="0.01" type="number"/>
+</div>
+<div class="form-group">
+<label data-en="Purchase Price (Rs)" data-ur="16191417191914 1914 16141912 (19121610)" for="product-purchase-price">Purchase Price</label>
+<input class="ledger-input" id="product-purchase-price" min="0" required="" step="0.01" type="number"/>
+</div>
+<div class="form-group">
+<label data-en="Initial Stock Quantity" data-ur="19101217191814 1911111919 1916171919" for="product-quantity">Initial Stock Quantity</label>
+<input class="ledger-input" id="product-quantity" min="0" required="" step="1" type="number"/>
+</div>
+<div class="form-group">
+<label data-en="Low Stock Alert Level" data-ur="1919 1911111919 19181911 18141218" for="product-low-stock">Low Stock Alert Level</label>
+<input class="ledger-input" id="product-low-stock" min="0" step="1" type="number" value="5"/>
+</div>
+<button class="btn btn-primary" data-en="Save Product" data-ur="161912161911 1915151216 19191416" type="submit">Save Product</button>
+</form>
+</div>
+</div>
+<!-- Stock Adjustment Modal -->
+<div class="modal" id="stock-adjustment-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('stock-adjustment-modal')">脳</span>
+<h3 data-en="Adjust Stock for" data-ur="1911111919 191416141111 19191416">Adjust Stock for <span id="adj-product-name"></span></h3>
+<form id="stock-adjustment-form">
+<input id="adj-product-id" type="hidden"/>
+<div class="form-group">
+<label data-en="Current Stock" data-ur="191214121713 1911111919" for="adj-current-stock">Current Stock</label>
+<input class="ledger-input" disabled="" id="adj-current-stock" type="number"/>
+</div>
+<div class="form-group">
+<label data-en="Adjustment Type" data-ur="191416141111191011 1914 161119" for="adj-type">Adjustment Type</label>
+<select class="ledger-select" id="adj-type">
+<option data-en="Add Stock" data-ur="1911111919 12191918 19191416" value="add">Add Stock</option>
+<option data-en="Deduct Stock" data-ur="1911111919 1919 19191416" value="deduct">Deduct Stock</option>
+</select>
+</div>
+<div class="form-group">
+<label data-en="Quantity to Adjust" data-ur="191416141111 19191010 1914 1916171919" for="adj-quantity">Quantity to Adjust</label>
+<input class="ledger-input" id="adj-quantity" min="1" required="" type="number"/>
+</div>
+<div class="form-group">
+<label data-en="Reason (e.g., Damage, Theft)" data-ur="121413 (191318191512 101613191012 14121914)" for="adj-reason">Reason</label>
+<textarea class="ledger-textarea" id="adj-reason" required=""></textarea>
+</div>
+<button class="btn btn-primary" data-en="Apply Adjustment" data-ur="191416141111191011 18191512 19191416" type="submit">Apply Adjustment</button>
+</form>
+</div>
+</div>
+<!-- Manual Transaction Modal -->
+<div class="modal" id="transaction-form-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('transaction-form-modal')">脳</span>
+<h3><span data-en="Add Manual Transaction for" data-ur="1910 181410 17111214 181410 171410 12191918 19191416"></span> <span id="transaction-modal-entity-name"></span></h3>
+<form id="transaction-form">
+<input id="transaction-id" type="hidden"/> <!-- For editing manual transactions -->
+<input id="transaction-entity-id" type="hidden"/>
+<input id="transaction-entity-type" type="hidden"/>
+<div class="form-group">
+<label data-en="Date" data-ur="1219191416" for="transaction-date">Date</label>
+<input class="ledger-input" id="transaction-date" required="" type="date"/>
+</div>
+<div class="form-group">
+<label data-en="Transaction Type" data-ur="181410 171410 1914 161119" for="transaction-type">Transaction Type</label>
+<select class="ledger-select" id="transaction-type" required="">
+<option data-en="Debit (Payment Made / Sale)" data-ur="16141011 (19171918141514 1914 / 1519121612)" value="debit">Debit (Payment Made / Sale)</option>
+<option data-en="Credit (Payment Received)" data-ur="1919141611 (19171918141514 12131218 1914)" value="credit">Credit (Payment Received)</option>
+</select>
+</div>
+<div class="form-group">
+<label data-en="Amount (Rs)" data-ur="191619 (19121610)" for="transaction-amount">Amount (Rs)</label>
+<input class="ledger-input" id="transaction-amount" min="0.01" required="" step="0.01" type="number"/>
+</div>
+<div class="form-group">
+<label data-en="Description" data-ur="1215131418" for="transaction-description">Description</label>
+<textarea class="ledger-textarea" id="transaction-description" required=""></textarea>
+</div>
+<button class="btn btn-primary" data-en="Save Transaction" data-ur="181410 171410 1915151216 19191416" type="submit">Save Transaction</button>
+</form>
+</div>
+</div>
+<!-- Sale Form Modal -->
+<div class="modal" id="sale-form-modal">
+<div class="modal-content modal-lg">
+<span class="modal-close" onclick="closeModal('sale-form-modal')">脳</span>
+<h3 data-en="New Sale / Invoice" data-ur="101814 1519121612 / 191012191811">New Sale / Invoice</h3>
+<form id="sale-form">
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+<div class="form-group" style="flex: 1;">
+<label data-en="Customer (Optional)" data-ur="13191915 (19161214191914)" for="sale-customer">Customer</label>
+<select class="ledger-select" id="sale-customer"></select>
+</div>
+<div class="form-group" style="flex: 1;">
+<label data-en="Date" data-ur="1219191416" for="sale-date">Date</label>
+<input class="ledger-input" id="sale-date" required="" type="date"/>
+</div>
+</div>
+<div class="section">
+<h4 data-en="Add Products" data-ur="19131012171912 12191918 19191416">Add Products</h4>
+<div class="item-entry-form">
+<div class="form-group">
+<label data-en="Product" data-ur="161912161911" for="sale-product-select">Product</label>
+<select class="ledger-select" id="sale-product-select"></select>
+</div>
+<div class="form-group">
+<label data-en="Quantity" data-ur="1916171919" for="sale-item-qty">Quantity</label>
+<input class="ledger-input" id="sale-item-qty" min="1" type="number" value="1"/>
+</div>
+<button class="btn btn-primary" data-en="Add Item" data-ur="14181119 12191918 19191416" id="add-sale-item-btn" type="button">Add Item</button>
+</div>
+<table class="data-table">
+<thead><tr><th data-en="Product" data-ur="161912161911">Product</th><th data-en="Qty" data-ur="1916171919">Qty</th><th data-en="Price" data-ur="16141912">Price</th><th data-en="Total" data-ur="1918">Total</th><th></th></tr></thead>
+<tbody id="sale-items-table-body"></tbody>
+</table>
+</div>
+<div class="invoice-totals">
+<span data-en="Total Amount:" data-ur="1918 191619:">Total Amount:</span> <span id="sale-total-amount">Rs 0.00</span>
+</div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+<div class="form-group" style="flex: 1;">
+<label data-en="Payment Status" data-ur="19171918141514 1914 1514131412" for="sale-payment-status">Payment Status</label>
+<select class="ledger-select" id="sale-payment-status" required="">
+<option data-en="Paid (Cash Sale)" data-ur="191719 121713 (101617 1519121612)" value="paid">Paid (Cash Sale)</option>
+<option data-en="Credit (Add to Khata)" data-ur="1917101919 (1910191213 191416 12191918 19191416)" value="credit">Credit (Add to Khata)</option>
+<option data-en="Partially Paid" data-ur="14101214 151219 1619 191719 121713" value="partially_paid">Partially Paid</option>
+</select>
+</div>
+<div class="form-group" id="sale-amount-paid-div" style="flex: 1; display: none;">
+<label data-en="Amount Paid" data-ur="191719 121713 191619" for="sale-amount-paid">Amount Paid</label>
+<input class="ledger-input" id="sale-amount-paid" min="0" step="0.01" type="number"/>
+</div>
+</div>
+<button class="btn btn-success" data-en="Complete Sale" data-ur="1519121612 19191918 19191416" type="submit">Complete Sale</button>
+</form>
+</div>
+</div>
+<!-- Purchase Form Modal -->
+<div class="modal" id="purchase-form-modal">
+<div class="modal-content modal-lg">
+<span class="modal-close" onclick="closeModal('purchase-form-modal')">脳</span>
+<h3 data-en="New Purchase" data-ur="101814 16191417191914">New Purchase</h3>
+<form id="purchase-form">
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+<div class="form-group" style="flex: 1;">
+<label data-en="Supplier" data-ur="111618191819" for="purchase-supplier">Supplier</label>
+<select class="ledger-select" id="purchase-supplier" required=""></select>
+</div>
+<div class="form-group" style="flex: 1;">
+<label data-en="Date" data-ur="1219191416" for="purchase-date">Date</label>
+<input class="ledger-input" id="purchase-date" required="" type="date"/>
+</div>
+</div>
+<div class="section">
+<h4 data-en="Add Products" data-ur="19131012171912 12191918 19191416">Add Products</h4>
+<div class="item-entry-form">
+<div class="form-group">
+<label data-en="Product" data-ur="161912161911" for="purchase-product-select">Product</label>
+<select class="ledger-select" id="purchase-product-select"></select>
+</div>
+<div class="form-group">
+<label data-en="Quantity" data-ur="1916171919" for="purchase-item-qty">Quantity</label>
+<input class="ledger-input" id="purchase-item-qty" min="1" type="number" value="1"/>
+</div>
+<div class="form-group">
+<label data-en="Unit Price" data-ur="1514 14121011 16141912" for="purchase-item-price">Unit Price</label>
+<input class="ledger-input" id="purchase-item-price" min="0" step="0.01" type="number"/>
+</div>
+<button class="btn btn-primary" data-en="Add Item" data-ur="14181119 12191918 19191416" id="add-purchase-item-btn" type="button">Add Item</button>
+</div>
+<table class="data-table">
+<thead><tr><th data-en="Product" data-ur="161912161911">Product</th><th data-en="Qty" data-ur="1916171919">Qty</th><th data-en="Price" data-ur="16141912">Price</th><th data-en="Total" data-ur="1918">Total</th><th></th></tr></thead>
+<tbody id="purchase-items-table-body"></tbody>
+</table>
+</div>
+<div class="invoice-totals">
+<span data-en="Total Amount:" data-ur="1918 191619:">Total Amount:</span> <span id="purchase-total-amount">Rs 0.00</span>
+</div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+<div class="form-group" style="flex: 1;">
+<label data-en="Payment Status" data-ur="19171918141514 1914 1514131412" for="purchase-payment-status">Payment Status</label>
+<select class="ledger-select" id="purchase-payment-status" required="">
+<option data-en="Paid" data-ur="191719 121713" value="paid">Paid</option>
+<option data-en="Credit (Add to Khata)" data-ur="1917101919 (1910191213 191416 12191918 19191416)" value="credit">Credit (Add to Khata)</option>
+<option data-en="Partially Paid" data-ur="14101214 151219 1619 191719 121713" value="partially_paid">Partially Paid</option>
+</select>
+</div>
+<div class="form-group" id="purchase-amount-paid-div" style="flex: 1; display: none;">
+<label data-en="Amount Paid" data-ur="191719 121713 191619" for="purchase-amount-paid">Amount Paid</label>
+<input class="ledger-input" id="purchase-amount-paid" min="0" step="0.01" type="number"/>
+</div>
+</div>
+<button class="btn btn-success" data-en="Complete Purchase" data-ur="16191417191914 19191918 19191416" type="submit">Complete Purchase</button>
+</form>
+</div>
+</div>
+<!-- Sale/Purchase Details Modal (Generic) -->
+<div class="modal" id="transaction-details-modal">
+<div class="modal-content modal-lg">
+<span class="modal-close" onclick="closeModal('transaction-details-modal')">脳</span>
+<h3 id="transaction-details-title">Sale Details</h3>
+<div id="transaction-details-content">
+<p><strong><span data-en="Date:" data-ur="1219191416:">Date:</span></strong> <span id="detail-date"></span></p>
+<p><strong><span data-en="Associated Entity:" data-ur="191217181613 19141011141114:">Associated Entity:</span></strong> <span id="detail-entity"></span></p>
+<p><strong><span data-en="Total Amount:" data-ur="1918 191619:">Total Amount:</span></strong> <span id="detail-total-amount"></span></p>
+<p><strong><span data-en="Payment Status:" data-ur="19171918141514 1914 1514131412:">Payment Status:</span></strong> <span id="detail-payment-status"></span></p>
+<p id="detail-amount-paid-row" style="display: none;"><strong><span data-en="Amount Paid:" data-ur="191719 121713 191619:">Amount Paid:</span></strong> <span id="detail-amount-paid"></span></p>
+<h4 data-en="Items" data-ur="1418111910" style="margin-top: 20px;">Items</h4>
+<div style="overflow-x: auto;">
+<table class="data-table">
+<thead>
+<tr>
+<th data-en="Product" data-ur="161912161911">Product</th>
+<th data-en="Quantity" data-ur="1916171919">Quantity</th>
+<th data-en="Unit Price" data-ur="1514 14121011 16141912">Unit Price</th>
+<th data-en="Item Total" data-ur="14181119 1918">Item Total</th>
+</tr>
+</thead>
+<tbody id="detail-items-table-body"></tbody>
+</table>
+</div>
+</div>
+<div style="text-align: right; margin-top: 20px;">
+<button class="btn btn-info no-print" data-en="Print Bill" data-ur="1018 16191011 19191416" id="print-bill-btn">Print Bill</button>
+<button class="btn btn-danger no-print" data-en="Delete Transaction" data-ur="181410 171410 151815 19191416" id="delete-sale-purchase-btn">Delete Transaction</button>
+<button class="btn btn-warning no-print" data-en="Process Return" data-ur="1219161114 161912111411 19191416" id="process-return-btn" style="display: none;">Process Return</button>
+</div>
+</div>
+</div>
+<!-- Return/Refund Modal -->
+<div class="modal" id="return-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('return-modal')">脳</span>
+<h3 id="return-modal-title">Process Return</h3>
+<p><span data-en="Transaction ID:" data-ur="181410 171410 ID:">Transaction ID:</span> <span id="return-transaction-id"></span></p>
+<p><span data-en="Customer/Supplier:" data-ur="13191915/111618191819:">Customer/Supplier:</span> <span id="return-entity-name"></span></p>
+<p><span data-en="Original Amount:" data-ur="191318 191619:">Original Amount:</span> <span id="return-original-amount"></span></p>
+<h4 data-en="Items to Return" data-ur="12191611 19191010 1910 1418111910">Items to Return</h4>
+<table class="data-table">
+<thead><tr><th data-en="Product" data-ur="161912161911">Product</th><th data-en="Max Qty" data-ur="1014191713 1110 1014191713 1916171919">Max Qty</th><th data-en="Return Qty" data-ur="12191611 1914 1916171919">Return Qty</th><th data-en="Price" data-ur="16141912">Price</th></tr></thead>
+<tbody id="return-items-table-body"></tbody>
+</table>
+<div class="form-group" style="margin-top: 15px;">
+<label data-en="Refund/Credit Amount" data-ur="191619 1914 1219161114/1919141611" for="return-refund-amount">Refund/Credit Amount</label>
+<input class="ledger-input" id="return-refund-amount" min="0" readonly="" step="0.01" type="number"/>
+</div>
+<div class="form-group">
+<label data-en="Return Notes (Optional)" data-ur="1219161114 1910 10121111 (19161214191914)" for="return-notes">Return Notes</label>
+<textarea class="ledger-textarea" id="return-notes"></textarea>
+</div>
+<button class="btn btn-success" data-en="Confirm Return" data-ur="1219161114 1914 1213171416 19191416" id="confirm-return-btn" type="button">Confirm Return</button>
+</div>
+</div>
+<!-- Alert Modal -->
+<div class="modal" id="alert-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('alert-modal')">脳</span>
+<h4 id="alert-title">Alert</h4>
+<p id="alert-message" style="margin: 15px 0;"></p>
+<div id="alert-buttons" style="text-align: right;">
+<button class="btn btn-primary" id="alert-ok-btn" onclick="closeModal('alert-modal')">OK</button>
+<button class="btn btn-danger" id="alert-confirm-btn" style="display: none;">Confirm</button>
+<button class="btn btn-secondary" id="alert-cancel-btn" onclick="closeModal('alert-modal')" style="display: none;">Cancel</button>
+</div>
+</div>
+</div>
+<script>
         // --- Constants and Globals ---
         const DB_NAME = 'ShopManagementDB';
         const DB_VERSION = 3; // Increment for stock adjustment and return transactions
@@ -1203,8 +1167,8 @@
                 const row = tableBody.insertRow();
                 row.innerHTML = `<td><a href="#" onclick="event.preventDefault(); showDetailsView('${type}', ${entity.id});">${entity.name}</a></td>
                     <td class="hide-mobile">${entity.phone || '-'}</td><td>${renderBalance(entity.balance)}</td>
-                    <td class="no-print"><button class="btn btn-warning btn-icon" onclick="editEntity('${type}', ${entity.id})" title="${getLang('Edit')}">✏️</button>
-                    <button class="btn btn-danger btn-icon" onclick="confirmDeleteEntity('${type}', ${entity.id})" title="${getLang('Delete')}">🗑️</button></td>`;
+                    <td class="no-print"><button class="btn btn-warning btn-icon" onclick="editEntity('${type}', ${entity.id})" title="${getLang('Edit')}">7315</button>
+                    <button class="btn btn-danger btn-icon" onclick="confirmDeleteEntity('${type}', ${entity.id})" title="${getLang('Delete')}">9915</button></td>`;
             });
         }
 
@@ -1245,9 +1209,9 @@
                 row.className = p.quantity <= 0 ? 'stock-out-row' : (p.quantity <= p.lowStockThreshold ? 'stock-low-row' : '');
                 row.innerHTML = `<td>${p.name}</td><td>${p.category || '-'}</td><td>${p.sku || '-'}</td><td>${formatCurrency(p.salePrice)}</td>
                     <td class="hide-mobile">${formatCurrency(p.purchasePrice)}</td><td>${p.quantity}</td><td>${status}</td>
-                    <td class="no-print"><button class="btn btn-warning btn-icon" onclick="editProduct(${p.id})">✏️</button>
-                    <button class="btn btn-info btn-icon" onclick="openStockAdjustmentModal(${p.id})">📦</button>
-                    <button class="btn btn-danger btn-icon" onclick="confirmDeleteProduct(${p.id})">🗑️</button></td>`;
+                    <td class="no-print"><button class="btn btn-warning btn-icon" onclick="editProduct(${p.id})">7315</button>
+                    <button class="btn btn-info btn-icon" onclick="openStockAdjustmentModal(${p.id})">94</button>
+                    <button class="btn btn-danger btn-icon" onclick="confirmDeleteProduct(${p.id})">9915</button></td>`;
             });
         }
         async function openStockAdjustmentModal(productId) {
@@ -1368,8 +1332,8 @@
                 <tbody>${transactions.map(tx => `<tr><td>${formatDate(tx.date)}</td><td>${tx.description || '-'}</td>
                     <td>${tx.type === 'debit' ? formatCurrency(tx.amount) : '-'}</td><td>${tx.type === 'credit' ? formatCurrency(tx.amount) : '-'}</td>
                     <td>${renderBalance(tx.balanceAfter)}</td>
-                    <td><button class="btn btn-warning btn-icon" onclick="editManualTransaction(${tx.id})">✏️</button>
-                    <button class="btn btn-danger btn-icon" onclick="confirmDeleteManualTransaction(${tx.id})">🗑️</button></td></tr>`).join('')}</tbody>`;
+                    <td><button class="btn btn-warning btn-icon" onclick="editManualTransaction(${tx.id})">7315</button>
+                    <button class="btn btn-danger btn-icon" onclick="confirmDeleteManualTransaction(${tx.id})">9915</button></td></tr>`).join('')}</tbody>`;
              if (transactions.length === 0) { table.querySelector('tbody').innerHTML = `<tr><td colspan="6" style="text-align:center;">${getLang('no_transactions_found')}</td></tr>`; }
              balanceSummary.innerHTML = renderBalance(entity.balance);
              document.getElementById(`details-current-balance-${type}-header`).innerHTML = renderBalance(entity.balance);
@@ -1446,7 +1410,7 @@
                 e.preventDefault(); saveProduct({ id: parseInt(document.getElementById('product-id').value) || null, name: document.getElementById('product-name').value.trim(), category: document.getElementById('product-category').value.trim(), sku: document.getElementById('product-sku').value.trim(), salePrice: parseFloat(document.getElementById('product-sale-price').value), purchasePrice: parseFloat(document.getElementById('product-purchase-price').value), quantity: parseInt(document.getElementById('product-quantity').value), lowStockThreshold: parseInt(document.getElementById('product-low-stock').value) });
             });
             document.getElementById('product-search').addEventListener('input', (e) => loadProducts(e.target.value));
-            document.getElementById('adjust-stock-btn').addEventListener('click', () => { customAlert("Select a product from the table first, then click the '📦' icon to adjust its stock.", "Info"); });
+            document.getElementById('adjust-stock-btn').addEventListener('click', () => { customAlert("Select a product from the table first, then click the '94' icon to adjust its stock.", "Info"); });
             document.getElementById('stock-adjustment-form').addEventListener('submit', applyStockAdjustment);
 
 
@@ -1556,9 +1520,9 @@
         }
 
         const translations = {
-            en: {"Shop Management System":"Shop Management System","Dashboard":"Dashboard","Sales":"Sales","Purchases":"Purchases","Customers":"Customers","Suppliers":"Suppliers","Inventory":"Inventory","Reports":"Reports","Settings":"Settings","Total Customers":"Total Customers","Receivables (Lena Hai)":"Receivables (Lena Hai)","Payables (Dena Hai)":"Payables (Dena Hai)","Low Stock Items":"Low Stock Items","Total Inventory Value":"Total Inventory Value","Backup & Restore":"Backup & Restore","Backup Data (JSON)":"Backup Data (JSON)","Restore Data (JSON)":"Restore Data (JSON)","Sales History":"Sales History","New Sale":"New Sale","Date":"Date","Customer":"Customer","Amount":"Amount","Status":"Status","Actions":"Actions","Purchase History":"Purchase History","New Purchase":"New Purchase","Supplier":"Supplier","Add New Customer":"Add New Customer","Search Customers...":"Search Customers...","Name":"Name","Phone":"Phone","Balance":"Balance","no_customers_found":"No customers found.","Edit":"Edit","Delete":"Delete","Customer Details":"Customer Details","Back to List":"Back to List","Address":"Address","Current Balance:":"Current Balance:","Transactions":"Transactions","Add Manual Transaction":"Add Manual Transaction","no_transactions_found":"No transactions found.","Add New Supplier":"Add New Supplier","Search Suppliers...":"Search Suppliers...","no_suppliers_found":"No suppliers found.","Supplier Details":"Supplier Details","Product Inventory":"Product Inventory","Add New Product":"Add New Product","Search Products...":"Search Products...","Product Name":"Product Name","Category":"Category","SKU":"SKU","Sale Price":"Sale Price","Purchase Price":"Purchase Price","Stock":"Stock","no_products_found":"No products found.","Adjust Stock":"Adjust Stock","Report Type":"Report Type","Sales Report":"Sales Report","Purchase Report":"Purchase Report","Profit & Loss Report":"Profit & Loss Report","Inventory Report":"Inventory Report","Customer Ledger":"Customer Ledger","Supplier Ledger":"Supplier Ledger","Start Date":"Start Date","End Date":"End Date","Select Entity":"Select Entity","Generate Report":"Generate Report","Print / PDF":"Print / PDF","Export to Excel (CSV)":"Export to Excel (CSV)","Select a report type and date range, then click 'Generate Report'.":"Select a report type and date range, then click 'Generate Report'.","Shop Name":"Shop Name","Shop Phone":"Shop Phone","Shop Address":"Shop Address","Save Settings":"Save Settings","Data Import/Export":"Data Import/Export","Export Customers":"Export Customers","Export Products":"Export Products","Export All Transactions":"Export All Transactions","Phone (Optional)":"Phone (Optional)","Address (Optional)":"Address (Optional)","Save Customer":"Save Customer","customer_saved_successfully":"Customer saved successfully.","confirm_delete_customer":"Are you sure you want to delete this customer? Their transaction history will remain for reporting.","customer_deleted_successfully":"Customer deleted successfully.","customer_not_found":"Customer not found.","Save Supplier":"Save Supplier","supplier_saved_successfully":"Supplier saved successfully.","confirm_delete_supplier":"Are you sure you want to delete this supplier? Their transaction history will remain for reporting.","supplier_deleted_successfully":"Supplier deleted successfully.","supplier_not_found":"Supplier not found.","Category (Optional)":"Category (Optional)","SKU / Barcode (Optional)":"SKU / Barcode (Optional)","Sale Price (Rs)":"Sale Price (Rs)","Purchase Price (Rs)":"Purchase Price (Rs)","Initial Stock Quantity":"Initial Stock Quantity","Low Stock Alert Level":"Low Stock Alert Level","Save Product":"Save Product","product_saved_successfully":"Product saved successfully.","confirm_delete_product":"Are you sure you want to delete this product?","product_deleted_successfully":"Product deleted successfully.","Edit Product":"Edit Product","In Stock":"In Stock","Out of Stock":"Out of Stock","Low Stock":"Low Stock","Adjust Stock for":"Adjust Stock for","Current Stock":"Current Stock","Adjustment Type":"Adjustment Type","Add Stock":"Add Stock","Deduct Stock":"Deduct Stock","Quantity to Adjust":"Quantity to Adjust","Reason (e.g., Damage, Theft)":"Reason (e.g., Damage, Theft)","Apply Adjustment":"Apply Adjustment","Stock adjusted successfully.":"Stock adjusted successfully.","Quantity must be positive.":"Quantity must be positive.","Reason is required.":"Reason is required.","Cannot deduct more than current stock.":"Cannot deduct more than current stock.","Stock adjustment failed:":"Stock adjustment failed:","Add Manual Transaction for":"Add Manual Transaction for","Transaction Type":"Transaction Type","Debit (Payment Made / Sale)":"Debit (Payment Made / Sale)","Credit (Payment Received)":"Credit (Payment Received)","Amount (Rs)":"Amount (Rs)","Description":"Description","Save Transaction":"Save Transaction","transaction_saved_successfully":"Transaction saved successfully.","Are you sure you want to delete this manual transaction?":"Are you sure you want to delete this manual transaction?","Manual transaction deleted successfully.":"Manual transaction deleted successfully.","New Sale / Invoice":"New Sale / Invoice","Customer (Optional)":"Customer (Optional)","Add Products":"Add Products","Product":"Product","Quantity":"Quantity","Add Item":"Add Item","Qty":"Qty","Price":"Price","Total":"Total","Total Amount:":"Total Amount:","Payment Status":"Payment Status","Paid (Cash Sale)":"Paid (Cash Sale)","Credit (Add to Khata)":"Credit (Add to Khata)","Partially Paid":"Partially Paid","Amount Paid":"Amount Paid","Complete Sale":"Complete Sale","Please add items to the sale.":"Please add items to the sale.","Selected customer is required for credit sales.":"Selected customer is required for credit sales.","Selected customer is required for partial sales.":"Selected customer is required for partial sales.","Amount paid cannot be equal to or greater than total for a partial payment.":"Amount paid cannot be equal to or greater than total for a partial payment.","Amount paid must be greater than zero for a partial payment.":"Amount paid must be greater than zero for a partial payment.","Sale completed successfully.":"Sale completed successfully.","Sale failed:":"Sale failed:","New Purchase":"New Purchase","Unit Price":"Unit Price","Paid":"Paid","Complete Purchase":"Complete Purchase","Please add items to the purchase.":"Please add items to the purchase.","Purchase completed successfully.":"Purchase completed successfully.","Purchase failed:":"Purchase failed:","Alert":"Alert","OK":"OK","Confirm":"Confirm","Success":"Success","Error":"Error","Deleted":"Deleted","Lena Hai":"Receivable","Dena Hai":"Payable","Settled":"Settled","Language":"Language","Error opening database...":"Error opening database. Please check browser permissions and disable private mode.","Database Error":"Database Error", "Item Total": "Item Total", "Associated Entity:": "Associated Entity:", "Sale Details": "Sale Details", "Purchase Details": "Purchase Details", "Items": "Items", "Print Bill": "Print Bill", "Delete Transaction": "Delete Transaction", "Process Return": "Process Return", "Return Notes (Optional)": "Return Notes (Optional)", "Confirm Return": "Confirm Return", "Transaction ID:": "Transaction ID:", "Customer/Supplier:": "Customer/Supplier:", "Original Amount:": "Original Amount:", "Items to Return": "Items to Return", "Max Qty": "Max Qty", "Return Qty": "Return Qty", "Refund/Credit Amount": "Refund/Credit Amount", "Return processed successfully.":"Return processed successfully.", "Return failed:":"Return failed:", "Are you sure you want to delete this sale/purchase? This will revert stock and Khata entries.":"Are you sure you want to delete this sale/purchase? This will revert stock and Khata entries.", "Sale/Purchase deleted successfully.":"Sale/Purchase deleted successfully.", "Cannot return more than original quantity.":"Cannot return more than original quantity.", "Invalid return quantity.":"Invalid return quantity.", "Please enter a reason for the return.":"Please enter a reason for the return.", "Cannot process return for zero quantity.":"Cannot process return for zero quantity.", "Refund/Return": "Refund/Return", "Supplier Return": "Supplier Return", "Grand Total:": "Grand Total:", "Balance Due:": "Balance Due:", "Thank you for your business!": "Thank you for your business!", "Bill/Invoice": "Bill/Invoice", "Bill": "Bill", "Invoice": "Invoice", "Info": "Info", "Select a product from the table first, then click the '📦' icon to adjust its stock.": "Select a product from the table first, then click the '📦' icon to adjust its stock.", "Settings saved successfully.": "Settings saved successfully."
+            en: {"Shop Management System":"Shop Management System","Dashboard":"Dashboard","Sales":"Sales","Purchases":"Purchases","Customers":"Customers","Suppliers":"Suppliers","Inventory":"Inventory","Reports":"Reports","Settings":"Settings","Total Customers":"Total Customers","Receivables (Lena Hai)":"Receivables (Lena Hai)","Payables (Dena Hai)":"Payables (Dena Hai)","Low Stock Items":"Low Stock Items","Total Inventory Value":"Total Inventory Value","Backup & Restore":"Backup & Restore","Backup Data (JSON)":"Backup Data (JSON)","Restore Data (JSON)":"Restore Data (JSON)","Sales History":"Sales History","New Sale":"New Sale","Date":"Date","Customer":"Customer","Amount":"Amount","Status":"Status","Actions":"Actions","Purchase History":"Purchase History","New Purchase":"New Purchase","Supplier":"Supplier","Add New Customer":"Add New Customer","Search Customers...":"Search Customers...","Name":"Name","Phone":"Phone","Balance":"Balance","no_customers_found":"No customers found.","Edit":"Edit","Delete":"Delete","Customer Details":"Customer Details","Back to List":"Back to List","Address":"Address","Current Balance:":"Current Balance:","Transactions":"Transactions","Add Manual Transaction":"Add Manual Transaction","no_transactions_found":"No transactions found.","Add New Supplier":"Add New Supplier","Search Suppliers...":"Search Suppliers...","no_suppliers_found":"No suppliers found.","Supplier Details":"Supplier Details","Product Inventory":"Product Inventory","Add New Product":"Add New Product","Search Products...":"Search Products...","Product Name":"Product Name","Category":"Category","SKU":"SKU","Sale Price":"Sale Price","Purchase Price":"Purchase Price","Stock":"Stock","no_products_found":"No products found.","Adjust Stock":"Adjust Stock","Report Type":"Report Type","Sales Report":"Sales Report","Purchase Report":"Purchase Report","Profit & Loss Report":"Profit & Loss Report","Inventory Report":"Inventory Report","Customer Ledger":"Customer Ledger","Supplier Ledger":"Supplier Ledger","Start Date":"Start Date","End Date":"End Date","Select Entity":"Select Entity","Generate Report":"Generate Report","Print / PDF":"Print / PDF","Export to Excel (CSV)":"Export to Excel (CSV)","Select a report type and date range, then click 'Generate Report'.":"Select a report type and date range, then click 'Generate Report'.","Shop Name":"Shop Name","Shop Phone":"Shop Phone","Shop Address":"Shop Address","Save Settings":"Save Settings","Data Import/Export":"Data Import/Export","Export Customers":"Export Customers","Export Products":"Export Products","Export All Transactions":"Export All Transactions","Phone (Optional)":"Phone (Optional)","Address (Optional)":"Address (Optional)","Save Customer":"Save Customer","customer_saved_successfully":"Customer saved successfully.","confirm_delete_customer":"Are you sure you want to delete this customer? Their transaction history will remain for reporting.","customer_deleted_successfully":"Customer deleted successfully.","customer_not_found":"Customer not found.","Save Supplier":"Save Supplier","supplier_saved_successfully":"Supplier saved successfully.","confirm_delete_supplier":"Are you sure you want to delete this supplier? Their transaction history will remain for reporting.","supplier_deleted_successfully":"Supplier deleted successfully.","supplier_not_found":"Supplier not found.","Category (Optional)":"Category (Optional)","SKU / Barcode (Optional)":"SKU / Barcode (Optional)","Sale Price (Rs)":"Sale Price (Rs)","Purchase Price (Rs)":"Purchase Price (Rs)","Initial Stock Quantity":"Initial Stock Quantity","Low Stock Alert Level":"Low Stock Alert Level","Save Product":"Save Product","product_saved_successfully":"Product saved successfully.","confirm_delete_product":"Are you sure you want to delete this product?","product_deleted_successfully":"Product deleted successfully.","Edit Product":"Edit Product","In Stock":"In Stock","Out of Stock":"Out of Stock","Low Stock":"Low Stock","Adjust Stock for":"Adjust Stock for","Current Stock":"Current Stock","Adjustment Type":"Adjustment Type","Add Stock":"Add Stock","Deduct Stock":"Deduct Stock","Quantity to Adjust":"Quantity to Adjust","Reason (e.g., Damage, Theft)":"Reason (e.g., Damage, Theft)","Apply Adjustment":"Apply Adjustment","Stock adjusted successfully.":"Stock adjusted successfully.","Quantity must be positive.":"Quantity must be positive.","Reason is required.":"Reason is required.","Cannot deduct more than current stock.":"Cannot deduct more than current stock.","Stock adjustment failed:":"Stock adjustment failed:","Add Manual Transaction for":"Add Manual Transaction for","Transaction Type":"Transaction Type","Debit (Payment Made / Sale)":"Debit (Payment Made / Sale)","Credit (Payment Received)":"Credit (Payment Received)","Amount (Rs)":"Amount (Rs)","Description":"Description","Save Transaction":"Save Transaction","transaction_saved_successfully":"Transaction saved successfully.","Are you sure you want to delete this manual transaction?":"Are you sure you want to delete this manual transaction?","Manual transaction deleted successfully.":"Manual transaction deleted successfully.","New Sale / Invoice":"New Sale / Invoice","Customer (Optional)":"Customer (Optional)","Add Products":"Add Products","Product":"Product","Quantity":"Quantity","Add Item":"Add Item","Qty":"Qty","Price":"Price","Total":"Total","Total Amount:":"Total Amount:","Payment Status":"Payment Status","Paid (Cash Sale)":"Paid (Cash Sale)","Credit (Add to Khata)":"Credit (Add to Khata)","Partially Paid":"Partially Paid","Amount Paid":"Amount Paid","Complete Sale":"Complete Sale","Please add items to the sale.":"Please add items to the sale.","Selected customer is required for credit sales.":"Selected customer is required for credit sales.","Selected customer is required for partial sales.":"Selected customer is required for partial sales.","Amount paid cannot be equal to or greater than total for a partial payment.":"Amount paid cannot be equal to or greater than total for a partial payment.","Amount paid must be greater than zero for a partial payment.":"Amount paid must be greater than zero for a partial payment.","Sale completed successfully.":"Sale completed successfully.","Sale failed:":"Sale failed:","New Purchase":"New Purchase","Unit Price":"Unit Price","Paid":"Paid","Complete Purchase":"Complete Purchase","Please add items to the purchase.":"Please add items to the purchase.","Purchase completed successfully.":"Purchase completed successfully.","Purchase failed:":"Purchase failed:","Alert":"Alert","OK":"OK","Confirm":"Confirm","Success":"Success","Error":"Error","Deleted":"Deleted","Lena Hai":"Receivable","Dena Hai":"Payable","Settled":"Settled","Language":"Language","Error opening database...":"Error opening database. Please check browser permissions and disable private mode.","Database Error":"Database Error", "Item Total": "Item Total", "Associated Entity:": "Associated Entity:", "Sale Details": "Sale Details", "Purchase Details": "Purchase Details", "Items": "Items", "Print Bill": "Print Bill", "Delete Transaction": "Delete Transaction", "Process Return": "Process Return", "Return Notes (Optional)": "Return Notes (Optional)", "Confirm Return": "Confirm Return", "Transaction ID:": "Transaction ID:", "Customer/Supplier:": "Customer/Supplier:", "Original Amount:": "Original Amount:", "Items to Return": "Items to Return", "Max Qty": "Max Qty", "Return Qty": "Return Qty", "Refund/Credit Amount": "Refund/Credit Amount", "Return processed successfully.":"Return processed successfully.", "Return failed:":"Return failed:", "Are you sure you want to delete this sale/purchase? This will revert stock and Khata entries.":"Are you sure you want to delete this sale/purchase? This will revert stock and Khata entries.", "Sale/Purchase deleted successfully.":"Sale/Purchase deleted successfully.", "Cannot return more than original quantity.":"Cannot return more than original quantity.", "Invalid return quantity.":"Invalid return quantity.", "Please enter a reason for the return.":"Please enter a reason for the return.", "Cannot process return for zero quantity.":"Cannot process return for zero quantity.", "Refund/Return": "Refund/Return", "Supplier Return": "Supplier Return", "Grand Total:": "Grand Total:", "Balance Due:": "Balance Due:", "Thank you for your business!": "Thank you for your business!", "Bill/Invoice": "Bill/Invoice", "Bill": "Bill", "Invoice": "Invoice", "Info": "Info", "Select a product from the table first, then click the '94' icon to adjust its stock.": "Select a product from the table first, then click the '94' icon to adjust its stock.", "Settings saved successfully.": "Settings saved successfully."
             },
-            ur: {"Shop Management System":"شاپ مینجمنٹ سسٹم","Dashboard":"ڈیش بورڈ","Sales":"فروخت","Purchases":"خریداری","Customers":"صارفین","Suppliers":"سپلائرز","Inventory":"انوینٹری","Reports":"رپورٹس","Settings":"سیٹنگز","Total Customers":"کل صارفین","Receivables (Lena Hai)":"واجبات (لینا ہے)","Payables (Dena Hai)":"واجب الادا (دینا ہے)","Low Stock Items":"کم اسٹاک آئٹمز","Total Inventory Value":"کل انوینٹری مالیت","Backup & Restore":"بیک اپ اور بحال کریں","Backup Data (JSON)":"ڈیٹا بیک اپ (JSON)","Restore Data (JSON)":"ڈیٹا بحال کریں (JSON)","Sales History":"فروخت کی سرگزشت","New Sale":"نئی فروخت","Date":"تاریخ","Customer":"صارف","Amount":"رقم","Status":"حیثیت","Actions":"کاروائیاں","Purchase History":"خریداری کی سرگزشت","New Purchase":"نئی خریداری","Supplier":"سپلائر","Add New Customer":"نیا صارف شامل کریں","Search Customers...":"صارفین تلاش کریں...","Name":"نام","Phone":"فون","Balance":"بیلنس","no_customers_found":"کوئی صارف نہیں ملا۔","Edit":"ترمیم","Delete":"حذف کریں","Customer Details":"صارف کی تفصیلات","Back to List":"فہرست پر واپس","Address":"پتہ","Current Balance:":"موجودہ بیلنس:","Transactions":"لین دین","Add Manual Transaction":"دستی لین دین شامل کریں","no_transactions_found":"کوئی لین دین نہیں ملا۔","Add New Supplier":"نیا سپلائر شامل کریں","Search Suppliers...":"سپلائرز تلاش کریں...","no_suppliers_found":"کوئی سپلائر نہیں ملا۔","Supplier Details":"سپلائر کی تفصیلات","Product Inventory":"مصنوعات کی انوینٹری","Add New Product":"نئی پروڈکٹ شامل کریں","Search Products...":"پروڈکٹس تلاش کریں...","Product Name":"پروڈکٹ کا نام","Category":"زمرہ","SKU":"ایس کے یو","Sale Price":"فروخت کی قیمت","Purchase Price":"خریداری کی قیمت","Stock":"اسٹاک","no_products_found":"کوئی پروڈکٹ نہیں ملی۔","Adjust Stock":"اسٹاک ایڈجسٹ کریں","Report Type":"رپورٹ کی قسم","Sales Report":"سیلز رپورٹ","Purchase Report":"پرچیز رپورٹ","Profit & Loss Report":"نفع و نقصان کی رپورٹ","Inventory Report":"انوینٹری رپورٹ","Customer Ledger":"کسٹمر لیجر","Supplier Ledger":"سپلائر لیجر","Start Date":"شروعاتی تاریخ","End Date":"اختتامی تاریخ","Select Entity":"اینٹیٹی منتخب کریں","Generate Report":"رپورٹ بنائیں","Print / PDF":"پرنٹ / پی ڈی ایف","Export to Excel (CSV)":"ایکسل میں ایکسپورٹ","Select a report type and date range, then click 'Generate Report'.":"رپورٹ کی قسم اور تاریخ کی حد منتخب کریں، پھر 'رپورٹ بنائیں' پر کلک کریں۔","Shop Name":"دکان کا نام","Shop Phone":"دکان کا فون","Shop Address":"دکان کا پتہ","Save Settings":"سیٹنگز محفوظ کریں","Data Import/Export":"ڈیٹا درآمد/برآمد","Export Customers":"صارفین برآمد کریں","Export Products":"مصنوعات برآمد کریں","Export All Transactions":"تمام لین دین برآمد کریں","Phone (Optional)":"فون (اختیاری)","Address (Optional)":"پتہ (اختیاری)","Save Customer":"صارف محفوظ کریں","customer_saved_successfully":"صارف کامیابی سے محفوظ ہو گیا۔","confirm_delete_customer":"کیا آپ واقعی اس صارف کو حذف کرنا چاہتے ہیں؟ ان کی لین دین کی تاریخ رپورٹنگ کے لیے باقی رہے گی۔","customer_deleted_successfully":"صارف کامیابی سے حذف ہو گیا۔","customer_not_found":"صارف نہیں ملا۔","Save Supplier":"سپلائر محفوظ کریں","supplier_saved_successfully":"سپلائر کامیابی سے محفوظ ہو گیا۔","confirm_delete_supplier":"کیا آپ واقعی اس سپلائر کو حذف کرنا چاہتے ہیں؟ ان کی لین دین کی تاریخ رپورٹنگ کے لیے باقی رہے گی۔","supplier_deleted_successfully":"سپلائر کامیابی سے حذف ہو گیا۔","supplier_not_found":"سپلائر نہیں ملا۔","Category (Optional)":"زمرہ (اختیاری)","SKU / Barcode (Optional)":"ایس کے یو / بار کوڈ (اختیاری)","Sale Price (Rs)":"فروخت کی قیمت (روپے)","Purchase Price (Rs)":"خریداری کی قیمت (روپے)","Initial Stock Quantity":"ابتدائی اسٹاک مقدار","Low Stock Alert Level":"کم اسٹاک الرٹ لیول","Save Product":"پروڈکٹ محفوظ کریں","product_saved_successfully":"پروڈکٹ کامیابی سے محفوظ ہو گیا۔","confirm_delete_product":"کیا آپ واقعی اس پروڈکٹ کو حذف کرنا چاہتے ہیں؟","product_deleted_successfully":"پروڈکٹ کامیابی سے حذف ہو گئی۔","Edit Product":"پروڈکٹ میں ترمیم کریں","In Stock":"اسٹاک میں ہے","Out of Stock":"اسٹاک ختم","Low Stock":"کم اسٹاک","Adjust Stock for":"اسٹاک ایڈجسٹ کریں","Current Stock":"موجودہ اسٹاک","Adjustment Type":"ایڈجسٹمنٹ کی قسم","Add Stock":"اسٹاک شامل کریں","Deduct Stock":"اسٹاک کم کریں","Quantity to Adjust":"ایڈجسٹ کرنے کی مقدار","Reason (e.g., Damage, Theft)":"وجہ (مثلاً، نقصان، چوری)","Apply Adjustment":"ایڈجسٹمنٹ لاگو کریں","Stock adjusted successfully.":"اسٹاک کامیابی سے ایڈجسٹ ہو گیا۔","Quantity must be positive.":"مقدار مثبت ہونی چاہیے۔","Reason is required.":"وجہ درکار ہے۔","Cannot deduct more than current stock.":"موجودہ اسٹاک سے زیادہ کم نہیں کیا جا سکتا۔","Stock adjustment failed:":"اسٹاک ایڈجسٹمنٹ ناکام:","Add Manual Transaction for":"کے لیے دستی لین دین شامل کریں","Transaction Type":"لین دین کی قسم","Debit (Payment Made / Sale)":"ڈیبٹ (ادائیگی کی / فروخت)","Credit (Payment Received)":"کریڈٹ (ادائیگی وصول کی)","Amount (Rs)":"رقم (روپے)","Description":"تفصیل","Save Transaction":"لین دین محفوظ کریں","transaction_saved_successfully":"لین دین کامیابی سے محفوظ ہو گیا۔","Are you sure you want to delete this manual transaction?":"کیا آپ واقعی اس دستی لین دین کو حذف کرنا چاہتے ہیں؟","Manual transaction deleted successfully.":"دستی لین دین کامیابی سے حذف ہو گیا۔","New Sale / Invoice":"نئی فروخت / انوائس","Customer (Optional)":"صارف (اختیاری)","Add Products":"مصنوعات شامل کریں","Product":"پروڈکٹ","Quantity":"مقدار","Add Item":"آئٹم شامل کریں","Qty":"مقدار","Price":"قیمت","Total":"کل","Total Amount:":"کل رقم:","Payment Status":"ادائیگی کی حیثیت","Paid (Cash Sale)":"ادا شدہ (نقد فروخت)","Credit (Add to Khata)":"ادھار (کھاتہ میں شامل کریں)","Partially Paid":"جزوی طور پر ادا شدہ","Amount Paid":"ادا شدہ رقم","Complete Sale":"فروخت مکمل کریں","Please add items to the sale.":"براہ کرم فروخت میں آئٹمز شامل کریں۔","Selected customer is required for credit sales.":"ادھار فروخت کے لیے صارف کا انتخاب ضروری ہے۔","Selected customer is required for partial sales.":"جزوی فروخت کے لیے صارف کا انتخاب ضروری ہے۔","Amount paid cannot be equal to or greater than total for a partial payment.":"جزوی ادائیگی کے لیے ادا شدہ رقم کل رقم کے برابر یا اس سے زیادہ نہیں ہو سکتی۔","Amount paid must be greater than zero for a partial payment.":"جزوی ادائیگی کے لیے ادا شدہ رقم صفر سے زیادہ ہونی چاہیے۔","Sale completed successfully.":"فروخت کامیابی سے مکمل ہوئی۔","Sale failed:":"فروخت ناکام:","New Purchase":"نئی خریداری","Unit Price":"فی یونٹ قیمت","Paid":"ادا شدہ","Complete Purchase":"خریداری مکمل کریں","Please add items to the purchase.":"براہ کرم خریداری میں آئٹمز شامل کریں۔","Purchase completed successfully.":"خریداری کامیابی سے مکمل ہوئی۔","Purchase failed:":"خریداری ناکام:","Alert":"انتباہ","OK":"ٹھیک ہے","Confirm":"تصدیق کریں","Success":"کامیابی","Error":"خرابی","Deleted":"حذف کر دیا گیا۔","Lena Hai":"لینا ہے","Dena Hai":"دینا ہے","Settled":"حساب برابر","Language":"زبان","Error opening database...":"ڈیٹا بیس کھولنے میں خرابی۔ براہ کرم براؤزر کی اجازت کو چیک کریں اور نجی موڈ کو غیر فعال کریں۔","Database Error":"ڈیٹا بیس کی خرابی", "Item Total": "آئٹم کل", "Associated Entity:": "متعلقہ اینٹیٹی:", "Sale Details": "فروخت کی تفصیلات", "Purchase Details": "خریداری کی تفصیلات", "Items": "آئٹمز", "Print Bill": "بل پرنٹ کریں", "Delete Transaction": "لین دین حذف کریں", "Process Return": "واپسی پروسیس کریں", "Return Notes (Optional)": "واپسی کے نوٹس (اختیاری)", "Confirm Return": "واپسی کی تصدیق کریں", "Transaction ID:": "لین دین ID:", "Customer/Supplier:": "صارف/سپلائر:", "Original Amount:": "اصل رقم:", "Items to Return": "واپس کرنے کے آئٹمز", "Max Qty": "زیادہ سے زیادہ مقدار", "Return Qty": "واپس کی مقدار", "Refund/Credit Amount": "رقم کی واپسی/کریڈٹ", "Return processed successfully.":"واپسی کامیابی سے پروسیس ہو گئی۔", "Return failed:":"واپسی ناکام:", "Are you sure you want to delete this sale/purchase? This will revert stock and Khata entries.":"کیا آپ واقعی اس فروخت/خریداری کو حذف کرنا چاہتے ہیں؟ یہ اسٹاک اور کھاتہ کے اندراجات کو واپس کر دے گا۔", "Sale/Purchase deleted successfully.":"فروخت/خریداری کامیابی سے حذف ہو گئی۔", "Cannot return more than original quantity.":"اصل مقدار سے زیادہ واپس نہیں کیا جا سکتا۔", "Invalid return quantity.":"غلط واپسی مقدار۔", "Please enter a reason for the return.":"براہ کرم واپسی کی وجہ درج کریں۔", "Cannot process return for zero quantity.":"صفر مقدار کے لیے واپسی پروسیس نہیں کی جا سکتی۔", "Refund/Return": "رقم کی واپسی/واپسی", "Supplier Return": "سپلائر واپسی", "Grand Total:": "کل رقم:", "Balance Due:": "بقایا رقم:", "Thank you for your business!": "آپ کے کاروبار کا شکریہ!", "Bill/Invoice": "بل/انوائس", "Bill": "بل", "Invoice": "انوائس", "Info": "معلومات", "Select a product from the table first, then click the '📦' icon to adjust its stock.": "براہ کرم پہلے ٹیبل سے ایک پروڈکٹ منتخب کریں، پھر اس کا اسٹاک ایڈجسٹ کرنے کے لیے '📦' آئیکن پر کلک کریں۔", "Settings saved successfully.": "سیٹنگز کامیابی سے محفوظ ہو گئیں۔"
+            ur: {"Shop Management System":"121916 19141014191011 11111119","Dashboard":"161412 10121916","Sales":"1519121612","Purchases":"16191417191914","Customers":"131919151410","Suppliers":"11161819181910","Inventory":"1910121410111914","Reports":"191612191111","Settings":"111411101510","Total Customers":"1918 131919151410","Receivables (Lena Hai)":"121914101912 (18141019 1310)","Payables (Dena Hai)":"12191410 1918191719 (17141019 1310)","Low Stock Items":"1919 1911111919 1418111910","Total Inventory Value":"1918 1910121410111914 1919181412","Backup & Restore":"101419 1916 191219 10151918 19191416","Backup Data (JSON)":"16141119 101419 1916 (JSON)","Restore Data (JSON)":"16141119 10151918 19191416 (JSON)","Sales History":"1519121612 1914 111915101212","New Sale":"101814 1519121612","Date":"1219191416","Customer":"13191915","Amount":"191619","Status":"1514131412","Actions":"191919121918141916","Purchase History":"16191417191914 1914 111915101212","New Purchase":"101814 16191417191914","Supplier":"111618191819","Add New Customer":"101419 13191915 12191918 19191416","Search Customers...":"131919151410 12181912 19191416...","Name":"101919","Phone":"151210","Balance":"1014181011","no_customers_found":"19121814 13191915 10131416 19181912","Edit":"1219191419","Delete":"151815 19191416","Customer Details":"13191915 1914 12151314181912","Back to List":"1513191112 1619 12191611","Address":"161213","Current Balance:":"191214121713 1014181011:","Transactions":"181410 171410","Add Manual Transaction":"17111214 181410 171410 12191918 19191416","no_transactions_found":"19121814 181410 171410 10131416 19181912","Add New Supplier":"101419 111618191819 12191918 19191416","Search Suppliers...":"11161819181910 12181912 19191416...","no_suppliers_found":"19121814 111618191819 10131416 19181912","Supplier Details":"111618191819 1914 12151314181912","Product Inventory":"19131012171912 1914 1910121410111914","Add New Product":"101814 161912161911 12191918 19191416","Search Products...":"16191216191111 12181912 19191416...","Product Name":"161912161911 1919 101919","Category":"10191913","SKU":"191411 1910 1412","Sale Price":"1519121612 1914 16141912","Purchase Price":"16191417191914 1914 16141912","Stock":"1911111919","no_products_found":"19121814 161912161911 10131416 19181412","Adjust Stock":"1911111919 191416141111 19191416","Report Type":"1916121911 1914 161119","Sales Report":"11141810 1916121911","Purchase Report":"1619141410 1916121911","Profit & Loss Report":"101517 12 1016131910 1914 1916121911","Inventory Report":"1910121410111914 1916121911","Customer Ledger":"1911111919 18141419","Supplier Ledger":"111618191819 18141419","Start Date":"12191217191214 1219191416","End Date":"19161212191914 1219191416","Select Entity":"19141011141114 1910121610 19191416","Generate Report":"1916121911 101019181416","Print / PDF":"16191011 / 1614 1614 191415","Export to Excel (CSV)":"1914191118 191416 1914191116121911","Select a report type and date range, then click 'Generate Report'.":"1916121911 1914 161119 191219 1219191416 1914 1517 1910121610 1919141612 161019 '1916121911 101019181416' 1619 191819 1919141612","Shop Name":"17191910 1919 101919","Shop Phone":"17191910 1919 151210","Shop Address":"17191910 1919 161213","Save Settings":"111411101510 1915151216 19191416","Data Import/Export":"16141119 1719141917/1019141917","Export Customers":"131919151410 1019141917 19191416","Export Products":"19131012171912 1019141917 19191416","Export All Transactions":"12191919 181410 171410 1019141917 19191416","Phone (Optional)":"151210 (19161214191914)","Address (Optional)":"161213 (19161214191914)","Save Customer":"13191915 1915151216 19191416","customer_saved_successfully":"13191915 19191914191014 1110 1915151216 1312 15141912","confirm_delete_customer":"191419 1416 1219161714 1911 13191915 1912 151815 19191019 1419131210 13141611 1910 1914 181410 171410 1914 1219191416 19161219111015 1910 181410 10191614 191310 151412","customer_deleted_successfully":"13191915 19191914191014 1110 151815 1312 15141912","customer_not_found":"13191915 10131416 19181912","Save Supplier":"111618191819 1915151216 19191416","supplier_saved_successfully":"111618191819 19191914191014 1110 1915151216 1312 15141912","confirm_delete_supplier":"191419 1416 1219161714 1911 111618191819 1912 151815 19191019 1419131210 13141611 1910 1914 181410 171410 1914 1219191416 19161219111015 1910 181410 10191614 191310 151412","supplier_deleted_successfully":"111618191819 19191914191014 1110 151815 1312 15141912","supplier_not_found":"111618191819 10131416 19181912","Category (Optional)":"10191913 (19161214191914)","SKU / Barcode (Optional)":"191411 1910 1412 / 101919 191216 (19161214191914)","Sale Price (Rs)":"1519121612 1914 16141912 (19121610)","Purchase Price (Rs)":"16191417191914 1914 16141912 (19121610)","Initial Stock Quantity":"19101217191814 1911111919 1916171919","Low Stock Alert Level":"1919 1911111919 19181911 18141218","Save Product":"161912161911 1915151216 19191416","product_saved_successfully":"161912161911 19191914191014 1110 1915151216 1312 15141912","confirm_delete_product":"191419 1416 1219161714 1911 161912161911 1912 151815 19191019 1419131210 13141611","product_deleted_successfully":"161912161911 19191914191014 1110 151815 1312 15181412","Edit Product":"161912161911 191416 1219191419 19191416","In Stock":"1911111919 191416 1310","Out of Stock":"1911111919 161219","Low Stock":"1919 1911111919","Adjust Stock for":"1911111919 191416141111 19191416","Current Stock":"191214121713 1911111919","Adjustment Type":"191416141111191011 1914 161119","Add Stock":"1911111919 12191918 19191416","Deduct Stock":"1911111919 1919 19191416","Quantity to Adjust":"191416141111 19191010 1914 1916171919","Reason (e.g., Damage, Theft)":"121413 (191318191512 101613191012 14121914)","Apply Adjustment":"191416141111191011 18191512 19191416","Stock adjusted successfully.":"1911111919 19191914191014 1110 191416141111 1312 15141912","Quantity must be positive.":"1916171919 19131012 13121014 141913141012","Reason is required.":"121413 1719191919 131012","Cannot deduct more than current stock.":"191214121713 1911111919 1110 1014191713 1919 10131416 191419 1419 1119121912","Stock adjustment failed:":"1911111919 191416141111191011 1019191919:","Add Manual Transaction for":"1910 181410 17111214 181410 171410 12191918 19191416","Transaction Type":"181410 171410 1914 161119","Debit (Payment Made / Sale)":"16141011 (19171918141514 1914 / 1519121612)","Credit (Payment Received)":"1919141611 (19171918141514 12131218 1914)","Amount (Rs)":"191619 (19121610)","Description":"1215131418","Save Transaction":"181410 171410 1915151216 19191416","transaction_saved_successfully":"181410 171410 19191914191014 1110 1915151216 1312 15141912","Are you sure you want to delete this manual transaction?":"191419 1416 1219161714 1911 17111214 181410 171410 1912 151815 19191019 1419131210 13141611","Manual transaction deleted successfully.":"17111214 181410 171410 19191914191014 1110 151815 1312 15141912","New Sale / Invoice":"101814 1519121612 / 191012191811","Customer (Optional)":"13191915 (19161214191914)","Add Products":"19131012171912 12191918 19191416","Product":"161912161911","Quantity":"1916171919","Add Item":"14181119 12191918 19191416","Qty":"1916171919","Price":"16141912","Total":"1918","Total Amount:":"1918 191619:","Payment Status":"19171918141514 1914 1514131412","Paid (Cash Sale)":"191719 121713 (101617 1519121612)","Credit (Add to Khata)":"1917101919 (1910191213 191416 12191918 19191416)","Partially Paid":"14101214 151219 1619 191719 121713","Amount Paid":"191719 121713 191619","Complete Sale":"1519121612 19191918 19191416","Please add items to the sale.":"10191913 191919 1519121612 191416 1418111910 12191918 1919141612","Selected customer is required for credit sales.":"1917101919 1519121612 1910 181410 13191915 1919 191012161910 1419121914 131012","Selected customer is required for partial sales.":"14101214 1519121612 1910 181410 13191915 1919 191012161910 1419121914 131012","Amount paid cannot be equal to or greater than total for a partial payment.":"14101214 19171918141514 1910 181410 191719 121713 191619 1918 191619 1910 1019191019 1419 1911 1110 1014191713 10131416 1312 1119121412","Amount paid must be greater than zero for a partial payment.":"14101214 19171918141514 1910 181410 191719 121713 191619 131519 1110 1014191713 13121014 141913141012","Sale completed successfully.":"1519121612 19191914191014 1110 19191918 1312181412","Sale failed:":"1519121612 1019191919:","New Purchase":"101814 16191417191914","Unit Price":"1514 14121011 16141912","Paid":"191719 121713","Complete Purchase":"16191417191914 19191918 19191416","Please add items to the purchase.":"10191913 191919 16191417191914 191416 1418111910 12191918 1919141612","Purchase completed successfully.":"16191417191914 19191914191014 1110 19191918 1312181412","Purchase failed:":"16191417191914 1019191919:","Alert":"191012101913","OK":"11101419 1310","Confirm":"1213171416 19191416","Success":"19191914191014","Error":"1619191014","Deleted":"151815 1919 171419 15141912","Lena Hai":"18141019 1310","Dena Hai":"17141019 1310","Settled":"15111910 1019191019","Language":"10101910","Error opening database...":"16141119 101411 191012181010 191416 161919101412 10191913 191919 101919161019 1914 1914191012 1912 141419 19191416 191219 101414 191216 1912 181419 15171918 1919141612","Database Error":"16141119 101411 1914 1619191014", "Item Total": "14181119 1918", "Associated Entity:": "191217181613 19141011141114:", "Sale Details": "1519121612 1914 12151314181912", "Purchase Details": "16191417191914 1914 12151314181912", "Items": "1418111910", "Print Bill": "1018 16191011 19191416", "Delete Transaction": "181410 171410 151815 19191416", "Process Return": "1219161114 161912111411 19191416", "Return Notes (Optional)": "1219161114 1910 10121111 (19161214191914)", "Confirm Return": "1219161114 1914 1213171416 19191416", "Transaction ID:": "181410 171410 ID:", "Customer/Supplier:": "13191915/111618191819:", "Original Amount:": "191318 191619:", "Items to Return": "12191611 19191010 1910 1418111910", "Max Qty": "1014191713 1110 1014191713 1916171919", "Return Qty": "12191611 1914 1916171919", "Refund/Credit Amount": "191619 1914 1219161114/1919141611", "Return processed successfully.":"1219161114 19191914191014 1110 161912111411 1312 15181412", "Return failed:":"1219161114 1019191919:", "Are you sure you want to delete this sale/purchase? This will revert stock and Khata entries.":"191419 1416 1219161714 1911 1519121612/16191417191914 1912 151815 19191019 1419131210 13141611 1413 1911111919 191219 1910191213 1910 1910171919141912 1912 12191611 1919 1710 151912", "Sale/Purchase deleted successfully.":"1519121612/16191417191914 19191914191014 1110 151815 1312 15181412", "Cannot return more than original quantity.":"191318 1916171919 1110 1014191713 12191611 10131416 191419 1419 1119121912", "Invalid return quantity.":"181815 1219161114 191617191912", "Please enter a reason for the return.":"10191913 191919 1219161114 1914 121413 171914 1919141612", "Cannot process return for zero quantity.":"131519 1916171919 1910 181410 1219161114 161912111411 10131416 1914 1419 1119121412", "Refund/Return": "191619 1914 1219161114/1219161114", "Supplier Return": "111618191819 1219161114", "Grand Total:": "1918 191619:", "Balance Due:": "1016191419 191619:", "Thank you for your business!": "1416 1910 19191912101919 1919 1219191413!", "Bill/Invoice": "1018/191012191811", "Bill": "1018", "Invoice": "191012191811", "Info": "19171812191912", "Select a product from the table first, then click the '94' icon to adjust its stock.": "10191913 191919 16131810 11141018 1110 191419 161912161911 1910121610 1919141612 161019 1911 1919 1911111919 191416141111 19191010 1910 181410 '94' 1418141910 1619 191819 1919141612", "Settings saved successfully.": "111411101510 19191914191014 1110 1915151216 1312 1518141612"
             }
         };
 
@@ -1729,7 +1693,7 @@
                  body.insertRow().innerHTML = `
                     <td>${formatDate(sale.date)}</td> <td>${customerName}</td> <td>${formatCurrency(sale.totalAmount)}</td>
                     <td>${statusText}</td>
-                    <td class="no-print"><button class="btn btn-info btn-icon" onclick="showTransactionDetails('sale', ${sale.id})">📄</button></td>`;
+                    <td class="no-print"><button class="btn btn-info btn-icon" onclick="showTransactionDetails('sale', ${sale.id})">90</button></td>`;
              }
         }
 
@@ -1853,7 +1817,7 @@
                  body.insertRow().innerHTML = `
                     <td>${formatDate(purchase.date)}</td><td>${supplierName}</td><td>${formatCurrency(purchase.totalAmount)}</td>
                     <td>${statusText}</td>
-                    <td class="no-print"><button class="btn btn-info btn-icon" onclick="showTransactionDetails('purchase', ${purchase.id})">📄</button></td>`;
+                    <td class="no-print"><button class="btn btn-info btn-icon" onclick="showTransactionDetails('purchase', ${purchase.id})">90</button></td>`;
              }
         }
 
@@ -2512,5 +2476,5 @@
             }
         });
     </script>
-</body>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

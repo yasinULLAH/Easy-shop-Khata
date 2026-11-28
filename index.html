@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yasin's Khata System</title>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Yasin's Khata System</title>
+<style>
         :root {
             --primary-color: #006400;
             --secondary-color: #8b4513;
@@ -649,372 +650,323 @@
             gap: 0.5rem;
         }
     </style>
-</head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-    <div class="container">
-        <header>
-            <div class="logo">
-                <h1>Pakistani Khata System</h1>
-                <span class="urdu" id="urduTitle" style="display: none;">پاکستانی کھاتہ سسٹم</span>
-            </div>
-            <div class="language-toggle">
-                <span id="langLabel">Urdu</span>
-                <label class="switch">
-                    <input type="checkbox" id="languageToggle">
-                    <span class="slider"></span>
-                </label>
-            </div>
-        </header>
-        
-        <div class="tab-container no-print">
-            <div class="tab active" data-tab="dashboard">Dashboard</div>
-            <div class="tab" data-tab="customers">Customers</div>
-            <div class="tab" data-tab="transactions">Transactions</div>
-            <div class="tab" data-tab="reports">Reports</div>
-            <div class="tab" data-tab="settings">Settings</div>
-        </div>
-        
-        <!-- Dashboard Tab -->
-        <div class="tab-content active" id="dashboard">
-            <div class="paper">
-                <h2>Khata Dashboard</h2>
-                <h3 class="urdu" style="display: none;">ڈیش بورڈ</h3>
-                
-                <div class="summary-grid">
-                    <div class="summary-box">
-                        <div class="summary-value" id="totalCustomers">0</div>
-                        <div class="summary-label">Total Customers</div>
-                    </div>
-                    <div class="summary-box">
-                        <div class="summary-value" id="totalDue">Rs. 0</div>
-                        <div class="summary-label">Total Due</div>
-                    </div>
-                    <div class="summary-box">
-                        <div class="summary-value" id="totalPaid">Rs. 0</div>
-                        <div class="summary-label">Total Paid</div>
-                    </div>
-                    <div class="summary-box">
-                        <div class="summary-value" id="currentBalance">Rs. 0</div>
-                        <div class="summary-label">Current Balance</div>
-                    </div>
-                </div>
-                
-                <h3>Recent Transactions</h3>
-                <div class="table-container">
-                    <table id="recentTransactions">
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Customer</th>
-                                <th>Type</th>
-                                <th>Amount</th>
-                                <th>Balance</th>
-                            </tr>
-                        </thead>
-                        <tbody></tbody>
-                    </table>
-                </div>
-                
-                <h3>Top Customers</h3>
-                <div class="table-container">
-                    <table id="topCustomers">
-                        <thead>
-                            <tr>
-                                <th>Customer</th>
-                                <th>Total Business</th>
-                                <th>Current Balance</th>
-                                <th>Last Transaction</th>
-                            </tr>
-                        </thead>
-                        <tbody></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Customers Tab -->
-        <div class="tab-content" id="customers">
-            <div class="paper">
-                <div class="toolbar">
-                    <div class="search-container">
-                        <input type="text" id="customerSearch" placeholder="Search customers...">
-                        <button id="searchCustomerBtn">Search</button>
-                    </div>
-                    <button id="addCustomerBtn">Add New Customer</button>
-                </div>
-                
-                <div class="customers-grid" id="customersGrid"></div>
-                
-                <div class="pagination" id="customersPagination"></div>
-            </div>
-        </div>
-        
-        <!-- Transactions Tab -->
-        <div class="tab-content" id="transactions">
-            <div class="paper">
-                <div class="toolbar">
-                    <div class="search-container">
-                        <input type="text" id="transactionSearch" placeholder="Search transactions...">
-                        <button id="searchTxnBtn">Search</button>
-                    </div>
-                    <div class="date-filters">
-                        <label>From: <input type="date" id="fromDate"></label>
-                        <label>To: <input type="date" id="toDate"></label>
-                        <button class="filter-btn" id="filterDateBtn">Filter</button>
-                    </div>
-                    <button id="addTransactionBtn">Add Transaction</button>
-                </div>
-                
-                <div class="table-container">
-                    <table id="transactionsTable">
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Customer</th>
-                                <th>Type</th>
-                                <th>Amount</th>
-                                <th>Method</th>
-                                <th>Balance</th>
-                                <th class="no-print">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody></tbody>
-                    </table>
-                </div>
-                
-                <div class="pagination" id="transactionsPagination"></div>
-            </div>
-        </div>
-        
-        <!-- Reports Tab -->
-        <div class="tab-content" id="reports">
-            <div class="paper">
-                <h2>Generate Reports</h2>
-                
-                <div class="form-group">
-                    <label for="reportType">Report Type</label>
-                    <select id="reportType">
-                        <option value="customer">Customer Statement</option>
-                        <option value="monthly">Monthly Summary</option>
-                        <option value="outstanding">Outstanding Balances</option>
-                    </select>
-                </div>
-                
-                <div id="reportCustomerSelect" class="form-group">
-                    <label for="reportCustomer">Select Customer</label>
-                    <select id="reportCustomer"></select>
-                </div>
-                
-                <div id="reportDateRange" class="form-group">
-                    <div class="date-filters">
-                        <label>From: <input type="date" id="reportFromDate"></label>
-                        <label>To: <input type="date" id="reportToDate"></label>
-                    </div>
-                </div>
-                
-                <button id="generateReportBtn">Generate Report</button>
-                <button id="printReportBtn" class="secondary">Print Report</button>
-                <button id="exportReportBtn" class="secondary">Export CSV</button>
-                
-                <div id="reportContainer" class="paper" style="margin-top: 2rem;"></div>
-            </div>
-        </div>
-        
-        <!-- Settings Tab -->
-        <div class="tab-content" id="settings">
-            <div class="paper">
-                <h2>Settings</h2>
-                
-                <div class="form-group">
-                    <label for="businessName">Business Name</label>
-                    <input type="text" id="businessName" placeholder="Enter your business name">
-                </div>
-                
-                <div class="form-group">
-                    <label for="businessPhone">Business Phone</label>
-                    <input type="text" id="businessPhone" placeholder="Enter your phone number">
-                </div>
-                
-                <div class="form-group">
-                    <label for="businessAddress">Business Address</label>
-                    <textarea id="businessAddress" placeholder="Enter your business address"></textarea>
-                </div>
-                
-                <button id="saveSettingsBtn">Save Settings</button>
-                
-                <h3 style="margin-top: 2rem;">Data Management</h3>
-                
-                <div class="backup-restore">
-                    <button id="backupDataBtn">Backup Data</button>
-                    <button id="restoreDataBtn" class="secondary">Restore Data</button>
-                </div>
-                
-                <div id="dropArea" class="drop-area">
-                    <p>Drag & drop backup file here or click to select file</p>
-                    <input type="file" id="fileInput" accept=".json" style="display: none;">
-                </div>
-                
-                <h3 style="margin-top: 2rem;">Reset Data</h3>
-                <p>Warning: This will delete all your data and cannot be undone!</p>
-                <button id="resetDataBtn" class="danger">Reset All Data</button>
-            </div>
-        </div>
-        
-        <!-- Add Customer Modal -->
-        <div id="addCustomerModal" class="modal">
-            <div class="modal-content">
-                <span class="close" id="closeCustomerModal">&times;</span>
-                <h2>Add New Customer</h2>
-                <h3 class="urdu" style="display: none;">نیا گاہک شامل کریں</h3>
-                
-                <div class="form-group">
-                    <label for="customerName">Customer Name</label>
-                    <label for="customerName">Customer Name</label>
-                    <label class="urdu" for="customerName" style="display: none;">گاہک کا نام</label>
-                    <input type="text" id="customerName" class="handwritten" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="customerPhone">Phone Number</label>
-                    <label class="urdu" for="customerPhone" style="display: none;">فون نمبر</label>
-                    <input type="text" id="customerPhone" class="handwritten">
-                </div>
-                
-                <div class="form-group">
-                    <label for="customerAddress">Address</label>
-                    <label class="urdu" for="customerAddress" style="display: none;">پتہ</label>
-                    <textarea id="customerAddress" class="handwritten"></textarea>
-                </div>
-                
-                <div class="form-group">
-                    <label for="customerNotes">Notes</label>
-                    <label class="urdu" for="customerNotes" style="display: none;">نوٹس</label>
-                    <textarea id="customerNotes" class="handwritten"></textarea>
-                </div>
-                
-                <input type="hidden" id="customerId">
-                <button id="saveCustomerBtn">Save Customer</button>
-                <button id="updateCustomerBtn" style="display: none;">Update Customer</button>
-            </div>
-        </div>
-        
-        <!-- Add Transaction Modal -->
-        <div id="addTransactionModal" class="modal">
-            <div class="modal-content">
-                <span class="close" id="closeTransactionModal">&times;</span>
-                <h2>Add New Transaction</h2>
-                <h3 class="urdu" style="display: none;">نیا لین دین شامل کریں</h3>
-                
-                <div class="form-group">
-                    <label for="transactionCustomer">Customer</label>
-                    <label class="urdu" for="transactionCustomer" style="display: none;">گاہک</label>
-                    <select id="transactionCustomer" required></select>
-                </div>
-                
-                <div class="form-group">
-                    <label for="transactionType">Transaction Type</label>
-                    <label class="urdu" for="transactionType" style="display: none;">لین دین کی قسم</label>
-                    <select id="transactionType" required>
-                        <option value="udhaar">Udhaar (Credit)</option>
-                        <option value="payment">Payment</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label for="transactionAmount">Amount (Rs.)</label>
-                    <label class="urdu" for="transactionAmount" style="display: none;">رقم (روپے)</label>
-                    <input type="number" id="transactionAmount" class="handwritten" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="transactionDate">Date</label>
-                    <label class="urdu" for="transactionDate" style="display: none;">تاریخ</label>
-                    <input type="date" id="transactionDate" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="paymentMethod">Payment Method</label>
-                    <label class="urdu" for="paymentMethod" style="display: none;">ادائیگی کا طریقہ</label>
-                    <select id="paymentMethod">
-                        <option value="cash">Cash</option>
-                        <option value="jazzcash">JazzCash</option>
-                        <option value="easypaisa">EasyPaisa</option>
-                        <option value="bank">Bank Transfer</option>
-                        <option value="other">Other</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label for="transactionNotes">Notes</label>
-                    <label class="urdu" for="transactionNotes" style="display: none;">نوٹس</label>
-                    <textarea id="transactionNotes" class="handwritten"></textarea>
-                </div>
-                
-                <input type="hidden" id="transactionId">
-                <button id="saveTransactionBtn">Save Transaction</button>
-                <button id="updateTransactionBtn" style="display: none;">Update Transaction</button>
-            </div>
-        </div>
-        
-        <!-- Customer Details Modal -->
-        <div id="customerDetailsModal" class="modal">
-            <div class="modal-content">
-                <span class="close" id="closeCustomerDetailsModal">&times;</span>
-                <div id="customerDetailsContent"></div>
-                
-                <div class="toolbar no-print">
-                    <button id="addTxnForCustomerBtn">Add Transaction</button>
-                    <button id="editCustomerBtn">Edit Customer</button>
-                    <button id="deleteCustomerBtn" class="danger">Delete Customer</button>
-                    <button id="printCustomerBtn" class="secondary">Print</button>
-                    <button id="sendReminderBtn" class="secondary">Send Reminder</button>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Reminder Modal -->
-        <div id="reminderModal" class="modal">
-            <div class="modal-content">
-                <span class="close" id="closeReminderModal">&times;</span>
-                <h2>Payment Reminder</h2>
-                <h3 class="urdu" style="display: none;">ادائیگی کی یاد دہانی</h3>
-                
-                <div class="form-group">
-                    <label for="reminderType">Reminder Platform</label>
-                    <select id="reminderType">
-                        <option value="whatsapp">WhatsApp</option>
-                        <option value="sms">SMS</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label for="reminderTemplate">Reminder Message</label>
-                    <textarea id="reminderTemplate" rows="6"></textarea>
-                </div>
-                
-                <div class="reminder-preview">
-                    <h4>Preview:</h4>
-                    <div id="reminderPreview"></div>
-                </div>
-                
-                <button id="copyReminderBtn">Copy to Clipboard</button>
-                <button id="sendWhatsAppBtn">Open in WhatsApp</button>
-            </div>
-        </div>
-        
-        <!-- Confirmation Modal -->
-        <div id="confirmationModal" class="modal">
-            <div class="modal-content">
-                <h3>Are you sure?</h3>
-                <p id="confirmationMessage"></p>
-                <div class="toolbar">
-                    <button id="confirmYesBtn">Yes</button>
-                    <button id="confirmNoBtn">No</button>
-                </div>
-            </div>
-        </div>
-        
-        <script>
+<div class="container">
+<header>
+<div class="logo">
+<h1>Pakistani Khata System</h1>
+<span class="urdu" id="urduTitle" style="display: none;">پاکستانی کھاتہ سسٹم</span>
+</div>
+<div class="language-toggle">
+<span id="langLabel">Urdu</span>
+<label class="switch">
+<input id="languageToggle" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+</header>
+<div class="tab-container no-print">
+<div class="tab active" data-tab="dashboard">Dashboard</div>
+<div class="tab" data-tab="customers">Customers</div>
+<div class="tab" data-tab="transactions">Transactions</div>
+<div class="tab" data-tab="reports">Reports</div>
+<div class="tab" data-tab="settings">Settings</div>
+</div>
+<!-- Dashboard Tab -->
+<div class="tab-content active" id="dashboard">
+<div class="paper">
+<h2>Khata Dashboard</h2>
+<h3 class="urdu" style="display: none;">ڈیش بورڈ</h3>
+<div class="summary-grid">
+<div class="summary-box">
+<div class="summary-value" id="totalCustomers">0</div>
+<div class="summary-label">Total Customers</div>
+</div>
+<div class="summary-box">
+<div class="summary-value" id="totalDue">Rs. 0</div>
+<div class="summary-label">Total Due</div>
+</div>
+<div class="summary-box">
+<div class="summary-value" id="totalPaid">Rs. 0</div>
+<div class="summary-label">Total Paid</div>
+</div>
+<div class="summary-box">
+<div class="summary-value" id="currentBalance">Rs. 0</div>
+<div class="summary-label">Current Balance</div>
+</div>
+</div>
+<h3>Recent Transactions</h3>
+<div class="table-container">
+<table id="recentTransactions">
+<thead>
+<tr>
+<th>Date</th>
+<th>Customer</th>
+<th>Type</th>
+<th>Amount</th>
+<th>Balance</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+<h3>Top Customers</h3>
+<div class="table-container">
+<table id="topCustomers">
+<thead>
+<tr>
+<th>Customer</th>
+<th>Total Business</th>
+<th>Current Balance</th>
+<th>Last Transaction</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Customers Tab -->
+<div class="tab-content" id="customers">
+<div class="paper">
+<div class="toolbar">
+<div class="search-container">
+<input id="customerSearch" placeholder="Search customers..." type="text"/>
+<button id="searchCustomerBtn">Search</button>
+</div>
+<button id="addCustomerBtn">Add New Customer</button>
+</div>
+<div class="customers-grid" id="customersGrid"></div>
+<div class="pagination" id="customersPagination"></div>
+</div>
+</div>
+<!-- Transactions Tab -->
+<div class="tab-content" id="transactions">
+<div class="paper">
+<div class="toolbar">
+<div class="search-container">
+<input id="transactionSearch" placeholder="Search transactions..." type="text"/>
+<button id="searchTxnBtn">Search</button>
+</div>
+<div class="date-filters">
+<label>From: <input id="fromDate" type="date"/></label>
+<label>To: <input id="toDate" type="date"/></label>
+<button class="filter-btn" id="filterDateBtn">Filter</button>
+</div>
+<button id="addTransactionBtn">Add Transaction</button>
+</div>
+<div class="table-container">
+<table id="transactionsTable">
+<thead>
+<tr>
+<th>Date</th>
+<th>Customer</th>
+<th>Type</th>
+<th>Amount</th>
+<th>Method</th>
+<th>Balance</th>
+<th class="no-print">Actions</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+<div class="pagination" id="transactionsPagination"></div>
+</div>
+</div>
+<!-- Reports Tab -->
+<div class="tab-content" id="reports">
+<div class="paper">
+<h2>Generate Reports</h2>
+<div class="form-group">
+<label for="reportType">Report Type</label>
+<select id="reportType">
+<option value="customer">Customer Statement</option>
+<option value="monthly">Monthly Summary</option>
+<option value="outstanding">Outstanding Balances</option>
+</select>
+</div>
+<div class="form-group" id="reportCustomerSelect">
+<label for="reportCustomer">Select Customer</label>
+<select id="reportCustomer"></select>
+</div>
+<div class="form-group" id="reportDateRange">
+<div class="date-filters">
+<label>From: <input id="reportFromDate" type="date"/></label>
+<label>To: <input id="reportToDate" type="date"/></label>
+</div>
+</div>
+<button id="generateReportBtn">Generate Report</button>
+<button class="secondary" id="printReportBtn">Print Report</button>
+<button class="secondary" id="exportReportBtn">Export CSV</button>
+<div class="paper" id="reportContainer" style="margin-top: 2rem;"></div>
+</div>
+</div>
+<!-- Settings Tab -->
+<div class="tab-content" id="settings">
+<div class="paper">
+<h2>Settings</h2>
+<div class="form-group">
+<label for="businessName">Business Name</label>
+<input id="businessName" placeholder="Enter your business name" type="text"/>
+</div>
+<div class="form-group">
+<label for="businessPhone">Business Phone</label>
+<input id="businessPhone" placeholder="Enter your phone number" type="text"/>
+</div>
+<div class="form-group">
+<label for="businessAddress">Business Address</label>
+<textarea id="businessAddress" placeholder="Enter your business address"></textarea>
+</div>
+<button id="saveSettingsBtn">Save Settings</button>
+<h3 style="margin-top: 2rem;">Data Management</h3>
+<div class="backup-restore">
+<button id="backupDataBtn">Backup Data</button>
+<button class="secondary" id="restoreDataBtn">Restore Data</button>
+</div>
+<div class="drop-area" id="dropArea">
+<p>Drag &amp; drop backup file here or click to select file</p>
+<input accept=".json" id="fileInput" style="display: none;" type="file"/>
+</div>
+<h3 style="margin-top: 2rem;">Reset Data</h3>
+<p>Warning: This will delete all your data and cannot be undone!</p>
+<button class="danger" id="resetDataBtn">Reset All Data</button>
+</div>
+</div>
+<!-- Add Customer Modal -->
+<div class="modal" id="addCustomerModal">
+<div class="modal-content">
+<span class="close" id="closeCustomerModal">×</span>
+<h2>Add New Customer</h2>
+<h3 class="urdu" style="display: none;">نیا گاہک شامل کریں</h3>
+<div class="form-group">
+<label for="customerName">Customer Name</label>
+<label for="customerName">Customer Name</label>
+<label class="urdu" for="customerName" style="display: none;">گاہک کا نام</label>
+<input class="handwritten" id="customerName" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="customerPhone">Phone Number</label>
+<label class="urdu" for="customerPhone" style="display: none;">فون نمبر</label>
+<input class="handwritten" id="customerPhone" type="text"/>
+</div>
+<div class="form-group">
+<label for="customerAddress">Address</label>
+<label class="urdu" for="customerAddress" style="display: none;">پتہ</label>
+<textarea class="handwritten" id="customerAddress"></textarea>
+</div>
+<div class="form-group">
+<label for="customerNotes">Notes</label>
+<label class="urdu" for="customerNotes" style="display: none;">نوٹس</label>
+<textarea class="handwritten" id="customerNotes"></textarea>
+</div>
+<input id="customerId" type="hidden"/>
+<button id="saveCustomerBtn">Save Customer</button>
+<button id="updateCustomerBtn" style="display: none;">Update Customer</button>
+</div>
+</div>
+<!-- Add Transaction Modal -->
+<div class="modal" id="addTransactionModal">
+<div class="modal-content">
+<span class="close" id="closeTransactionModal">×</span>
+<h2>Add New Transaction</h2>
+<h3 class="urdu" style="display: none;">نیا لین دین شامل کریں</h3>
+<div class="form-group">
+<label for="transactionCustomer">Customer</label>
+<label class="urdu" for="transactionCustomer" style="display: none;">گاہک</label>
+<select id="transactionCustomer" required=""></select>
+</div>
+<div class="form-group">
+<label for="transactionType">Transaction Type</label>
+<label class="urdu" for="transactionType" style="display: none;">لین دین کی قسم</label>
+<select id="transactionType" required="">
+<option value="udhaar">Udhaar (Credit)</option>
+<option value="payment">Payment</option>
+</select>
+</div>
+<div class="form-group">
+<label for="transactionAmount">Amount (Rs.)</label>
+<label class="urdu" for="transactionAmount" style="display: none;">رقم (روپے)</label>
+<input class="handwritten" id="transactionAmount" required="" type="number"/>
+</div>
+<div class="form-group">
+<label for="transactionDate">Date</label>
+<label class="urdu" for="transactionDate" style="display: none;">تاریخ</label>
+<input id="transactionDate" required="" type="date"/>
+</div>
+<div class="form-group">
+<label for="paymentMethod">Payment Method</label>
+<label class="urdu" for="paymentMethod" style="display: none;">ادائیگی کا طریقہ</label>
+<select id="paymentMethod">
+<option value="cash">Cash</option>
+<option value="jazzcash">JazzCash</option>
+<option value="easypaisa">EasyPaisa</option>
+<option value="bank">Bank Transfer</option>
+<option value="other">Other</option>
+</select>
+</div>
+<div class="form-group">
+<label for="transactionNotes">Notes</label>
+<label class="urdu" for="transactionNotes" style="display: none;">نوٹس</label>
+<textarea class="handwritten" id="transactionNotes"></textarea>
+</div>
+<input id="transactionId" type="hidden"/>
+<button id="saveTransactionBtn">Save Transaction</button>
+<button id="updateTransactionBtn" style="display: none;">Update Transaction</button>
+</div>
+</div>
+<!-- Customer Details Modal -->
+<div class="modal" id="customerDetailsModal">
+<div class="modal-content">
+<span class="close" id="closeCustomerDetailsModal">×</span>
+<div id="customerDetailsContent"></div>
+<div class="toolbar no-print">
+<button id="addTxnForCustomerBtn">Add Transaction</button>
+<button id="editCustomerBtn">Edit Customer</button>
+<button class="danger" id="deleteCustomerBtn">Delete Customer</button>
+<button class="secondary" id="printCustomerBtn">Print</button>
+<button class="secondary" id="sendReminderBtn">Send Reminder</button>
+</div>
+</div>
+</div>
+<!-- Reminder Modal -->
+<div class="modal" id="reminderModal">
+<div class="modal-content">
+<span class="close" id="closeReminderModal">×</span>
+<h2>Payment Reminder</h2>
+<h3 class="urdu" style="display: none;">ادائیگی کی یاد دہانی</h3>
+<div class="form-group">
+<label for="reminderType">Reminder Platform</label>
+<select id="reminderType">
+<option value="whatsapp">WhatsApp</option>
+<option value="sms">SMS</option>
+</select>
+</div>
+<div class="form-group">
+<label for="reminderTemplate">Reminder Message</label>
+<textarea id="reminderTemplate" rows="6"></textarea>
+</div>
+<div class="reminder-preview">
+<h4>Preview:</h4>
+<div id="reminderPreview"></div>
+</div>
+<button id="copyReminderBtn">Copy to Clipboard</button>
+<button id="sendWhatsAppBtn">Open in WhatsApp</button>
+</div>
+</div>
+<!-- Confirmation Modal -->
+<div class="modal" id="confirmationModal">
+<div class="modal-content">
+<h3>Are you sure?</h3>
+<p id="confirmationMessage"></p>
+<div class="toolbar">
+<button id="confirmYesBtn">Yes</button>
+<button id="confirmNoBtn">No</button>
+</div>
+</div>
+</div>
+<script>
             // Database initialization
             let db;
             const DB_NAME = 'PakistaniKhataDB';
@@ -3404,6 +3356,6 @@ document.addEventListener('DOMContentLoaded', async function() {
     });
 });
         </script>
-    </div>
-</body>
+</div>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

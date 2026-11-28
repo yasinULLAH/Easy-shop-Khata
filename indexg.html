@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dukaan Manager - Offline Inventory (آف لائن انوینٹری)</title>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dukaan Manager - Offline Inventory (آف لائن انوینٹری)</title>
+<style>
         /* --- Base Styles & Typography --- */
         :root {
             --paper-bg: #fdfdfa; /* Slightly off-white */
@@ -522,277 +523,262 @@
         }
 
     </style>
-</head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-
-    <div class="container">
-        <header>
-            <h1>Dukaan Manager (دکان مینیجر)</h1>
-            <nav>
-                <ul>
-                    <li><button id="nav-dashboard" class="nav-btn active">Dashboard (خلاصہ)</button></li>
-                    <li><button id="nav-products" class="nav-btn">Products (اشیاء)</button></li>
-                    <li><button id="nav-stock" class="nav-btn">Stock Log (اسٹاک کا اندراج)</button></li>
-                    <li><button id="nav-reports" class="nav-btn">Reports (رپورٹیں)</button></li>
-                    <li><button id="nav-settings" class="nav-btn">Settings (ترتیبات)</button></li>
-                </ul>
-            </nav>
-        </header>
-
-        <main>
-            <section id="dashboard-section" class="active">
-                <h2>Dashboard (خلاصہ)</h2>
-                 <div class="dashboard-widget">
-                     <h3>Total Inventory Value (کل مالیت) <small>(Based on Purchase Price)</small></h3>
-                     <p id="total-inventory-value" class="dashboard-metric">Loading... (لوڈ ہو رہا ہے...)</p>
-                 </div>
-                 <div id="low-stock-summary" class="dashboard-widget">
-                    <h3>Low Stock Items (کم اسٹاک والی اشیاء)</h3>
-                    <ul id="low-stock-list">
-                        <li>Loading... (لوڈ ہو رہا ہے...)</li>
-                    </ul>
-                </div>
-                 <div class="dashboard-widget">
-                     <h3>Recent Stock Movements (حالیہ اسٹاک کی نقل و حرکت)</h3>
-                     <ul id="recent-stock-logs">
-                         <li>Loading... (لوڈ ہو رہا ہے...)</li>
-                     </ul>
-                 </div>
-            </section>
-
-            <section id="products-section">
-                <h2>Manage Products (اشیاء کا انتظام)</h2>
-                <div class="toolbar">
-                     <button id="add-product-btn" class="btn btn-primary">Add New Product (نئی چیز شامل کریں)</button>
-                     <label for="product-search">Search (تلاش کریں):</label>
-                     <input type="search" id="product-search" placeholder="Search by Name, Barcode, Category... (نام، بارکوڈ، زمرہ سے تلاش کریں...)">
-                     <label for="product-category-filter">Category (زمرہ):</label>
-                     <select id="product-category-filter">
-                         <option value="">All Categories (تمام زمرے)</option>
-                         </select>
-                     <label for="product-sort">Sort By (ترتیب دیں):</label>
-                     <select id="product-sort">
-                         <option value="name_asc">Name (A-Z) (نام)</option>
-                         <option value="name_desc">Name (Z-A) (نام)</option>
-                         <option value="quantity_asc">Quantity (Low-High) (مقدار)</option>
-                         <option value="quantity_desc">Quantity (High-Low) (مقدار)</option>
-                         <option value="salePrice_asc">Sale Price (Low-High) (فروخت قیمت)</option>
-                         <option value="salePrice_desc">Sale Price (High-Low) (فروخت قیمت)</option>
-                     </select>
-                </div>
-
-                <table class="data-table" id="products-table">
-                    <thead>
-                        <tr>
-                            <th>Name (نام)</th>
-                            <th>Category (زمرہ)</th>
-                            <th>Barcode (بارکوڈ)</th>
-                            <th>Purchase Price (خرید قیمت)</th>
-                            <th>Sale Price (فروخت قیمت)</th>
-                            <th>Quantity (مقدار)</th>
-                            <th>Unit (اکائی)</th>
-                            <th>Low Stock (کم اسٹاک حد)</th>
-                            <th>Actions (اعمال)</th>
-                        </tr>
-                    </thead>
-                    <tbody id="products-table-body">
-                        <tr><td colspan="9" style="text-align:center;">Loading products... (اشیاء لوڈ ہو رہی ہیں...)</td></tr>
-                    </tbody>
-                </table>
-            </section>
-
-            <section id="stock-section">
-                <h2>Stock Log (اسٹاک کا اندراج)</h2>
-                 <div class="toolbar">
-                     <button id="add-stock-log-btn" class="btn btn-primary">Add Stock Entry (نیا اندراج شامل کریں)</button>
-                     <label for="stock-log-product-filter">Product (چیز):</label>
-                     <select id="stock-log-product-filter">
-                         <option value="">All Products (تمام اشیاء)</option>
-                         </select>
-                     <label for="stock-log-type-filter">Type (قسم):</label>
-                     <select id="stock-log-type-filter">
-                         <option value="">All Types (تمام اقسام)</option>
-                         <option value="in">Stock In (اسٹاک اندر)</option>
-                         <option value="out">Stock Out (اسٹاک باہر)</option>
-                         <option value="sale">Sale (فروخت)</option>
-                         <option value="adjustment">Adjustment (ایڈجسٹمنٹ)</option>
-                     </select>
-                     <label for="stock-log-date-filter">Date (تاریخ):</label>
-                     <input type="date" id="stock-log-date-filter">
-                     <button id="clear-stock-filters-btn" class="btn btn-secondary btn-sm">Clear Filters (فلٹر صاف کریں)</button>
-                 </div>
-
-                 <table class="data-table" id="stock-log-table">
-                     <thead>
-                         <tr>
-                             <th>Date (تاریخ)</th>
-                             <th>Product (چیز)</th>
-                             <th>Type (قسم)</th>
-                             <th>Quantity Change (مقدار میں تبدیلی)</th>
-                             <th>New Quantity (نئی مقدار)</th>
-                             <th>Note (نوٹ)</th>
-                             <th>Actions (اعمال)</th>
-                         </tr>
-                     </thead>
-                     <tbody id="stock-log-table-body">
-                         <tr><td colspan="7" style="text-align:center;">Loading logs... (اندراجات لوڈ ہو رہے ہیں...)</td></tr>
-                     </tbody>
-                 </table>
-            </section>
-
-            <section id="reports-section">
-                <h2>Reports (رپورٹیں)</h2>
-                <div class="toolbar">
-                    <label for="report-type">Report Type (رپورٹ کی قسم):</label>
-                    <select id="report-type">
-                        <option value="inventory">Inventory Summary (انوینٹری کا خلاصہ)</option>
-                        <option value="sales">Sales Report (فروخت کی رپورٹ)</option>
-                        <option value="purchases">Purchase Report (خریداری کی رپورٹ)</option>
-                        <option value="stock-log">Full Stock Log (مکمل اسٹاک لاگ)</option>
-                    </select>
-                    <label for="report-date-start">Start Date (شروع کی تاریخ):</label>
-                    <input type="date" id="report-date-start">
-                    <label for="report-date-end">End Date (اختتام کی تاریخ):</label>
-                    <input type="date" id="report-date-end">
-                    <button id="generate-report-btn" class="btn btn-primary">Generate Report (رپورٹ بنائیں)</button>
-                    <button id="print-report-btn" class="btn btn-secondary no-print" disabled>Print Report (رپورٹ پرنٹ کریں)</button>
-                     <button id="export-report-csv-btn" class="btn btn-secondary no-print" disabled>Export CSV (CSV برآمد کریں)</button>
-                </div>
-
-                <div id="report-output">
-                    <p style="text-align: center;">Select report type and date range, then click "Generate Report". (رپورٹ کی قسم اور تاریخ کی حد منتخب کریں، پھر "رپورٹ بنائیں" پر کلک کریں۔)</p>
-                </div>
-
-                <div id="printable-report" style="display: none;">
-                    </div>
-            </section>
-
-            <section id="settings-section">
-                <h2>Settings (ترتیبات)</h2>
-                 <div class="form-group">
-                     <label for="setting-currency">Currency Symbol (کرنسی کی علامت) (e.g., Rs. PKR)</label>
-                     <input type="text" id="setting-currency" value="Rs.">
-                 </div>
-                 <button id="save-settings-btn" class="btn btn-primary">Save Settings (ترتیبات محفوظ کریں)</button>
-                 <hr style="margin: 20px 0;">
-                 <h3>Data Management (ڈیٹا کا انتظام)</h3>
-                 <button id="backup-data-btn" class="btn btn-secondary">Backup Data (ڈیٹا بیک اپ) (JSON)</button>
-                 <label for="restore-data-input" class="btn btn-secondary no-print" style="cursor: pointer; display: inline-block; margin-top: 10px;">
+<div class="container">
+<header>
+<h1>Dukaan Manager (دکان مینیجر)</h1>
+<nav>
+<ul>
+<li><button class="nav-btn active" id="nav-dashboard">Dashboard (خلاصہ)</button></li>
+<li><button class="nav-btn" id="nav-products">Products (اشیاء)</button></li>
+<li><button class="nav-btn" id="nav-stock">Stock Log (اسٹاک کا اندراج)</button></li>
+<li><button class="nav-btn" id="nav-reports">Reports (رپورٹیں)</button></li>
+<li><button class="nav-btn" id="nav-settings">Settings (ترتیبات)</button></li>
+</ul>
+</nav>
+</header>
+<main>
+<section class="active" id="dashboard-section">
+<h2>Dashboard (خلاصہ)</h2>
+<div class="dashboard-widget">
+<h3>Total Inventory Value (کل مالیت) <small>(Based on Purchase Price)</small></h3>
+<p class="dashboard-metric" id="total-inventory-value">Loading... (لوڈ ہو رہا ہے...)</p>
+</div>
+<div class="dashboard-widget" id="low-stock-summary">
+<h3>Low Stock Items (کم اسٹاک والی اشیاء)</h3>
+<ul id="low-stock-list">
+<li>Loading... (لوڈ ہو رہا ہے...)</li>
+</ul>
+</div>
+<div class="dashboard-widget">
+<h3>Recent Stock Movements (حالیہ اسٹاک کی نقل و حرکت)</h3>
+<ul id="recent-stock-logs">
+<li>Loading... (لوڈ ہو رہا ہے...)</li>
+</ul>
+</div>
+</section>
+<section id="products-section">
+<h2>Manage Products (اشیاء کا انتظام)</h2>
+<div class="toolbar">
+<button class="btn btn-primary" id="add-product-btn">Add New Product (نئی چیز شامل کریں)</button>
+<label for="product-search">Search (تلاش کریں):</label>
+<input id="product-search" placeholder="Search by Name, Barcode, Category... (نام، بارکوڈ، زمرہ سے تلاش کریں...)" type="search"/>
+<label for="product-category-filter">Category (زمرہ):</label>
+<select id="product-category-filter">
+<option value="">All Categories (تمام زمرے)</option>
+</select>
+<label for="product-sort">Sort By (ترتیب دیں):</label>
+<select id="product-sort">
+<option value="name_asc">Name (A-Z) (نام)</option>
+<option value="name_desc">Name (Z-A) (نام)</option>
+<option value="quantity_asc">Quantity (Low-High) (مقدار)</option>
+<option value="quantity_desc">Quantity (High-Low) (مقدار)</option>
+<option value="salePrice_asc">Sale Price (Low-High) (فروخت قیمت)</option>
+<option value="salePrice_desc">Sale Price (High-Low) (فروخت قیمت)</option>
+</select>
+</div>
+<table class="data-table" id="products-table">
+<thead>
+<tr>
+<th>Name (نام)</th>
+<th>Category (زمرہ)</th>
+<th>Barcode (بارکوڈ)</th>
+<th>Purchase Price (خرید قیمت)</th>
+<th>Sale Price (فروخت قیمت)</th>
+<th>Quantity (مقدار)</th>
+<th>Unit (اکائی)</th>
+<th>Low Stock (کم اسٹاک حد)</th>
+<th>Actions (اعمال)</th>
+</tr>
+</thead>
+<tbody id="products-table-body">
+<tr><td colspan="9" style="text-align:center;">Loading products... (اشیاء لوڈ ہو رہی ہیں...)</td></tr>
+</tbody>
+</table>
+</section>
+<section id="stock-section">
+<h2>Stock Log (اسٹاک کا اندراج)</h2>
+<div class="toolbar">
+<button class="btn btn-primary" id="add-stock-log-btn">Add Stock Entry (نیا اندراج شامل کریں)</button>
+<label for="stock-log-product-filter">Product (چیز):</label>
+<select id="stock-log-product-filter">
+<option value="">All Products (تمام اشیاء)</option>
+</select>
+<label for="stock-log-type-filter">Type (قسم):</label>
+<select id="stock-log-type-filter">
+<option value="">All Types (تمام اقسام)</option>
+<option value="in">Stock In (اسٹاک اندر)</option>
+<option value="out">Stock Out (اسٹاک باہر)</option>
+<option value="sale">Sale (فروخت)</option>
+<option value="adjustment">Adjustment (ایڈجسٹمنٹ)</option>
+</select>
+<label for="stock-log-date-filter">Date (تاریخ):</label>
+<input id="stock-log-date-filter" type="date"/>
+<button class="btn btn-secondary btn-sm" id="clear-stock-filters-btn">Clear Filters (فلٹر صاف کریں)</button>
+</div>
+<table class="data-table" id="stock-log-table">
+<thead>
+<tr>
+<th>Date (تاریخ)</th>
+<th>Product (چیز)</th>
+<th>Type (قسم)</th>
+<th>Quantity Change (مقدار میں تبدیلی)</th>
+<th>New Quantity (نئی مقدار)</th>
+<th>Note (نوٹ)</th>
+<th>Actions (اعمال)</th>
+</tr>
+</thead>
+<tbody id="stock-log-table-body">
+<tr><td colspan="7" style="text-align:center;">Loading logs... (اندراجات لوڈ ہو رہے ہیں...)</td></tr>
+</tbody>
+</table>
+</section>
+<section id="reports-section">
+<h2>Reports (رپورٹیں)</h2>
+<div class="toolbar">
+<label for="report-type">Report Type (رپورٹ کی قسم):</label>
+<select id="report-type">
+<option value="inventory">Inventory Summary (انوینٹری کا خلاصہ)</option>
+<option value="sales">Sales Report (فروخت کی رپورٹ)</option>
+<option value="purchases">Purchase Report (خریداری کی رپورٹ)</option>
+<option value="stock-log">Full Stock Log (مکمل اسٹاک لاگ)</option>
+</select>
+<label for="report-date-start">Start Date (شروع کی تاریخ):</label>
+<input id="report-date-start" type="date"/>
+<label for="report-date-end">End Date (اختتام کی تاریخ):</label>
+<input id="report-date-end" type="date"/>
+<button class="btn btn-primary" id="generate-report-btn">Generate Report (رپورٹ بنائیں)</button>
+<button class="btn btn-secondary no-print" disabled="" id="print-report-btn">Print Report (رپورٹ پرنٹ کریں)</button>
+<button class="btn btn-secondary no-print" disabled="" id="export-report-csv-btn">Export CSV (CSV برآمد کریں)</button>
+</div>
+<div id="report-output">
+<p style="text-align: center;">Select report type and date range, then click "Generate Report". (رپورٹ کی قسم اور تاریخ کی حد منتخب کریں، پھر "رپورٹ بنائیں" پر کلک کریں۔)</p>
+</div>
+<div id="printable-report" style="display: none;">
+</div>
+</section>
+<section id="settings-section">
+<h2>Settings (ترتیبات)</h2>
+<div class="form-group">
+<label for="setting-currency">Currency Symbol (کرنسی کی علامت) (e.g., Rs. PKR)</label>
+<input id="setting-currency" type="text" value="Rs."/>
+</div>
+<button class="btn btn-primary" id="save-settings-btn">Save Settings (ترتیبات محفوظ کریں)</button>
+<hr style="margin: 20px 0;"/>
+<h3>Data Management (ڈیٹا کا انتظام)</h3>
+<button class="btn btn-secondary" id="backup-data-btn">Backup Data (ڈیٹا بیک اپ) (JSON)</button>
+<label class="btn btn-secondary no-print" for="restore-data-input" style="cursor: pointer; display: inline-block; margin-top: 10px;">
                      Restore Data (ڈیٹا بحال کریں) (JSON)
                  </label>
-                 <input type="file" id="restore-data-input" accept=".json" style="display: none;">
-                 <p class="no-print" style="font-size: 0.9em; color: var(--danger-color); margin-top: 10px;">Warning (انتباہ): Restoring data will overwrite all current data. (ڈیٹا بحال کرنے سے موجودہ تمام ڈیٹا مٹ جائے گا۔)</p>
-
-            </section>
-        </main>
-
-    </div> <div id="product-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('product-modal')">&times;</span>
-            <h3 id="modal-title">Add New Product (نئی چیز شامل کریں)</h3>
-            <form id="product-form">
-                <input type="hidden" id="product-id"> <div class="form-group">
-                    <label for="product-name">Product Name (چیز کا نام) *</label>
-                    <input type="text" id="product-name" required>
-                </div>
-                 <div style="display: flex; gap: 15px; flex-wrap: wrap;">
-                     <div class="form-group" style="flex: 2;">
-                        <label for="product-category">Category (زمرہ)</label>
-                        <input type="text" id="product-category" list="category-suggestions" placeholder="e.g., Grocery, Electronics, Kapra (مثلاً، کریانہ، الیکٹرانکس، کپڑا)">
-                        <datalist id="category-suggestions">
-                            </datalist>
-                    </div>
-                     <div class="form-group" style="flex: 1;">
-                        <label for="product-unit">Unit (اکائی) *</label>
-                        <input type="text" id="product-unit" required placeholder="e.g., piece, kg, dozen, meter (مثلاً، عدد، کلو، درجن، میٹر)">
-                    </div>
-                 </div>
-                <div class="form-group">
-                    <label for="product-barcode">Barcode (بارکوڈ) (Optional)</label>
-                    <input type="text" id="product-barcode">
-                </div>
-                 <div style="display: flex; gap: 15px; flex-wrap: wrap;"> <div class="form-group" style="flex: 1; min-width: 150px;">
-                        <label for="product-purchase-price">Purchase Price (خرید قیمت)</label>
-                        <input type="number" id="product-purchase-price" step="0.01" min="0" value="0">
-                    </div>
-                    <div class="form-group" style="flex: 1; min-width: 150px;">
-                        <label for="product-sale-price">Sale Price (فروخت قیمت) *</label>
-                        <input type="number" id="product-sale-price" step="0.01" min="0" required>
-                    </div>
-                 </div>
-                 <div style="display: flex; gap: 15px; flex-wrap: wrap;"> <div class="form-group" style="flex: 1; min-width: 120px;">
-                        <label for="product-quantity">Initial Quantity (ابتدائی مقدار) *</label>
-                        <input type="number" id="product-quantity" step="any" min="0" value="0" required>
-                        <small>Use Stock Log for changes after creation. (بنانے کے بعد تبدیلیوں کے لیے اسٹاک لاگ استعمال کریں۔)</small>
-                    </div>
-                     <div class="form-group" style="flex: 1; min-width: 120px;">
-                        <label for="product-low-stock">Low Stock Alert At (کم اسٹاک کی حد)</label>
-                        <input type="number" id="product-low-stock" step="any" min="0" value="5">
-                    </div>
-                 </div>
-                <div class="form-group">
-                    <label for="product-supplier">Supplier (سپلائر) (Optional)</label>
-                    <input type="text" id="product-supplier">
-                </div>
-                <div class="form-group">
-                    <label for="product-notes">Notes (نوٹ) (Optional)</label>
-                    <textarea id="product-notes"></textarea>
-                </div>
-                <div style="text-align: right;">
-                     <button type="button" class="btn btn-secondary" onclick="closeModal('product-modal')">Cancel (منسوخ کریں)</button>
-                     <button type="submit" class="btn btn-primary">Save Product (چیز محفوظ کریں)</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-     <div id="stock-log-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('stock-log-modal')">&times;</span>
-            <h3 id="stock-log-modal-title">Add Stock Entry (نیا اسٹاک اندراج)</h3>
-            <form id="stock-log-form">
-                <input type="hidden" id="stock-log-id"> <div class="form-group">
-                    <label for="stock-log-product">Product (چیز) *</label>
-                    <select id="stock-log-product" required>
-                        <option value="" disabled selected>-- Select Product (چیز منتخب کریں) --</option>
-                        </select>
-                </div>
-                 <div style="display: flex; gap: 15px; flex-wrap: wrap;">
-                     <div class="form-group" style="flex: 1;">
-                        <label for="stock-log-type">Type (قسم) *</label>
-                        <select id="stock-log-type" required>
-                            <option value="in">Stock In / Purchase (اسٹاک اندر / خریداری)</option>
-                            <option value="out">Stock Out / Wastage (اسٹاک باہر / ضیاع)</option>
-                            <option value="sale">Sale (فروخت)</option>
-                            <option value="adjustment">Adjustment (ایڈجسٹمنٹ)</option>
-                        </select>
-                    </div>
-                     <div class="form-group" style="flex: 1;">
-                        <label for="stock-log-quantity">Quantity Change (مقدار میں تبدیلی) *</label>
-                        <input type="number" id="stock-log-quantity" step="any" required placeholder="e.g., 10 or -5 (مثلاً، 10 یا -5)">
-                        <small>Use positive for IN/Adjustment, negative for OUT/Sale/Adjustment. (مثبت IN/ایڈجسٹمنٹ، منفی OUT/Sale/ایڈجسٹمنٹ)</small>
-                    </div>
-                 </div>
-                 <div class="form-group">
-                     <label for="stock-log-date">Date & Time (تاریخ اور وقت) *</label>
-                     <input type="datetime-local" id="stock-log-date" required>
-                 </div>
-                <div class="form-group">
-                    <label for="stock-log-note">Note (نوٹ) (Optional)</label>
-                    <textarea id="stock-log-note" placeholder="e.g., Invoice #123, Damaged goods (مثلاً، انوائس نمبر 123، خراب مال)"></textarea>
-                </div>
-                 <p>Current Quantity (موجودہ مقدار): <strong id="stock-log-current-qty">--</strong></p>
-                 <p>New Quantity After Change (تبدیلی کے بعد نئی مقدار): <strong id="stock-log-new-qty">--</strong></p>
-                <div style="text-align: right;">
-                     <button type="button" class="btn btn-secondary" onclick="closeModal('stock-log-modal')">Cancel (منسوخ کریں)</button>
-                     <button type="submit" class="btn btn-primary">Save Entry (اندراج محفوظ کریں)</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-
-    <script>
+<input accept=".json" id="restore-data-input" style="display: none;" type="file"/>
+<p class="no-print" style="font-size: 0.9em; color: var(--danger-color); margin-top: 10px;">Warning (انتباہ): Restoring data will overwrite all current data. (ڈیٹا بحال کرنے سے موجودہ تمام ڈیٹا مٹ جائے گا۔)</p>
+</section>
+</main>
+</div> <div class="modal" id="product-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('product-modal')">×</span>
+<h3 id="modal-title">Add New Product (نئی چیز شامل کریں)</h3>
+<form id="product-form">
+<input id="product-id" type="hidden"/> <div class="form-group">
+<label for="product-name">Product Name (چیز کا نام) *</label>
+<input id="product-name" required="" type="text"/>
+</div>
+<div style="display: flex; gap: 15px; flex-wrap: wrap;">
+<div class="form-group" style="flex: 2;">
+<label for="product-category">Category (زمرہ)</label>
+<input id="product-category" list="category-suggestions" placeholder="e.g., Grocery, Electronics, Kapra (مثلاً، کریانہ، الیکٹرانکس، کپڑا)" type="text"/>
+<datalist id="category-suggestions">
+</datalist>
+</div>
+<div class="form-group" style="flex: 1;">
+<label for="product-unit">Unit (اکائی) *</label>
+<input id="product-unit" placeholder="e.g., piece, kg, dozen, meter (مثلاً، عدد، کلو، درجن، میٹر)" required="" type="text"/>
+</div>
+</div>
+<div class="form-group">
+<label for="product-barcode">Barcode (بارکوڈ) (Optional)</label>
+<input id="product-barcode" type="text"/>
+</div>
+<div style="display: flex; gap: 15px; flex-wrap: wrap;"> <div class="form-group" style="flex: 1; min-width: 150px;">
+<label for="product-purchase-price">Purchase Price (خرید قیمت)</label>
+<input id="product-purchase-price" min="0" step="0.01" type="number" value="0"/>
+</div>
+<div class="form-group" style="flex: 1; min-width: 150px;">
+<label for="product-sale-price">Sale Price (فروخت قیمت) *</label>
+<input id="product-sale-price" min="0" required="" step="0.01" type="number"/>
+</div>
+</div>
+<div style="display: flex; gap: 15px; flex-wrap: wrap;"> <div class="form-group" style="flex: 1; min-width: 120px;">
+<label for="product-quantity">Initial Quantity (ابتدائی مقدار) *</label>
+<input id="product-quantity" min="0" required="" step="any" type="number" value="0"/>
+<small>Use Stock Log for changes after creation. (بنانے کے بعد تبدیلیوں کے لیے اسٹاک لاگ استعمال کریں۔)</small>
+</div>
+<div class="form-group" style="flex: 1; min-width: 120px;">
+<label for="product-low-stock">Low Stock Alert At (کم اسٹاک کی حد)</label>
+<input id="product-low-stock" min="0" step="any" type="number" value="5"/>
+</div>
+</div>
+<div class="form-group">
+<label for="product-supplier">Supplier (سپلائر) (Optional)</label>
+<input id="product-supplier" type="text"/>
+</div>
+<div class="form-group">
+<label for="product-notes">Notes (نوٹ) (Optional)</label>
+<textarea id="product-notes"></textarea>
+</div>
+<div style="text-align: right;">
+<button class="btn btn-secondary" onclick="closeModal('product-modal')" type="button">Cancel (منسوخ کریں)</button>
+<button class="btn btn-primary" type="submit">Save Product (چیز محفوظ کریں)</button>
+</div>
+</form>
+</div>
+</div>
+<div class="modal" id="stock-log-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('stock-log-modal')">×</span>
+<h3 id="stock-log-modal-title">Add Stock Entry (نیا اسٹاک اندراج)</h3>
+<form id="stock-log-form">
+<input id="stock-log-id" type="hidden"/> <div class="form-group">
+<label for="stock-log-product">Product (چیز) *</label>
+<select id="stock-log-product" required="">
+<option disabled="" selected="" value="">-- Select Product (چیز منتخب کریں) --</option>
+</select>
+</div>
+<div style="display: flex; gap: 15px; flex-wrap: wrap;">
+<div class="form-group" style="flex: 1;">
+<label for="stock-log-type">Type (قسم) *</label>
+<select id="stock-log-type" required="">
+<option value="in">Stock In / Purchase (اسٹاک اندر / خریداری)</option>
+<option value="out">Stock Out / Wastage (اسٹاک باہر / ضیاع)</option>
+<option value="sale">Sale (فروخت)</option>
+<option value="adjustment">Adjustment (ایڈجسٹمنٹ)</option>
+</select>
+</div>
+<div class="form-group" style="flex: 1;">
+<label for="stock-log-quantity">Quantity Change (مقدار میں تبدیلی) *</label>
+<input id="stock-log-quantity" placeholder="e.g., 10 or -5 (مثلاً، 10 یا -5)" required="" step="any" type="number"/>
+<small>Use positive for IN/Adjustment, negative for OUT/Sale/Adjustment. (مثبت IN/ایڈجسٹمنٹ، منفی OUT/Sale/ایڈجسٹمنٹ)</small>
+</div>
+</div>
+<div class="form-group">
+<label for="stock-log-date">Date &amp; Time (تاریخ اور وقت) *</label>
+<input id="stock-log-date" required="" type="datetime-local"/>
+</div>
+<div class="form-group">
+<label for="stock-log-note">Note (نوٹ) (Optional)</label>
+<textarea id="stock-log-note" placeholder="e.g., Invoice #123, Damaged goods (مثلاً، انوائس نمبر 123، خراب مال)"></textarea>
+</div>
+<p>Current Quantity (موجودہ مقدار): <strong id="stock-log-current-qty">--</strong></p>
+<p>New Quantity After Change (تبدیلی کے بعد نئی مقدار): <strong id="stock-log-new-qty">--</strong></p>
+<div style="text-align: right;">
+<button class="btn btn-secondary" onclick="closeModal('stock-log-modal')" type="button">Cancel (منسوخ کریں)</button>
+<button class="btn btn-primary" type="submit">Save Entry (اندراج محفوظ کریں)</button>
+</div>
+</form>
+</div>
+</div>
+<script>
         // --- Constants and Globals ---
         const DB_NAME = 'dukaanManagerDB';
         const DB_VERSION = 2; // <<<<<<<< Incremented DB Version
@@ -2339,6 +2325,5 @@
         }
 
     </script>
-
-</body>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>پاکستانی انوینٹری مینجمنٹ سسٹم - Pakistani Inventory System</title>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>پاکستانی انوینٹری مینجمنٹ سسٹم - Pakistani Inventory System</title>
+<style>
         :root {
             --primary: #01411c;
             --secondary: #fff;
@@ -482,463 +483,431 @@
             80%, 100% { content: ""; }
         }
     </style>
-</head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-    <header>
-        <h1>پاکستانی انوینٹری مینجمنٹ سسٹم</h1>
-        <p>Pakistani Inventory Management System</p>
-        <button class="language-toggle" id="languageToggle">English / اردو</button>
-    </header>
-    
-    <nav class="no-print">
-        <ul class="nav-tabs">
-            <li><button class="tab-link active" data-tab="dashboard">Dashboard</button></li>
-            <li><button class="tab-link" data-tab="inventory">Inventory</button></li>
-            <li><button class="tab-link" data-tab="transactions">Transactions</button></li>
-            <li><button class="tab-link" data-tab="reports">Reports</button></li>
-            <li><button class="tab-link" data-tab="settings">Settings</button></li>
-        </ul>
-    </nav>
-    
-    <div class="container">
-        <!-- Dashboard Tab -->
-        <div id="dashboard" class="tab-content active">
-            <h2>Dashboard</h2>
-            <div class="dashboard-grid">
-                <div class="dashboard-card" id="totalProducts">
-                    <h3>Total Products</h3>
-                    <p class="loading">Loading</p>
-                </div>
-                <div class="dashboard-card" id="lowStockItems">
-                    <h3>Low Stock Items</h3>
-                    <p class="loading">Loading</p>
-                </div>
-                <div class="dashboard-card" id="totalValue">
-                    <h3>Total Inventory Value</h3>
-                    <p class="loading">Loading</p>
-                </div>
-                <div class="dashboard-card" id="recentSales">
-                    <h3>Recent Sales</h3>
-                    <p class="loading">Loading</p>
-                </div>
-            </div>
-            
-            <div class="paper-form">
-                <h3>Low Stock Alerts</h3>
-                <div id="lowStockAlerts">
-                    <p class="loading">Loading low stock items</p>
-                </div>
-            </div>
-            
-            <div class="paper-form">
-                <h3>Recent Activity</h3>
-                <div id="recentActivity">
-                    <p class="loading">Loading recent activity</p>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Inventory Tab -->
-        <div id="inventory" class="tab-content">
-            <h2>Inventory Management</h2>
-            
-            <div class="paper-form no-print">
-                <h3>Add New Product</h3>
-                <form id="addProductForm">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="productName">Product Name:</label>
-                            <input type="text" id="productName" class="form-control" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="category">Category:</label>
-                            <select id="category" class="form-control" required>
-                                <option value="">Select Category</option>
-                                <option value="Grocery">Grocery</option>
-                                <option value="Electronics">Electronics</option>
-                                <option value="Clothing">Clothing</option>
-                                <option value="Stationery">Stationery</option>
-                                <option value="Household">Household</option>
-                                <option value="Other">Other</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="barcode">Barcode:</label>
-                            <input type="text" id="barcode" class="form-control">
-                        </div>
-                        <div class="form-group">
-                            <label for="purchasePrice">Purchase Price (Rs):</label>
-                            <input type="number" id="purchasePrice" class="form-control" min="0" step="0.01" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="salePrice">Sale Price (Rs):</label>
-                            <input type="number" id="salePrice" class="form-control" min="0" step="0.01" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="quantity">Initial Quantity:</label>
-                            <input type="number" id="quantity" class="form-control" min="0" value="0" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="lowStockThreshold">Low Stock Alert:</label>
-                            <input type="number" id="lowStockThreshold" class="form-control" min="0" value="5">
-                        </div>
-                        <div class="form-group">
-                            <label for="supplier">Supplier:</label>
-                            <input type="text" id="supplier" class="form-control">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="notes">Notes:</label>
-                        <textarea id="notes" class="form-control" rows="3"></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Add Product</button>
-                    <button type="reset" class="btn btn-secondary">Clear</button>
-                </form>
-            </div>
-            
-            <div class="paper-form">
-                <h3>Product Inventory</h3>
-                
-                <div class="search-container no-print">
-                    <input type="text" id="searchInventory" class="form-control" placeholder="Search products...">
-                    <select id="categoryFilter" class="form-control">
-                        <option value="">All Categories</option>
-                        <option value="Grocery">Grocery</option>
-                        <option value="Electronics">Electronics</option>
-                        <option value="Clothing">Clothing</option>
-                        <option value="Stationery">Stationery</option>
-                        <option value="Household">Household</option>
-                        <option value="Other">Other</option>
-                    </select>
-                    <select id="sortInventory" class="form-control">
-                        <option value="name">Sort by Name</option>
-                        <option value="category">Sort by Category</option>
-                        <option value="quantity-asc">Sort by Quantity (Low to High)</option>
-                        <option value="quantity-desc">Sort by Quantity (High to Low)</option>
-                        <option value="price-asc">Sort by Price (Low to High)</option>
-                        <option value="price-desc">Sort by Price (High to Low)</option>
-                    </select>
-                    <button id="printInventory" class="btn btn-primary no-print">Print</button>
-                    <button id="exportInventory" class="btn btn-primary no-print">Export CSV</button>
-                </div>
-                
-                <div class="table-container">
-                    <table id="inventoryTable">
-                        <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>Category</th>
-                                <th>Purchase Price</th>
-                                <th>Sale Price</th>
-                                <th>Quantity</th>
-                                <th>Status</th>
-                                <th class="no-print">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="inventoryTableBody">
-                            <tr>
-                                <td colspan="7" class="loading">Loading inventory</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                
-                <div id="inventoryPagination" class="pagination no-print"></div>
-            </div>
-        </div>
-        
-        <!-- Transactions Tab -->
-        <div id="transactions" class="tab-content">
-            <h2>Stock Transactions</h2>
-            
-            <div class="paper-form no-print">
-                <h3>New Transaction</h3>
-                <form id="addTransactionForm">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="transactionProduct">Product:</label>
-                            <select id="transactionProduct" class="form-control" required>
-                                <option value="">Select Product</option>
-                                <!-- Products will be loaded dynamically -->
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="transactionType">Transaction Type:</label>
-                            <select id="transactionType" class="form-control" required>
-                                <option value="in">Stock In</option>
-                                <option value="out">Stock Out</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="transactionQuantity">Quantity:</label>
-                            <input type="number" id="transactionQuantity" class="form-control" min="1" value="1" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="transactionDate">Date:</label>
-                            <input type="date" id="transactionDate" class="form-control" required>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="transactionNotes">Notes:</label>
-                        <textarea id="transactionNotes" class="form-control" rows="2"></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Add Transaction</button>
-                    <button type="reset" class="btn btn-secondary">Clear</button>
-                </form>
-            </div>
-            
-            <div class="paper-form">
-                <h3>Transaction History</h3>
-                
-                <div class="search-container no-print">
-                    <input type="text" id="searchTransactions" class="form-control" placeholder="Search transactions...">
-                    <select id="transactionTypeFilter" class="form-control">
-                        <option value="">All Types</option>
-                        <option value="in">Stock In</option>
-                        <option value="out">Stock Out</option>
-                    </select>
-                    <button id="printTransactions" class="btn btn-primary">Print</button>
-                    <button id="exportTransactions" class="btn btn-primary">Export CSV</button>
-                </div>
-                
-                <div class="table-container">
-                    <table id="transactionsTable">
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Product</th>
-                                <th>Type</th>
-                                <th>Quantity</th>
-                                <th>Notes</th>
-                                <th class="no-print">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="transactionsTableBody">
-                            <tr>
-                                <td colspan="6" class="loading">Loading transactions</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                
-                <div id="transactionsPagination" class="pagination no-print"></div>
-            </div>
-        </div>
-        
-        <!-- Reports Tab -->
-        <div id="reports" class="tab-content">
-            <h2>Reports</h2>
-            
-            <div class="paper-form">
-                <h3>Generate Report</h3>
-                
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="reportType">Report Type:</label>
-                        <select id="reportType" class="form-control">
-                            <option value="inventory">Current Inventory</option>
-                            <option value="lowStock">Low Stock Items</option>
-                            <option value="transactions">Transaction History</option>
-                            <option value="sales">Sales Report</option>
-                            <option value="purchases">Purchases Report</option>
-                            <option value="profit">Profit Analysis</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="dateRangeStart">Start Date:</label>
-                        <input type="date" id="dateRangeStart" class="form-control">
-                    </div>
-                    <div class="form-group">
-                        <label for="dateRangeEnd">End Date:</label>
-                        <input type="date" id="dateRangeEnd" class="form-control">
-                    </div>
-                </div>
-                
-                <button id="generateReport" class="btn btn-primary">Generate Report</button>
-                <button id="printReport" class="btn btn-primary">Print Report</button>
-                <button id="exportReportCSV" class="btn btn-primary">Export CSV</button>
-            </div>
-            
-            <div class="paper-form" id="reportOutput">
-                <h3 id="reportTitle">Report</h3>
-                <div id="reportContent">
-                    <p>Select report type and date range to generate a report.</p>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Settings Tab -->
-        <div id="settings" class="tab-content">
-            <h2>Settings</h2>
-            
-            <div class="paper-form">
-                <h3>Business Information</h3>
-                <form id="businessInfoForm">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="businessName">Business Name:</label>
-                            <input type="text" id="businessName" class="form-control">
-                        </div>
-                        <div class="form-group">
-                            <label for="businessOwner">Owner Name:</label>
-                            <input type="text" id="businessOwner" class="form-control">
-                        </div>
-                        <div class="form-group">
-                            <label for="businessPhone">Phone Number:</label>
-                            <input type="text" id="businessPhone" class="form-control">
-                        </div>
-                        <div class="form-group">
-                            <label for="businessAddress">Address:</label>
-                            <textarea id="businessAddress" class="form-control" rows="2"></textarea>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Save Information</button>
-                </form>
-            </div>
-            
-            <div class="paper-form">
-                <h3>Categories Management</h3>
-                <form id="addCategoryForm">
-                    <div class="form-group">
-                        <label for="newCategory">Add New Category:</label>
-                        <div style="display: flex; gap: 10px;">
-                            <input type="text" id="newCategory" class="form-control">
-                            <button type="submit" class="btn btn-primary">Add</button>
-                        </div>
-                    </div>
-                </form>
-                
-                <div id="categoriesList">
-                    <p class="loading">Loading categories</p>
-                </div>
-            </div>
-            
-            <div class="paper-form">
-                <h3>Data Management</h3>
-                <div class="form-group">
-                    <button id="backupData" class="btn btn-primary">Backup Data</button>
-                    <button id="restoreData" class="btn btn-primary">Restore Data</button>
-                    <input type="file" id="restoreFile" style="display: none;">
-                </div>
-                <div class="form-group">
-                    <button id="clearData" class="btn btn-danger">Clear All Data</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Product Edit Modal -->
-    <div class="modal" id="editProductModal">
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <h2>Edit Product</h2>
-            <form id="editProductForm">
-                <input type="hidden" id="editProductId">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="editProductName">Product Name:</label>
-                        <input type="text" id="editProductName" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="editCategory">Category:</label>
-                        <select id="editCategory" class="form-control" required>
-                            <option value="">Select Category</option>
-                            <!-- Categories will be loaded dynamically -->
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="editBarcode">Barcode:</label>
-                        <input type="text" id="editBarcode" class="form-control">
-                    </div>
-                    <div class="form-group">
-                        <label for="editPurchasePrice">Purchase Price (Rs):</label>
-                        <input type="number" id="editPurchasePrice" class="form-control" min="0" step="0.01" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="editSalePrice">Sale Price (Rs):</label>
-                        <input type="number" id="editSalePrice" class="form-control" min="0" step="0.01" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="editLowStockThreshold">Low Stock Alert:</label>
-                        <input type="number" id="editLowStockThreshold" class="form-control" min="0" value="5">
-                    </div>
-                    <div class="form-group">
-                        <label for="editSupplier">Supplier:</label>
-                        <input type="text" id="editSupplier" class="form-control">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="editNotes">Notes:</label>
-                    <textarea id="editNotes" class="form-control" rows="3"></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary">Update Product</button>
-            </form>
-        </div>
-    </div>
-    
-    <!-- Transaction Edit Modal -->
-    <div class="modal" id="editTransactionModal">
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <h2>Edit Transaction</h2>
-            <form id="editTransactionForm">
-                <input type="hidden" id="editTransactionId">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="editTransactionProduct">Product:</label>
-                        <select id="editTransactionProduct" class="form-control" required disabled>
-                            <!-- Products will be loaded dynamically -->
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="editTransactionType">Transaction Type:</label>
-                        <select id="editTransactionType" class="form-control" required disabled>
-                            <option value="in">Stock In</option>
-                            <option value="out">Stock Out</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="editTransactionQuantity">Quantity:</label>
-                        <input type="number" id="editTransactionQuantity" class="form-control" min="1" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="editTransactionDate">Date:</label>
-                        <input type="date" id="editTransactionDate" class="form-control" required>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="editTransactionNotes">Notes:</label>
-                    <textarea id="editTransactionNotes" class="form-control" rows="2"></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary">Update Transaction</button>
-            </form>
-        </div>
-    </div>
-    
-    <!-- Receipt Print Template -->
-    <div class="receipt hidden" id="receiptTemplate">
-        <div class="receipt-header">
-            <div class="receipt-title" id="receiptBusinessName">Business Name</div>
-            <div id="receiptBusinessAddress">Business Address</div>
-            <div id="receiptBusinessPhone">Phone: 123-456-7890</div>
-        </div>
-        <div class="receipt-info">
-            <div>Date: <span id="receiptDate"></span></div>
-            <div>Receipt #: <span id="receiptNumber"></span></div>
-        </div>
-        <div id="receiptContent"></div>
-        <div class="receipt-footer">
+<header>
+<h1>پاکستانی انوینٹری مینجمنٹ سسٹم</h1>
+<p>Pakistani Inventory Management System</p>
+<button class="language-toggle" id="languageToggle">English / اردو</button>
+</header>
+<nav class="no-print">
+<ul class="nav-tabs">
+<li><button class="tab-link active" data-tab="dashboard">Dashboard</button></li>
+<li><button class="tab-link" data-tab="inventory">Inventory</button></li>
+<li><button class="tab-link" data-tab="transactions">Transactions</button></li>
+<li><button class="tab-link" data-tab="reports">Reports</button></li>
+<li><button class="tab-link" data-tab="settings">Settings</button></li>
+</ul>
+</nav>
+<div class="container">
+<!-- Dashboard Tab -->
+<div class="tab-content active" id="dashboard">
+<h2>Dashboard</h2>
+<div class="dashboard-grid">
+<div class="dashboard-card" id="totalProducts">
+<h3>Total Products</h3>
+<p class="loading">Loading</p>
+</div>
+<div class="dashboard-card" id="lowStockItems">
+<h3>Low Stock Items</h3>
+<p class="loading">Loading</p>
+</div>
+<div class="dashboard-card" id="totalValue">
+<h3>Total Inventory Value</h3>
+<p class="loading">Loading</p>
+</div>
+<div class="dashboard-card" id="recentSales">
+<h3>Recent Sales</h3>
+<p class="loading">Loading</p>
+</div>
+</div>
+<div class="paper-form">
+<h3>Low Stock Alerts</h3>
+<div id="lowStockAlerts">
+<p class="loading">Loading low stock items</p>
+</div>
+</div>
+<div class="paper-form">
+<h3>Recent Activity</h3>
+<div id="recentActivity">
+<p class="loading">Loading recent activity</p>
+</div>
+</div>
+</div>
+<!-- Inventory Tab -->
+<div class="tab-content" id="inventory">
+<h2>Inventory Management</h2>
+<div class="paper-form no-print">
+<h3>Add New Product</h3>
+<form id="addProductForm">
+<div class="form-grid">
+<div class="form-group">
+<label for="productName">Product Name:</label>
+<input class="form-control" id="productName" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="category">Category:</label>
+<select class="form-control" id="category" required="">
+<option value="">Select Category</option>
+<option value="Grocery">Grocery</option>
+<option value="Electronics">Electronics</option>
+<option value="Clothing">Clothing</option>
+<option value="Stationery">Stationery</option>
+<option value="Household">Household</option>
+<option value="Other">Other</option>
+</select>
+</div>
+<div class="form-group">
+<label for="barcode">Barcode:</label>
+<input class="form-control" id="barcode" type="text"/>
+</div>
+<div class="form-group">
+<label for="purchasePrice">Purchase Price (Rs):</label>
+<input class="form-control" id="purchasePrice" min="0" required="" step="0.01" type="number"/>
+</div>
+<div class="form-group">
+<label for="salePrice">Sale Price (Rs):</label>
+<input class="form-control" id="salePrice" min="0" required="" step="0.01" type="number"/>
+</div>
+<div class="form-group">
+<label for="quantity">Initial Quantity:</label>
+<input class="form-control" id="quantity" min="0" required="" type="number" value="0"/>
+</div>
+<div class="form-group">
+<label for="lowStockThreshold">Low Stock Alert:</label>
+<input class="form-control" id="lowStockThreshold" min="0" type="number" value="5"/>
+</div>
+<div class="form-group">
+<label for="supplier">Supplier:</label>
+<input class="form-control" id="supplier" type="text"/>
+</div>
+</div>
+<div class="form-group">
+<label for="notes">Notes:</label>
+<textarea class="form-control" id="notes" rows="3"></textarea>
+</div>
+<button class="btn btn-primary" type="submit">Add Product</button>
+<button class="btn btn-secondary" type="reset">Clear</button>
+</form>
+</div>
+<div class="paper-form">
+<h3>Product Inventory</h3>
+<div class="search-container no-print">
+<input class="form-control" id="searchInventory" placeholder="Search products..." type="text"/>
+<select class="form-control" id="categoryFilter">
+<option value="">All Categories</option>
+<option value="Grocery">Grocery</option>
+<option value="Electronics">Electronics</option>
+<option value="Clothing">Clothing</option>
+<option value="Stationery">Stationery</option>
+<option value="Household">Household</option>
+<option value="Other">Other</option>
+</select>
+<select class="form-control" id="sortInventory">
+<option value="name">Sort by Name</option>
+<option value="category">Sort by Category</option>
+<option value="quantity-asc">Sort by Quantity (Low to High)</option>
+<option value="quantity-desc">Sort by Quantity (High to Low)</option>
+<option value="price-asc">Sort by Price (Low to High)</option>
+<option value="price-desc">Sort by Price (High to Low)</option>
+</select>
+<button class="btn btn-primary no-print" id="printInventory">Print</button>
+<button class="btn btn-primary no-print" id="exportInventory">Export CSV</button>
+</div>
+<div class="table-container">
+<table id="inventoryTable">
+<thead>
+<tr>
+<th>Name</th>
+<th>Category</th>
+<th>Purchase Price</th>
+<th>Sale Price</th>
+<th>Quantity</th>
+<th>Status</th>
+<th class="no-print">Actions</th>
+</tr>
+</thead>
+<tbody id="inventoryTableBody">
+<tr>
+<td class="loading" colspan="7">Loading inventory</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pagination no-print" id="inventoryPagination"></div>
+</div>
+</div>
+<!-- Transactions Tab -->
+<div class="tab-content" id="transactions">
+<h2>Stock Transactions</h2>
+<div class="paper-form no-print">
+<h3>New Transaction</h3>
+<form id="addTransactionForm">
+<div class="form-grid">
+<div class="form-group">
+<label for="transactionProduct">Product:</label>
+<select class="form-control" id="transactionProduct" required="">
+<option value="">Select Product</option>
+<!-- Products will be loaded dynamically -->
+</select>
+</div>
+<div class="form-group">
+<label for="transactionType">Transaction Type:</label>
+<select class="form-control" id="transactionType" required="">
+<option value="in">Stock In</option>
+<option value="out">Stock Out</option>
+</select>
+</div>
+<div class="form-group">
+<label for="transactionQuantity">Quantity:</label>
+<input class="form-control" id="transactionQuantity" min="1" required="" type="number" value="1"/>
+</div>
+<div class="form-group">
+<label for="transactionDate">Date:</label>
+<input class="form-control" id="transactionDate" required="" type="date"/>
+</div>
+</div>
+<div class="form-group">
+<label for="transactionNotes">Notes:</label>
+<textarea class="form-control" id="transactionNotes" rows="2"></textarea>
+</div>
+<button class="btn btn-primary" type="submit">Add Transaction</button>
+<button class="btn btn-secondary" type="reset">Clear</button>
+</form>
+</div>
+<div class="paper-form">
+<h3>Transaction History</h3>
+<div class="search-container no-print">
+<input class="form-control" id="searchTransactions" placeholder="Search transactions..." type="text"/>
+<select class="form-control" id="transactionTypeFilter">
+<option value="">All Types</option>
+<option value="in">Stock In</option>
+<option value="out">Stock Out</option>
+</select>
+<button class="btn btn-primary" id="printTransactions">Print</button>
+<button class="btn btn-primary" id="exportTransactions">Export CSV</button>
+</div>
+<div class="table-container">
+<table id="transactionsTable">
+<thead>
+<tr>
+<th>Date</th>
+<th>Product</th>
+<th>Type</th>
+<th>Quantity</th>
+<th>Notes</th>
+<th class="no-print">Actions</th>
+</tr>
+</thead>
+<tbody id="transactionsTableBody">
+<tr>
+<td class="loading" colspan="6">Loading transactions</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pagination no-print" id="transactionsPagination"></div>
+</div>
+</div>
+<!-- Reports Tab -->
+<div class="tab-content" id="reports">
+<h2>Reports</h2>
+<div class="paper-form">
+<h3>Generate Report</h3>
+<div class="form-grid">
+<div class="form-group">
+<label for="reportType">Report Type:</label>
+<select class="form-control" id="reportType">
+<option value="inventory">Current Inventory</option>
+<option value="lowStock">Low Stock Items</option>
+<option value="transactions">Transaction History</option>
+<option value="sales">Sales Report</option>
+<option value="purchases">Purchases Report</option>
+<option value="profit">Profit Analysis</option>
+</select>
+</div>
+<div class="form-group">
+<label for="dateRangeStart">Start Date:</label>
+<input class="form-control" id="dateRangeStart" type="date"/>
+</div>
+<div class="form-group">
+<label for="dateRangeEnd">End Date:</label>
+<input class="form-control" id="dateRangeEnd" type="date"/>
+</div>
+</div>
+<button class="btn btn-primary" id="generateReport">Generate Report</button>
+<button class="btn btn-primary" id="printReport">Print Report</button>
+<button class="btn btn-primary" id="exportReportCSV">Export CSV</button>
+</div>
+<div class="paper-form" id="reportOutput">
+<h3 id="reportTitle">Report</h3>
+<div id="reportContent">
+<p>Select report type and date range to generate a report.</p>
+</div>
+</div>
+</div>
+<!-- Settings Tab -->
+<div class="tab-content" id="settings">
+<h2>Settings</h2>
+<div class="paper-form">
+<h3>Business Information</h3>
+<form id="businessInfoForm">
+<div class="form-grid">
+<div class="form-group">
+<label for="businessName">Business Name:</label>
+<input class="form-control" id="businessName" type="text"/>
+</div>
+<div class="form-group">
+<label for="businessOwner">Owner Name:</label>
+<input class="form-control" id="businessOwner" type="text"/>
+</div>
+<div class="form-group">
+<label for="businessPhone">Phone Number:</label>
+<input class="form-control" id="businessPhone" type="text"/>
+</div>
+<div class="form-group">
+<label for="businessAddress">Address:</label>
+<textarea class="form-control" id="businessAddress" rows="2"></textarea>
+</div>
+</div>
+<button class="btn btn-primary" type="submit">Save Information</button>
+</form>
+</div>
+<div class="paper-form">
+<h3>Categories Management</h3>
+<form id="addCategoryForm">
+<div class="form-group">
+<label for="newCategory">Add New Category:</label>
+<div style="display: flex; gap: 10px;">
+<input class="form-control" id="newCategory" type="text"/>
+<button class="btn btn-primary" type="submit">Add</button>
+</div>
+</div>
+</form>
+<div id="categoriesList">
+<p class="loading">Loading categories</p>
+</div>
+</div>
+<div class="paper-form">
+<h3>Data Management</h3>
+<div class="form-group">
+<button class="btn btn-primary" id="backupData">Backup Data</button>
+<button class="btn btn-primary" id="restoreData">Restore Data</button>
+<input id="restoreFile" style="display: none;" type="file"/>
+</div>
+<div class="form-group">
+<button class="btn btn-danger" id="clearData">Clear All Data</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Product Edit Modal -->
+<div class="modal" id="editProductModal">
+<div class="modal-content">
+<span class="close-modal">×</span>
+<h2>Edit Product</h2>
+<form id="editProductForm">
+<input id="editProductId" type="hidden"/>
+<div class="form-grid">
+<div class="form-group">
+<label for="editProductName">Product Name:</label>
+<input class="form-control" id="editProductName" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="editCategory">Category:</label>
+<select class="form-control" id="editCategory" required="">
+<option value="">Select Category</option>
+<!-- Categories will be loaded dynamically -->
+</select>
+</div>
+<div class="form-group">
+<label for="editBarcode">Barcode:</label>
+<input class="form-control" id="editBarcode" type="text"/>
+</div>
+<div class="form-group">
+<label for="editPurchasePrice">Purchase Price (Rs):</label>
+<input class="form-control" id="editPurchasePrice" min="0" required="" step="0.01" type="number"/>
+</div>
+<div class="form-group">
+<label for="editSalePrice">Sale Price (Rs):</label>
+<input class="form-control" id="editSalePrice" min="0" required="" step="0.01" type="number"/>
+</div>
+<div class="form-group">
+<label for="editLowStockThreshold">Low Stock Alert:</label>
+<input class="form-control" id="editLowStockThreshold" min="0" type="number" value="5"/>
+</div>
+<div class="form-group">
+<label for="editSupplier">Supplier:</label>
+<input class="form-control" id="editSupplier" type="text"/>
+</div>
+</div>
+<div class="form-group">
+<label for="editNotes">Notes:</label>
+<textarea class="form-control" id="editNotes" rows="3"></textarea>
+</div>
+<button class="btn btn-primary" type="submit">Update Product</button>
+</form>
+</div>
+</div>
+<!-- Transaction Edit Modal -->
+<div class="modal" id="editTransactionModal">
+<div class="modal-content">
+<span class="close-modal">×</span>
+<h2>Edit Transaction</h2>
+<form id="editTransactionForm">
+<input id="editTransactionId" type="hidden"/>
+<div class="form-grid">
+<div class="form-group">
+<label for="editTransactionProduct">Product:</label>
+<select class="form-control" disabled="" id="editTransactionProduct" required="">
+<!-- Products will be loaded dynamically -->
+</select>
+</div>
+<div class="form-group">
+<label for="editTransactionType">Transaction Type:</label>
+<select class="form-control" disabled="" id="editTransactionType" required="">
+<option value="in">Stock In</option>
+<option value="out">Stock Out</option>
+</select>
+</div>
+<div class="form-group">
+<label for="editTransactionQuantity">Quantity:</label>
+<input class="form-control" id="editTransactionQuantity" min="1" required="" type="number"/>
+</div>
+<div class="form-group">
+<label for="editTransactionDate">Date:</label>
+<input class="form-control" id="editTransactionDate" required="" type="date"/>
+</div>
+</div>
+<div class="form-group">
+<label for="editTransactionNotes">Notes:</label>
+<textarea class="form-control" id="editTransactionNotes" rows="2"></textarea>
+</div>
+<button class="btn btn-primary" type="submit">Update Transaction</button>
+</form>
+</div>
+</div>
+<!-- Receipt Print Template -->
+<div class="receipt hidden" id="receiptTemplate">
+<div class="receipt-header">
+<div class="receipt-title" id="receiptBusinessName">Business Name</div>
+<div id="receiptBusinessAddress">Business Address</div>
+<div id="receiptBusinessPhone">Phone: 123-456-7890</div>
+</div>
+<div class="receipt-info">
+<div>Date: <span id="receiptDate"></span></div>
+<div>Receipt #: <span id="receiptNumber"></span></div>
+</div>
+<div id="receiptContent"></div>
+<div class="receipt-footer">
             Thank you for your business! / آپ کے کاروبار کا شکریہ!
         </div>
-    </div>
-    
-    <div id="csvDownloadLink" style="display: none;"></div>
-    
-    <footer class="no-print">
-        &copy; 2025 Pakistani Inventory Management System - Designed for small businesses
+</div>
+<div id="csvDownloadLink" style="display: none;"></div>
+<footer class="no-print">
+        © 2025 Pakistani Inventory Management System - Designed for small businesses
     </footer>
-    
-    <script>
+<script>
         // Database Initialization
         let db;
         const DB_NAME = 'pakistaniInventoryDB';
@@ -2819,5 +2788,5 @@ function displayInventory(products, filter = '', category = '', sort = 'name') {
          });
  
      </script>
- </body>
- </html>
+<script src="./pwa-register.js" type="module"></script></body>
+</html>

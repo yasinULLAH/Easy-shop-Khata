@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Khata</title>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Digital Khata</title>
+<style>
         /* --- Base Styles & Fonts --- */
         :root {
             --primary-color: #006400; /* Dark Green */
@@ -532,238 +533,225 @@
         }
 
     </style>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
-</head>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&amp;display=swap" rel="stylesheet"/>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-    <div class="container">
-        <div class="language-toggle no-print">
-            <label for="language-switch" data-en="Language" data-ur="زبان">Language:</label>
-            <select id="language-switch">
-                <option value="en">English</option>
-                <option value="ur">Urdu (اردو)</option>
-            </select>
-        </div>
-
-        <h1 data-en="Digital Khata" data-ur="ڈیجیٹل کھاتہ">Digital Khata</h1>
-
-        <div id="customer-list-view">
-            <div class="section">
-                <div class="section-header">
-                    <h2 data-en="Dashboard" data-ur="ڈیش بورڈ">Dashboard</h2>
-                </div>
-                <div class="dashboard-summary">
-                    <div class="summary-card">
-                        <h4 data-en="Total Customers" data-ur="کل صارفین">Total Customers</h4>
-                        <p id="total-customers">0</p>
-                    </div>
-                    <div class="summary-card">
-                        <h4 data-en="Total Balance (Lena Hai)" data-ur="کل بیلنس (لینا ہے)">Total Balance (Lena Hai)</h4>
-                        <p id="total-balance-positive" class="balance-positive">Rs 0.00</p>
-                    </div>
-                     <div class="summary-card">
-                        <h4 data-en="Total Advance (Dena Hai)" data-ur="کل ایڈوانس (دینا ہے)">Total Advance (Dena Hai)</h4>
-                        <p id="total-balance-negative" class="balance-negative">Rs 0.00</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section">
-                <div class="section-header">
-                    <h2 data-en="Customers" data-ur="صارفین">Customers</h2>
-                    <div>
-                        <button id="add-customer-btn" class="btn btn-primary no-print" data-en="Add New Customer" data-ur="نیا صارف شامل کریں">Add New Customer</button>
-                    </div>
-                </div>
-                 <div class="filter-controls no-print">
-                     <input type="text" id="customer-search" placeholder="Search Customers..." data-en-placeholder="Search Customers..." data-ur-placeholder="صارفین تلاش کریں...">
-                 </div>
-                <div style="overflow-x: auto;"> <table class="data-table" id="customer-table">
-                        <thead>
-                            <tr>
-                                <th data-en="Name" data-ur="نام">Name</th>
-                                <th data-en="Phone" data-ur="فون" class="hide-mobile">Phone</th>
-                                <th data-en="Balance" data-ur="بیلنس">Balance</th>
-                                <th data-en="Actions" data-ur="کاروائیاں" class="no-print">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="customer-table-body">
-                            </tbody>
-                    </table>
-                </div>
-            </div>
-
-             <div id="backup-restore-section" class="section no-print">
-                <h3 data-en="Backup & Restore" data-ur="بیک اپ اور بحال کریں">Backup & Restore</h3>
-                <button id="backup-btn" class="btn btn-secondary" data-en="Backup Data (JSON)" data-ur="ڈیٹا بیک اپ (JSON)">Backup Data (JSON)</button>
-                <label for="restore-file" class="btn btn-warning" data-en="Restore Data (JSON)" data-ur="ڈیٹا بحال کریں (JSON)">Restore Data (JSON)</label>
-                <input type="file" id="restore-file" accept=".json" style="display: none;">
-            </div>
-        </div> <div id="customer-details-view">
-            <div class="section">
-                 <div class="section-header">
-                    <h2 id="details-customer-name">Customer Details</h2> <div>
-                        <button id="back-to-list-btn" class="btn btn-secondary no-print" data-en="Back to List" data-ur="فہرست پر واپس">Back to List</button>
-                    </div>
-                 </div>
-                 <div id="customer-info">
-                     </div>
-            </div>
-
-            <div class="section">
-                <div class="section-header">
-                    <h3 data-en="Transactions" data-ur="لین دین">Transactions</h3>
-                     <div>
-                        <button id="add-transaction-btn" class="btn btn-primary no-print" data-en="Add Transaction" data-ur="لین دین شامل کریں">Add Transaction</button>
-                        <button id="send-reminder-btn" class="btn btn-warning no-print" data-en="Send Reminder" data-ur="یاد دہانی بھیجیں">Send Reminder</button>
-                        <button id="print-report-btn" class="btn btn-success no-print" data-en="Print Report" data-ur="رپورٹ پرنٹ کریں">Print Report</button>
-                         <button id="csv-export-btn" class="btn btn-info no-print" data-en="Export CSV" data-ur="CSV ایکسپورٹ کریں">Export CSV</button>
-                    </div>
-                </div>
-
-                <div class="filter-controls no-print">
-                    <label for="filter-start-date" data-en="From:" data-ur="سے:">From:</label>
-                    <input type="date" id="filter-start-date">
-                    <label for="filter-end-date" data-en="To:" data-ur="تک:">To:</label>
-                    <input type="date" id="filter-end-date">
-                    <input type="text" id="transaction-search" placeholder="Search Description..." data-en-placeholder="Search Description..." data-ur-placeholder="تفصیل تلاش کریں...">
-                    <button id="apply-filters-btn" class="btn btn-primary btn-icon" data-en="Filter" data-ur="فلٹر کریں">Filter</button>
-                    <button id="clear-filters-btn" class="btn btn-secondary btn-icon" data-en="Clear" data-ur="صاف کریں">Clear</button>
-                </div>
-
-                <div style="overflow-x: auto;"> <table class="data-table" id="transaction-table">
-                        <thead>
-                            <tr>
-                                <th data-en="Date" data-ur="تاریخ">Date</th>
-                                <th data-en="Type" data-ur="قسم">Type</th>
-                                <th data-en="Description" data-ur="تفصیل" class="hide-mobile">Description</th>
-                                <th data-en="Amount" data-ur="رقم">Amount</th>
-                                <th data-en="Balance" data-ur="بیلنس">Balance</th>
-                                </tr>
-                        </thead>
-                        <tbody id="transaction-table-body">
-                            </tbody>
-                    </table>
-                </div>
-                <div id="customer-balance-summary" style="text-align: right; margin-top: 15px; font-size: 1.1em; font-weight: bold;">
-                    <span data-en="Current Balance:" data-ur="موجودہ بیلنس:">Current Balance:</span> <span id="details-current-balance">Rs 0.00</span>
-                </div>
-            </div>
-        </div> <div id="printable-report-content" style="display: none;">
-            <h3 data-en="Monthly Statement" data-ur="ماہانہ گوشوارہ">Monthly Statement</h3>
-            <div id="report-customer-info"></div>
-            <div id="report-period"></div>
-            <table class="data-table" id="report-table">
-                <thead>
-                    <tr>
-                        <th data-en="Date" data-ur="تاریخ">Date</th>
-                        <th data-en="Type" data-ur="قسم">Type</th>
-                        <th data-en="Description" data-ur="تفصیل">Description</th>
-                        <th data-en="Udhaar (Debit)" data-ur="ادھار (لینا ہے)">Udhaar (Debit)</th>
-                        <th data-en="Payment (Credit)" data-ur="وصولی (جمع)">Payment (Credit)</th>
-                        <th data-en="Balance" data-ur="بیلنس">Balance</th>
-                    </tr>
-                </thead>
-                <tbody id="report-table-body">
-                    </tbody>
-            </table>
-            <div id="report-summary" style="margin-top: 15px; text-align: right; font-weight: bold;"></div>
-        </div>
-
-    </div> <div id="customer-form-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('customer-form-modal')">&times;</span>
-            <h3 id="customer-modal-title" data-en="Add New Customer" data-ur="نیا صارف شامل کریں">Add New Customer</h3>
-            <form id="customer-form">
-                <input type="hidden" id="customer-id"> <div class="form-group">
-                    <label for="customer-name" data-en="Name" data-ur="نام">Name</label>
-                    <input type="text" id="customer-name" class="ledger-input" required>
-                </div>
-                <div class="form-group">
-                    <label for="customer-phone" data-en="Phone (Optional)" data-ur="فون (اختیاری)">Phone (Optional)</label>
-                    <input type="tel" id="customer-phone" class="ledger-input">
-                </div>
-                <div class="form-group">
-                    <label for="customer-address" data-en="Address (Optional)" data-ur="پتہ (اختیاری)">Address (Optional)</label>
-                    <textarea id="customer-address" class="ledger-textarea"></textarea>
-                </div>
-                 <div class="form-group">
-                    <label for="customer-notes" data-en="Notes (Optional)" data-ur="نوٹس (اختیاری)">Notes (Optional)</label>
-                    <textarea id="customer-notes" class="ledger-textarea"></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" data-en="Save Customer" data-ur="صارف محفوظ کریں">Save Customer</button>
-                <button type="button" class="btn btn-secondary" onclick="closeModal('customer-form-modal')" data-en="Cancel" data-ur="منسوخ کریں">Cancel</button>
-            </form>
-        </div>
-    </div>
-
-    <div id="transaction-form-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('transaction-form-modal')">&times;</span>
-            <h3 data-en="Add Transaction for" data-ur="کے لیے لین دین شامل کریں">Add Transaction for <span id="transaction-modal-customer-name"></span></h3>
-            <form id="transaction-form">
-                <input type="hidden" id="transaction-customer-id"> <div class="form-group">
-                    <label for="transaction-date" data-en="Date" data-ur="تاریخ">Date</label>
-                    <input type="date" id="transaction-date" class="ledger-input" required>
-                </div>
-                <div class="form-group">
-                    <label for="transaction-type" data-en="Transaction Type" data-ur="لین دین کی قسم">Transaction Type</label>
-                    <select id="transaction-type" class="ledger-select" required>
-                        <option value="udhaar" data-en="Udhaar (You Gave / Lena Hai)" data-ur="ادھار (آپ نے دیا / لینا ہے)">Udhaar (You Gave / Lena Hai)</option>
-                        <option value="payment" data-en="Payment (You Received / Jama)" data-ur="وصولی (آپ نے وصول کیا / جمع)">Payment (You Received / Jama)</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="transaction-amount" data-en="Amount (Rs)" data-ur="رقم (روپے)">Amount (Rs)</label>
-                    <input type="number" id="transaction-amount" class="ledger-input" step="0.01" min="0.01" required> </div>
-                <div class="form-group">
-                    <label for="transaction-method" data-en="Payment Method (Optional)" data-ur="ادائیگی کا طریقہ (اختیاری)">Payment Method (Optional)</label>
-                    <select id="transaction-method" class="ledger-select">
-                        <option value="" data-en="Select Method" data-ur="طریقہ منتخب کریں">Select Method</option>
-                        <option value="Cash" data-en="Cash" data-ur="نقد">Cash</option>
-                        <option value="JazzCash" data-en="JazzCash" data-ur="جاز کیش">JazzCash</option>
-                        <option value="EasyPaisa" data-en="EasyPaisa" data-ur="ایزی پیسہ">EasyPaisa</option>
-                        <option value="Bank Transfer" data-en="Bank Transfer" data-ur="بینک ٹرانسفر">Bank Transfer</option>
-                        <option value="Other" data-en="Other" data-ur="دیگر">Other</option>
-                    </select>
-                </div>
-                 <div class="form-group">
-                    <label for="transaction-description" data-en="Description (Optional)" data-ur="تفصیل (اختیاری)">Description (Optional)</label>
-                    <textarea id="transaction-description" class="ledger-textarea"></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" data-en="Save Transaction" data-ur="لین دین محفوظ کریں">Save Transaction</button>
-                <button type="button" class="btn btn-secondary" onclick="closeModal('transaction-form-modal')" data-en="Cancel" data-ur="منسوخ کریں">Cancel</button>
-            </form>
-        </div>
-    </div>
-
-     <div id="reminder-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('reminder-modal')">&times;</span>
-            <h3 data-en="Send Payment Reminder" data-ur="ادائیگی کی یاد دہانی بھیجیں">Send Payment Reminder</h3>
-            <p id="reminder-text" style="margin-bottom: 15px; white-space: pre-wrap; word-wrap: break-word;"></p>
-            <a id="whatsapp-link" href="#" target="_blank" class="btn btn-success" data-en="Send via WhatsApp" data-ur="واٹس ایپ پر بھیجیں">Send via WhatsApp</a>
-            <a id="sms-link" href="#" class="btn btn-primary" data-en="Send via SMS" data-ur="ایس ایم ایس پر بھیجیں">Send via SMS</a>
-            <button type="button" class="btn btn-secondary" onclick="closeModal('reminder-modal')" data-en="Close" data-ur="بند کریں">Close</button>
-        </div>
-    </div>
-
-    <div id="alert-modal" class="modal">
-        <div class="modal-content">
-             <span class="modal-close" onclick="closeModal('alert-modal')">&times;</span>
-             <h4 id="alert-title">Alert</h4>
-             <p id="alert-message" style="margin: 15px 0;"></p>
-             <div id="alert-buttons" style="text-align: right;">
-                 <button id="alert-ok-btn" class="btn btn-primary" onclick="closeModal('alert-modal')">OK</button>
-                 <button id="alert-confirm-btn" class="btn btn-danger" style="display: none;">Confirm</button>
-                 <button id="alert-cancel-btn" class="btn btn-secondary" style="display: none;" onclick="closeModal('alert-modal')">Cancel</button>
-             </div>
-        </div>
-    </div>
-
-
-    <script>
+<div class="container">
+<div class="language-toggle no-print">
+<label data-en="Language" data-ur="زبان" for="language-switch">Language:</label>
+<select id="language-switch">
+<option value="en">English</option>
+<option value="ur">Urdu (اردو)</option>
+</select>
+</div>
+<h1 data-en="Digital Khata" data-ur="ڈیجیٹل کھاتہ">Digital Khata</h1>
+<div id="customer-list-view">
+<div class="section">
+<div class="section-header">
+<h2 data-en="Dashboard" data-ur="ڈیش بورڈ">Dashboard</h2>
+</div>
+<div class="dashboard-summary">
+<div class="summary-card">
+<h4 data-en="Total Customers" data-ur="کل صارفین">Total Customers</h4>
+<p id="total-customers">0</p>
+</div>
+<div class="summary-card">
+<h4 data-en="Total Balance (Lena Hai)" data-ur="کل بیلنس (لینا ہے)">Total Balance (Lena Hai)</h4>
+<p class="balance-positive" id="total-balance-positive">Rs 0.00</p>
+</div>
+<div class="summary-card">
+<h4 data-en="Total Advance (Dena Hai)" data-ur="کل ایڈوانس (دینا ہے)">Total Advance (Dena Hai)</h4>
+<p class="balance-negative" id="total-balance-negative">Rs 0.00</p>
+</div>
+</div>
+</div>
+<div class="section">
+<div class="section-header">
+<h2 data-en="Customers" data-ur="صارفین">Customers</h2>
+<div>
+<button class="btn btn-primary no-print" data-en="Add New Customer" data-ur="نیا صارف شامل کریں" id="add-customer-btn">Add New Customer</button>
+</div>
+</div>
+<div class="filter-controls no-print">
+<input data-en-placeholder="Search Customers..." data-ur-placeholder="صارفین تلاش کریں..." id="customer-search" placeholder="Search Customers..." type="text"/>
+</div>
+<div style="overflow-x: auto;"> <table class="data-table" id="customer-table">
+<thead>
+<tr>
+<th data-en="Name" data-ur="نام">Name</th>
+<th class="hide-mobile" data-en="Phone" data-ur="فون">Phone</th>
+<th data-en="Balance" data-ur="بیلنس">Balance</th>
+<th class="no-print" data-en="Actions" data-ur="کاروائیاں">Actions</th>
+</tr>
+</thead>
+<tbody id="customer-table-body">
+</tbody>
+</table>
+</div>
+</div>
+<div class="section no-print" id="backup-restore-section">
+<h3 data-en="Backup &amp; Restore" data-ur="بیک اپ اور بحال کریں">Backup &amp; Restore</h3>
+<button class="btn btn-secondary" data-en="Backup Data (JSON)" data-ur="ڈیٹا بیک اپ (JSON)" id="backup-btn">Backup Data (JSON)</button>
+<label class="btn btn-warning" data-en="Restore Data (JSON)" data-ur="ڈیٹا بحال کریں (JSON)" for="restore-file">Restore Data (JSON)</label>
+<input accept=".json" id="restore-file" style="display: none;" type="file"/>
+</div>
+</div> <div id="customer-details-view">
+<div class="section">
+<div class="section-header">
+<h2 id="details-customer-name">Customer Details</h2> <div>
+<button class="btn btn-secondary no-print" data-en="Back to List" data-ur="فہرست پر واپس" id="back-to-list-btn">Back to List</button>
+</div>
+</div>
+<div id="customer-info">
+</div>
+</div>
+<div class="section">
+<div class="section-header">
+<h3 data-en="Transactions" data-ur="لین دین">Transactions</h3>
+<div>
+<button class="btn btn-primary no-print" data-en="Add Transaction" data-ur="لین دین شامل کریں" id="add-transaction-btn">Add Transaction</button>
+<button class="btn btn-warning no-print" data-en="Send Reminder" data-ur="یاد دہانی بھیجیں" id="send-reminder-btn">Send Reminder</button>
+<button class="btn btn-success no-print" data-en="Print Report" data-ur="رپورٹ پرنٹ کریں" id="print-report-btn">Print Report</button>
+<button class="btn btn-info no-print" data-en="Export CSV" data-ur="CSV ایکسپورٹ کریں" id="csv-export-btn">Export CSV</button>
+</div>
+</div>
+<div class="filter-controls no-print">
+<label data-en="From:" data-ur="سے:" for="filter-start-date">From:</label>
+<input id="filter-start-date" type="date"/>
+<label data-en="To:" data-ur="تک:" for="filter-end-date">To:</label>
+<input id="filter-end-date" type="date"/>
+<input data-en-placeholder="Search Description..." data-ur-placeholder="تفصیل تلاش کریں..." id="transaction-search" placeholder="Search Description..." type="text"/>
+<button class="btn btn-primary btn-icon" data-en="Filter" data-ur="فلٹر کریں" id="apply-filters-btn">Filter</button>
+<button class="btn btn-secondary btn-icon" data-en="Clear" data-ur="صاف کریں" id="clear-filters-btn">Clear</button>
+</div>
+<div style="overflow-x: auto;"> <table class="data-table" id="transaction-table">
+<thead>
+<tr>
+<th data-en="Date" data-ur="تاریخ">Date</th>
+<th data-en="Type" data-ur="قسم">Type</th>
+<th class="hide-mobile" data-en="Description" data-ur="تفصیل">Description</th>
+<th data-en="Amount" data-ur="رقم">Amount</th>
+<th data-en="Balance" data-ur="بیلنس">Balance</th>
+</tr>
+</thead>
+<tbody id="transaction-table-body">
+</tbody>
+</table>
+</div>
+<div id="customer-balance-summary" style="text-align: right; margin-top: 15px; font-size: 1.1em; font-weight: bold;">
+<span data-en="Current Balance:" data-ur="موجودہ بیلنس:">Current Balance:</span> <span id="details-current-balance">Rs 0.00</span>
+</div>
+</div>
+</div> <div id="printable-report-content" style="display: none;">
+<h3 data-en="Monthly Statement" data-ur="ماہانہ گوشوارہ">Monthly Statement</h3>
+<div id="report-customer-info"></div>
+<div id="report-period"></div>
+<table class="data-table" id="report-table">
+<thead>
+<tr>
+<th data-en="Date" data-ur="تاریخ">Date</th>
+<th data-en="Type" data-ur="قسم">Type</th>
+<th data-en="Description" data-ur="تفصیل">Description</th>
+<th data-en="Udhaar (Debit)" data-ur="ادھار (لینا ہے)">Udhaar (Debit)</th>
+<th data-en="Payment (Credit)" data-ur="وصولی (جمع)">Payment (Credit)</th>
+<th data-en="Balance" data-ur="بیلنس">Balance</th>
+</tr>
+</thead>
+<tbody id="report-table-body">
+</tbody>
+</table>
+<div id="report-summary" style="margin-top: 15px; text-align: right; font-weight: bold;"></div>
+</div>
+</div> <div class="modal" id="customer-form-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('customer-form-modal')">×</span>
+<h3 data-en="Add New Customer" data-ur="نیا صارف شامل کریں" id="customer-modal-title">Add New Customer</h3>
+<form id="customer-form">
+<input id="customer-id" type="hidden"/> <div class="form-group">
+<label data-en="Name" data-ur="نام" for="customer-name">Name</label>
+<input class="ledger-input" id="customer-name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label data-en="Phone (Optional)" data-ur="فون (اختیاری)" for="customer-phone">Phone (Optional)</label>
+<input class="ledger-input" id="customer-phone" type="tel"/>
+</div>
+<div class="form-group">
+<label data-en="Address (Optional)" data-ur="پتہ (اختیاری)" for="customer-address">Address (Optional)</label>
+<textarea class="ledger-textarea" id="customer-address"></textarea>
+</div>
+<div class="form-group">
+<label data-en="Notes (Optional)" data-ur="نوٹس (اختیاری)" for="customer-notes">Notes (Optional)</label>
+<textarea class="ledger-textarea" id="customer-notes"></textarea>
+</div>
+<button class="btn btn-primary" data-en="Save Customer" data-ur="صارف محفوظ کریں" type="submit">Save Customer</button>
+<button class="btn btn-secondary" data-en="Cancel" data-ur="منسوخ کریں" onclick="closeModal('customer-form-modal')" type="button">Cancel</button>
+</form>
+</div>
+</div>
+<div class="modal" id="transaction-form-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('transaction-form-modal')">×</span>
+<h3 data-en="Add Transaction for" data-ur="کے لیے لین دین شامل کریں">Add Transaction for <span id="transaction-modal-customer-name"></span></h3>
+<form id="transaction-form">
+<input id="transaction-customer-id" type="hidden"/> <div class="form-group">
+<label data-en="Date" data-ur="تاریخ" for="transaction-date">Date</label>
+<input class="ledger-input" id="transaction-date" required="" type="date"/>
+</div>
+<div class="form-group">
+<label data-en="Transaction Type" data-ur="لین دین کی قسم" for="transaction-type">Transaction Type</label>
+<select class="ledger-select" id="transaction-type" required="">
+<option data-en="Udhaar (You Gave / Lena Hai)" data-ur="ادھار (آپ نے دیا / لینا ہے)" value="udhaar">Udhaar (You Gave / Lena Hai)</option>
+<option data-en="Payment (You Received / Jama)" data-ur="وصولی (آپ نے وصول کیا / جمع)" value="payment">Payment (You Received / Jama)</option>
+</select>
+</div>
+<div class="form-group">
+<label data-en="Amount (Rs)" data-ur="رقم (روپے)" for="transaction-amount">Amount (Rs)</label>
+<input class="ledger-input" id="transaction-amount" min="0.01" required="" step="0.01" type="number"/> </div>
+<div class="form-group">
+<label data-en="Payment Method (Optional)" data-ur="ادائیگی کا طریقہ (اختیاری)" for="transaction-method">Payment Method (Optional)</label>
+<select class="ledger-select" id="transaction-method">
+<option data-en="Select Method" data-ur="طریقہ منتخب کریں" value="">Select Method</option>
+<option data-en="Cash" data-ur="نقد" value="Cash">Cash</option>
+<option data-en="JazzCash" data-ur="جاز کیش" value="JazzCash">JazzCash</option>
+<option data-en="EasyPaisa" data-ur="ایزی پیسہ" value="EasyPaisa">EasyPaisa</option>
+<option data-en="Bank Transfer" data-ur="بینک ٹرانسفر" value="Bank Transfer">Bank Transfer</option>
+<option data-en="Other" data-ur="دیگر" value="Other">Other</option>
+</select>
+</div>
+<div class="form-group">
+<label data-en="Description (Optional)" data-ur="تفصیل (اختیاری)" for="transaction-description">Description (Optional)</label>
+<textarea class="ledger-textarea" id="transaction-description"></textarea>
+</div>
+<button class="btn btn-primary" data-en="Save Transaction" data-ur="لین دین محفوظ کریں" type="submit">Save Transaction</button>
+<button class="btn btn-secondary" data-en="Cancel" data-ur="منسوخ کریں" onclick="closeModal('transaction-form-modal')" type="button">Cancel</button>
+</form>
+</div>
+</div>
+<div class="modal" id="reminder-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('reminder-modal')">×</span>
+<h3 data-en="Send Payment Reminder" data-ur="ادائیگی کی یاد دہانی بھیجیں">Send Payment Reminder</h3>
+<p id="reminder-text" style="margin-bottom: 15px; white-space: pre-wrap; word-wrap: break-word;"></p>
+<a class="btn btn-success" data-en="Send via WhatsApp" data-ur="واٹس ایپ پر بھیجیں" href="#" id="whatsapp-link" target="_blank">Send via WhatsApp</a>
+<a class="btn btn-primary" data-en="Send via SMS" data-ur="ایس ایم ایس پر بھیجیں" href="#" id="sms-link">Send via SMS</a>
+<button class="btn btn-secondary" data-en="Close" data-ur="بند کریں" onclick="closeModal('reminder-modal')" type="button">Close</button>
+</div>
+</div>
+<div class="modal" id="alert-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('alert-modal')">×</span>
+<h4 id="alert-title">Alert</h4>
+<p id="alert-message" style="margin: 15px 0;"></p>
+<div id="alert-buttons" style="text-align: right;">
+<button class="btn btn-primary" id="alert-ok-btn" onclick="closeModal('alert-modal')">OK</button>
+<button class="btn btn-danger" id="alert-confirm-btn" style="display: none;">Confirm</button>
+<button class="btn btn-secondary" id="alert-cancel-btn" onclick="closeModal('alert-modal')" style="display: none;">Cancel</button>
+</div>
+</div>
+</div>
+<script>
         // --- Constants and Globals ---
         const DB_NAME = 'DigitalKhataDB';
         const DB_VERSION = 1; // Increment this if schema changes
@@ -2893,5 +2881,5 @@
         });
 
     </script>
-</body>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

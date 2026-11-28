@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
 
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Complete Shop Management System</title>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Complete Shop Management System</title>
+<style>
         :root {
             --primary-color: #006400;
             --secondary-color: #f4f4f4;
@@ -736,958 +736,882 @@
             color: #ccc;
         }
     </style>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
-</head>
-
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&amp;display=swap" rel="stylesheet"/>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-    <div class="container">
-        <div class="language-toggle no-print">
-            <label for="language-switch" data-en="🌐" data-ur="🌏">🌐</label>
-            <select id="language-switch">
-                <option value="en">English</option>
-                <option value="ur">Urdu (اردو)</option>
-            </select>
-        </div>
-        <h1 data-en="Complete Shop Management System" data-ur="مکمل شاپ مینجمنٹ سسٹم">Complete Shop Management System
+<div class="container">
+<div class="language-toggle no-print">
+<label data-en="🌐" data-ur="🌏" for="language-switch">🌐</label>
+<select id="language-switch">
+<option value="en">English</option>
+<option value="ur">Urdu (اردو)</option>
+</select>
+</div>
+<h1 data-en="Complete Shop Management System" data-ur="مکمل شاپ مینجمنٹ سسٹم">Complete Shop Management System
         </h1>
-        <nav class="main-nav no-print">
-            <div class="nav-tab active" data-page="dashboard-page" data-en="Dashboard" data-ur="ڈیش بورڈ">Dashboard
+<nav class="main-nav no-print">
+<div class="nav-tab active" data-en="Dashboard" data-page="dashboard-page" data-ur="ڈیش بورڈ">Dashboard
             </div>
-            <div class="nav-tab" data-page="sales-page" data-en="Sales" data-ur="فروخت">Sales</div>
-            <div class="nav-tab" data-page="purchases-page" data-en="Purchases" data-ur="خریداری">Purchases</div>
-            <div class="nav-tab" data-page="customers-page" data-en="Customers" data-ur="صارفین">Customers</div>
-            <div class="nav-tab" data-page="suppliers-page" data-en="Suppliers" data-ur="سپلائرز">Suppliers</div>
-            <div class="nav-tab" data-page="inventory-page" data-en="Inventory" data-ur="انوینٹری">Inventory</div>
-            <div class="nav-tab" data-page="accounting-page" data-en="Accounting" data-ur="اکاؤنٹنگ">Accounting</div>
-            <div class="nav-tab" data-page="reports-page" data-en="Reports" data-ur="رپورٹس">Reports</div>
-            <div class="nav-tab" data-page="settings-page" data-en="Settings" data-ur="سیٹنگز">Settings</div>
-        </nav>
-        <div id="dashboard-page" class="page active">
-            <div class="section">
-                <div class="dashboard-summary">
-                    <div class="summary-card">
-                        <h4 data-en="Total Customers" data-ur="کل صارفین">Total Customers</h4>
-                        <p id="total-customers">0</p>
-                    </div>
-                    <div class="summary-card">
-                        <h4 data-en="Receivables (Lena Hai)" data-ur="واجبات (لینا ہے)">Receivables (Lena Hai)</h4>
-                        <p id="total-receivables" class="balance-negative">Rs 0.00</p>
-                    </div>
-                    <div class="summary-card">
-                        <h4 data-en="Payables (Dena Hai)" data-ur="واجب الادا (دینا ہے)">Payables (Dena Hai)</h4>
-                        <p id="total-payables" class="balance-positive">Rs 0.00</p>
-                    </div>
-                    <div class="summary-card">
-                        <h4 data-en="Low Stock Items" data-ur="کم اسٹاک آئٹمز">Low Stock Items</h4>
-                        <p id="low-stock-items" class="stock-low">0</p>
-                    </div>
-                    <div class="summary-card">
-                        <h4 data-en="Total Inventory Value" data-ur="کل انوینٹری مالیت">Total Inventory Value</h4>
-                        <p id="inventory-value">Rs 0.00</p>
-                    </div>
-                    <div class="summary-card">
-                        <h4 data-en="Total Income (Period)" data-ur="کل آمدنی (مدت)">Total Income (Period)</h4>
-                        <p id="total-income-period" class="balance-negative">Rs 0.00</p>
-                    </div>
-                    <div class="summary-card">
-                        <h4 data-en="Total Expenses (Period)" data-ur="کل اخراجات (مدت)">Total Expenses (Period)</h4>
-                        <p id="total-expenses-period" class="balance-positive">Rs 0.00</p>
-                    </div>
-                </div>
-                <div class="filter-controls">
-                    <label for="dashboard-start-date" data-en="Period From:" data-ur="مدت سے:">Period From:</label>
-                    <input type="date" id="dashboard-start-date">
-                    <label for="dashboard-end-date" data-en="Period To:" data-ur="مدت تک:">Period To:</label>
-                    <input type="date" id="dashboard-end-date">
-                    <button id="dashboard-filter-btn" class="btn btn-primary btn-icon" data-en="Filter"
-                        data-ur="فلٹر کریں">Filter</button>
-                    <button id="dashboard-clear-filter-btn" class="btn btn-secondary btn-icon" data-en="Clear"
-                        data-ur="صاف کریں">Clear</button>
-                </div>
-            </div>
-        </div>
-        <div id="sales-page" class="page">
-            <div class="section">
-                <div class="section-header">
-                    <h2 data-en="Sales History" data-ur="فروخت کی سرگزشت">Sales History</h2>
-                    <div>
-                        <button id="launch-pos-btn" class="btn btn-info no-print" data-en="Quick POS"
-                            data-ur="فوری POS">Quick POS</button>
-                        <button id="add-sale-btn" class="btn btn-primary no-print" data-en="New Sale"
-                            data-ur="نئی فروخت">New Sale</button>
-                    </div>
-                </div>
-                <div style="overflow-x: auto;">
-                    <table class="data-table" id="sales-table">
-                        <thead>
-                            <tr>
-                                <th data-en="Date" data-ur="تاریخ">Date</th>
-                                <th data-en="Customer" data-ur="صارف">Customer</th>
-                                <th data-en="Amount" data-ur="رقم">Amount</th>
-                                <th data-en="Status" data-ur="حیثیت">Status</th>
-                                <th data-en="Actions" data-ur="کاروائیاں" class="no-print">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="sales-table-body"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-        <div id="purchases-page" class="page">
-            <div class="section">
-                <div class="section-header">
-                    <h2 data-en="Purchase History" data-ur="خریداری کی سرگزشت">Purchase History</h2>
-                    <div>
-                        <button id="add-purchase-btn" class="btn btn-primary no-print" data-en="New Purchase"
-                            data-ur="نئی خریداری">New Purchase</button>
-                    </div>
-                </div>
-                <div style="overflow-x: auto;">
-                    <table class="data-table" id="purchases-table">
-                        <thead>
-                            <tr>
-                                <th data-en="Date" data-ur="تاریخ">Date</th>
-                                <th data-en="Supplier" data-ur="سپلائر">Supplier</th>
-                                <th data-en="Amount" data-ur="رقم">Amount</th>
-                                <th data-en="Status" data-ur="حیثیت">Status</th>
-                                <th data-en="Actions" data-ur="کاروائیاں" class="no-print">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="purchases-table-body"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-        <div id="customers-page" class="page">
-            <div id="customer-list-view">
-                <div class="section">
-                    <div class="section-header">
-                        <h2 data-en="Customers" data-ur="صارفین">Customers</h2>
-                        <div>
-                            <button id="add-customer-btn" class="btn btn-primary no-print" data-en="Add New Customer"
-                                data-ur="نیا صارف شامل کریں">Add New Customer</button>
-                        </div>
-                    </div>
-                    <div class="filter-controls no-print">
-                        <input type="text" id="customer-search" placeholder="Search Customers..."
-                            data-en-placeholder="Search Customers..." data-ur-placeholder="صارفین تلاش کریں...">
-                    </div>
-                    <div style="overflow-x: auto;">
-                        <table class="data-table" id="customer-table">
-                            <thead>
-                                <tr>
-                                    <th data-en="Name" data-ur="نام">Name</th>
-                                    <th data-en="Phone" data-ur="فون" class="hide-mobile">Phone</th>
-                                    <th data-en="Balance" data-ur="بیلنس">Balance</th>
-                                    <th data-en="Actions" data-ur="کاروائیاں" class="no-print">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="customer-table-body"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-            <div id="customer-details-view">
-                <div class="section">
-                    <div class="section-header">
-                        <h2 id="details-customer-name">Customer Details</h2>
-                        <div>
-                            <button id="back-to-list-btn-customer" class="btn btn-secondary no-print"
-                                data-en="Back to List" data-ur="فہرست پر واپس">Back to List</button>
-                        </div>
-                    </div>
-                    <div id="customer-info"></div>
-                </div>
-                <div class="section">
-                    <div class="section-header">
-                        <h3 data-en="Transactions" data-ur="لین دین">Transactions</h3>
-                        <div class="filter-controls">
-                            <label for="customer-ledger-start-date" data-en="From:" data-ur="سے:">From:</label>
-                            <input type="date" id="customer-ledger-start-date">
-                            <label for="customer-ledger-end-date" data-en="To:" data-ur="تک:">To:</label>
-                            <input type="date" id="customer-ledger-end-date">
-                            <button id="customer-ledger-filter-btn" class="btn btn-primary btn-icon" data-en="Filter"
-                                data-ur="فلٹر کریں">Filter</button>
-                            <button id="customer-ledger-clear-filter-btn" class="btn btn-secondary btn-icon"
-                                data-en="Clear" data-ur="صاف کریں">Clear</button>
-                        </div>
-                        <div>
-                            <button id="add-manual-transaction-btn-customer" class="btn btn-primary no-print"
-                                data-en="Add Manual Transaction" data-ur="دستی لین دین شامل کریں">Add
+<div class="nav-tab" data-en="Sales" data-page="sales-page" data-ur="فروخت">Sales</div>
+<div class="nav-tab" data-en="Purchases" data-page="purchases-page" data-ur="خریداری">Purchases</div>
+<div class="nav-tab" data-en="Customers" data-page="customers-page" data-ur="صارفین">Customers</div>
+<div class="nav-tab" data-en="Suppliers" data-page="suppliers-page" data-ur="سپلائرز">Suppliers</div>
+<div class="nav-tab" data-en="Inventory" data-page="inventory-page" data-ur="انوینٹری">Inventory</div>
+<div class="nav-tab" data-en="Accounting" data-page="accounting-page" data-ur="اکاؤنٹنگ">Accounting</div>
+<div class="nav-tab" data-en="Reports" data-page="reports-page" data-ur="رپورٹس">Reports</div>
+<div class="nav-tab" data-en="Settings" data-page="settings-page" data-ur="سیٹنگز">Settings</div>
+</nav>
+<div class="page active" id="dashboard-page">
+<div class="section">
+<div class="dashboard-summary">
+<div class="summary-card">
+<h4 data-en="Total Customers" data-ur="کل صارفین">Total Customers</h4>
+<p id="total-customers">0</p>
+</div>
+<div class="summary-card">
+<h4 data-en="Receivables (Lena Hai)" data-ur="واجبات (لینا ہے)">Receivables (Lena Hai)</h4>
+<p class="balance-negative" id="total-receivables">Rs 0.00</p>
+</div>
+<div class="summary-card">
+<h4 data-en="Payables (Dena Hai)" data-ur="واجب الادا (دینا ہے)">Payables (Dena Hai)</h4>
+<p class="balance-positive" id="total-payables">Rs 0.00</p>
+</div>
+<div class="summary-card">
+<h4 data-en="Low Stock Items" data-ur="کم اسٹاک آئٹمز">Low Stock Items</h4>
+<p class="stock-low" id="low-stock-items">0</p>
+</div>
+<div class="summary-card">
+<h4 data-en="Total Inventory Value" data-ur="کل انوینٹری مالیت">Total Inventory Value</h4>
+<p id="inventory-value">Rs 0.00</p>
+</div>
+<div class="summary-card">
+<h4 data-en="Total Income (Period)" data-ur="کل آمدنی (مدت)">Total Income (Period)</h4>
+<p class="balance-negative" id="total-income-period">Rs 0.00</p>
+</div>
+<div class="summary-card">
+<h4 data-en="Total Expenses (Period)" data-ur="کل اخراجات (مدت)">Total Expenses (Period)</h4>
+<p class="balance-positive" id="total-expenses-period">Rs 0.00</p>
+</div>
+</div>
+<div class="filter-controls">
+<label data-en="Period From:" data-ur="مدت سے:" for="dashboard-start-date">Period From:</label>
+<input id="dashboard-start-date" type="date"/>
+<label data-en="Period To:" data-ur="مدت تک:" for="dashboard-end-date">Period To:</label>
+<input id="dashboard-end-date" type="date"/>
+<button class="btn btn-primary btn-icon" data-en="Filter" data-ur="فلٹر کریں" id="dashboard-filter-btn">Filter</button>
+<button class="btn btn-secondary btn-icon" data-en="Clear" data-ur="صاف کریں" id="dashboard-clear-filter-btn">Clear</button>
+</div>
+</div>
+</div>
+<div class="page" id="sales-page">
+<div class="section">
+<div class="section-header">
+<h2 data-en="Sales History" data-ur="فروخت کی سرگزشت">Sales History</h2>
+<div>
+<button class="btn btn-info no-print" data-en="Quick POS" data-ur="فوری POS" id="launch-pos-btn">Quick POS</button>
+<button class="btn btn-primary no-print" data-en="New Sale" data-ur="نئی فروخت" id="add-sale-btn">New Sale</button>
+</div>
+</div>
+<div style="overflow-x: auto;">
+<table class="data-table" id="sales-table">
+<thead>
+<tr>
+<th data-en="Date" data-ur="تاریخ">Date</th>
+<th data-en="Customer" data-ur="صارف">Customer</th>
+<th data-en="Amount" data-ur="رقم">Amount</th>
+<th data-en="Status" data-ur="حیثیت">Status</th>
+<th class="no-print" data-en="Actions" data-ur="کاروائیاں">Actions</th>
+</tr>
+</thead>
+<tbody id="sales-table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="page" id="purchases-page">
+<div class="section">
+<div class="section-header">
+<h2 data-en="Purchase History" data-ur="خریداری کی سرگزشت">Purchase History</h2>
+<div>
+<button class="btn btn-primary no-print" data-en="New Purchase" data-ur="نئی خریداری" id="add-purchase-btn">New Purchase</button>
+</div>
+</div>
+<div style="overflow-x: auto;">
+<table class="data-table" id="purchases-table">
+<thead>
+<tr>
+<th data-en="Date" data-ur="تاریخ">Date</th>
+<th data-en="Supplier" data-ur="سپلائر">Supplier</th>
+<th data-en="Amount" data-ur="رقم">Amount</th>
+<th data-en="Status" data-ur="حیثیت">Status</th>
+<th class="no-print" data-en="Actions" data-ur="کاروائیاں">Actions</th>
+</tr>
+</thead>
+<tbody id="purchases-table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="page" id="customers-page">
+<div id="customer-list-view">
+<div class="section">
+<div class="section-header">
+<h2 data-en="Customers" data-ur="صارفین">Customers</h2>
+<div>
+<button class="btn btn-primary no-print" data-en="Add New Customer" data-ur="نیا صارف شامل کریں" id="add-customer-btn">Add New Customer</button>
+</div>
+</div>
+<div class="filter-controls no-print">
+<input data-en-placeholder="Search Customers..." data-ur-placeholder="صارفین تلاش کریں..." id="customer-search" placeholder="Search Customers..." type="text"/>
+</div>
+<div style="overflow-x: auto;">
+<table class="data-table" id="customer-table">
+<thead>
+<tr>
+<th data-en="Name" data-ur="نام">Name</th>
+<th class="hide-mobile" data-en="Phone" data-ur="فون">Phone</th>
+<th data-en="Balance" data-ur="بیلنس">Balance</th>
+<th class="no-print" data-en="Actions" data-ur="کاروائیاں">Actions</th>
+</tr>
+</thead>
+<tbody id="customer-table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="customer-details-view">
+<div class="section">
+<div class="section-header">
+<h2 id="details-customer-name">Customer Details</h2>
+<div>
+<button class="btn btn-secondary no-print" data-en="Back to List" data-ur="فہرست پر واپس" id="back-to-list-btn-customer">Back to List</button>
+</div>
+</div>
+<div id="customer-info"></div>
+</div>
+<div class="section">
+<div class="section-header">
+<h3 data-en="Transactions" data-ur="لین دین">Transactions</h3>
+<div class="filter-controls">
+<label data-en="From:" data-ur="سے:" for="customer-ledger-start-date">From:</label>
+<input id="customer-ledger-start-date" type="date"/>
+<label data-en="To:" data-ur="تک:" for="customer-ledger-end-date">To:</label>
+<input id="customer-ledger-end-date" type="date"/>
+<button class="btn btn-primary btn-icon" data-en="Filter" data-ur="فلٹر کریں" id="customer-ledger-filter-btn">Filter</button>
+<button class="btn btn-secondary btn-icon" data-en="Clear" data-ur="صاف کریں" id="customer-ledger-clear-filter-btn">Clear</button>
+</div>
+<div>
+<button class="btn btn-primary no-print" data-en="Add Manual Transaction" data-ur="دستی لین دین شامل کریں" id="add-manual-transaction-btn-customer">Add
                                 Transaction</button>
-                        </div>
-                    </div>
-                    <div style="overflow-x: auto;">
-                        <table class="data-table" id="transaction-table-customer"></table>
-                    </div>
-                    <div class="customer-balance-summary"
-                        style="text-align: right; margin-top: 15px; font-size: 1.1em; font-weight: bold;">
-                        <span data-en="Current Balance:" data-ur="موجودہ بیلنس:">Current Balance:</span> <span
-                            id="details-current-balance-customer">Rs 0.00</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div id="suppliers-page" class="page">
-            <div id="supplier-list-view">
-                <div class="section">
-                    <div class="section-header">
-                        <h2 data-en="Suppliers" data-ur="سپلائرز">Suppliers</h2>
-                        <div>
-                            <button id="add-supplier-btn" class="btn btn-primary no-print" data-en="Add New Supplier"
-                                data-ur="نیا سپلائر شامل کریں">Add New Supplier</button>
-                        </div>
-                    </div>
-                    <div class="filter-controls no-print">
-                        <input type="text" id="supplier-search" placeholder="Search Suppliers..."
-                            data-en-placeholder="Search Suppliers..." data-ur-placeholder="سپلائرز تلاش کریں...">
-                    </div>
-                    <div style="overflow-x: auto;">
-                        <table class="data-table" id="supplier-table">
-                            <thead>
-                                <tr>
-                                    <th data-en="Name" data-ur="نام">Name</th>
-                                    <th data-en="Phone" data-ur="فون" class="hide-mobile">Phone</th>
-                                    <th data-en="Balance" data-ur="بیلنس">Balance</th>
-                                    <th data-en="Actions" data-ur="کاروائیاں" class="no-print">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="supplier-table-body"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-            <div id="supplier-details-view">
-                <div class="section">
-                    <div class="section-header">
-                        <h2 id="details-supplier-name">Supplier Details</h2>
-                        <div>
-                            <button id="back-to-list-btn-supplier" class="btn btn-secondary no-print"
-                                data-en="Back to List" data-ur="فہرست پر واپس">Back to List</button>
-                        </div>
-                    </div>
-                    <div id="supplier-info"></div>
-                </div>
-                <div class="section">
-                    <div class="section-header">
-                        <h3 data-en="Transactions" data-ur="لین دین">Transactions</h3>
-                        <div class="filter-controls">
-                            <label for="supplier-ledger-start-date" data-en="From:" data-ur="سے:">From:</label>
-                            <input type="date" id="supplier-ledger-start-date">
-                            <label for="supplier-ledger-end-date" data-en="To:" data-ur="تک:">To:</label>
-                            <input type="date" id="supplier-ledger-end-date">
-                            <button id="supplier-ledger-filter-btn" class="btn btn-primary btn-icon" data-en="Filter"
-                                data-ur="فلٹر کریں">Filter</button>
-                            <button id="supplier-ledger-clear-filter-btn" class="btn btn-secondary btn-icon"
-                                data-en="Clear" data-ur="صاف کریں">Clear</button>
-                        </div>
-                        <div>
-                            <button id="add-manual-transaction-btn-supplier" class="btn btn-primary no-print"
-                                data-en="Add Manual Transaction" data-ur="دستی لین دین شامل کریں">Add
+</div>
+</div>
+<div style="overflow-x: auto;">
+<table class="data-table" id="transaction-table-customer"></table>
+</div>
+<div class="customer-balance-summary" style="text-align: right; margin-top: 15px; font-size: 1.1em; font-weight: bold;">
+<span data-en="Current Balance:" data-ur="موجودہ بیلنس:">Current Balance:</span> <span id="details-current-balance-customer">Rs 0.00</span>
+</div>
+</div>
+</div>
+</div>
+<div class="page" id="suppliers-page">
+<div id="supplier-list-view">
+<div class="section">
+<div class="section-header">
+<h2 data-en="Suppliers" data-ur="سپلائرز">Suppliers</h2>
+<div>
+<button class="btn btn-primary no-print" data-en="Add New Supplier" data-ur="نیا سپلائر شامل کریں" id="add-supplier-btn">Add New Supplier</button>
+</div>
+</div>
+<div class="filter-controls no-print">
+<input data-en-placeholder="Search Suppliers..." data-ur-placeholder="سپلائرز تلاش کریں..." id="supplier-search" placeholder="Search Suppliers..." type="text"/>
+</div>
+<div style="overflow-x: auto;">
+<table class="data-table" id="supplier-table">
+<thead>
+<tr>
+<th data-en="Name" data-ur="نام">Name</th>
+<th class="hide-mobile" data-en="Phone" data-ur="فون">Phone</th>
+<th data-en="Balance" data-ur="بیلنس">Balance</th>
+<th class="no-print" data-en="Actions" data-ur="کاروائیاں">Actions</th>
+</tr>
+</thead>
+<tbody id="supplier-table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="supplier-details-view">
+<div class="section">
+<div class="section-header">
+<h2 id="details-supplier-name">Supplier Details</h2>
+<div>
+<button class="btn btn-secondary no-print" data-en="Back to List" data-ur="فہرست پر واپس" id="back-to-list-btn-supplier">Back to List</button>
+</div>
+</div>
+<div id="supplier-info"></div>
+</div>
+<div class="section">
+<div class="section-header">
+<h3 data-en="Transactions" data-ur="لین دین">Transactions</h3>
+<div class="filter-controls">
+<label data-en="From:" data-ur="سے:" for="supplier-ledger-start-date">From:</label>
+<input id="supplier-ledger-start-date" type="date"/>
+<label data-en="To:" data-ur="تک:" for="supplier-ledger-end-date">To:</label>
+<input id="supplier-ledger-end-date" type="date"/>
+<button class="btn btn-primary btn-icon" data-en="Filter" data-ur="فلٹر کریں" id="supplier-ledger-filter-btn">Filter</button>
+<button class="btn btn-secondary btn-icon" data-en="Clear" data-ur="صاف کریں" id="supplier-ledger-clear-filter-btn">Clear</button>
+</div>
+<div>
+<button class="btn btn-primary no-print" data-en="Add Manual Transaction" data-ur="دستی لین دین شامل کریں" id="add-manual-transaction-btn-supplier">Add
                                 Transaction</button>
-                        </div>
-                    </div>
-                    <div style="overflow-x: auto;">
-                        <table class="data-table" id="transaction-table-supplier"></table>
-                    </div>
-                    <div class="supplier-balance-summary"
-                        style="text-align: right; margin-top: 15px; font-size: 1.1em; font-weight: bold;">
-                        <span data-en="Current Balance:" data-ur="موجودہ بیلنس:">Current Balance:</span> <span
-                            id="details-current-balance-supplier">Rs 0.00</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div id="inventory-page" class="page">
-            <div class="section">
-                <div class="section-header">
-                    <h2 data-en="Product Inventory" data-ur="مصنوعات کی انوینٹری">Product Inventory</h2>
-                    <div>
-                        <button id="add-product-btn" class="btn btn-primary no-print" data-en="Add New Product"
-                            data-ur="نئی پروڈکٹ شامل کریں">Add New Product</button>
-                        <button id="adjust-stock-btn" class="btn btn-info no-print" data-en="Adjust Stock"
-                            data-ur="اسٹاک ایڈجسٹ کریں">Adjust Stock</button>
-                    </div>
-                </div>
-                <div class="filter-controls no-print">
-                    <input type="text" id="product-search" placeholder="Search Products..."
-                        data-en-placeholder="Search Products..." data-ur-placeholder="پروڈکٹس تلاش کریں...">
-                </div>
-                <div style="overflow-x: auto;">
-                    <table class="data-table" id="product-table">
-                        <thead>
-                            <tr>
-                                <th data-en="Product Name" data-ur="پروڈکٹ کا نام">Product Name</th>
-                                <th data-en="Category" data-ur="زمرہ">Category</th>
-                                <th data-en="SKU" data-ur="ایس کے یو">SKU</th>
-                                <th data-en="Sale Price" data-ur="فروخت کی قیمت">Sale Price</th>
-                                <th data-en="Purchase Price" data-ur="خریداری کی قیمت" class="hide-mobile">Purchase
+</div>
+</div>
+<div style="overflow-x: auto;">
+<table class="data-table" id="transaction-table-supplier"></table>
+</div>
+<div class="supplier-balance-summary" style="text-align: right; margin-top: 15px; font-size: 1.1em; font-weight: bold;">
+<span data-en="Current Balance:" data-ur="موجودہ بیلنس:">Current Balance:</span> <span id="details-current-balance-supplier">Rs 0.00</span>
+</div>
+</div>
+</div>
+</div>
+<div class="page" id="inventory-page">
+<div class="section">
+<div class="section-header">
+<h2 data-en="Product Inventory" data-ur="مصنوعات کی انوینٹری">Product Inventory</h2>
+<div>
+<button class="btn btn-primary no-print" data-en="Add New Product" data-ur="نئی پروڈکٹ شامل کریں" id="add-product-btn">Add New Product</button>
+<button class="btn btn-info no-print" data-en="Adjust Stock" data-ur="اسٹاک ایڈجسٹ کریں" id="adjust-stock-btn">Adjust Stock</button>
+</div>
+</div>
+<div class="filter-controls no-print">
+<input data-en-placeholder="Search Products..." data-ur-placeholder="پروڈکٹس تلاش کریں..." id="product-search" placeholder="Search Products..." type="text"/>
+</div>
+<div style="overflow-x: auto;">
+<table class="data-table" id="product-table">
+<thead>
+<tr>
+<th data-en="Product Name" data-ur="پروڈکٹ کا نام">Product Name</th>
+<th data-en="Category" data-ur="زمرہ">Category</th>
+<th data-en="SKU" data-ur="ایس کے یو">SKU</th>
+<th data-en="Sale Price" data-ur="فروخت کی قیمت">Sale Price</th>
+<th class="hide-mobile" data-en="Purchase Price" data-ur="خریداری کی قیمت">Purchase
                                     Price</th>
-                                <th data-en="Stock" data-ur="اسٹاک">Stock</th>
-                                <th data-en="Status" data-ur="حیثیت">Status</th>
-                                <th data-en="Actions" data-ur="کاروائیاں" class="no-print">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="product-table-body"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-        <div id="accounting-page" class="page">
-            <div class="section">
-                <div class="section-header">
-                    <h2 data-en="Income & Expenses" data-ur="آمدنی اور اخراجات">Income & Expenses</h2>
-                    <div>
-                        <button id="add-income-btn" class="btn btn-success no-print" data-en="Add Income"
-                            data-ur="آمدنی شامل کریں">Add Income</button>
-                        <button id="add-expense-btn" class="btn btn-danger no-print" data-en="Add Expense"
-                            data-ur="خرچہ شامل کریں">Add Expense</button>
-                    </div>
-                </div>
-                <div class="filter-controls">
-                    <label for="accounting-start-date" data-en="From:" data-ur="سے:">From:</label>
-                    <input type="date" id="accounting-start-date">
-                    <label for="accounting-end-date" data-en="To:" data-ur="تک:">To:</label>
-                    <input type="date" id="accounting-end-date">
-                    <button id="accounting-filter-btn" class="btn btn-primary btn-icon" data-en="Filter"
-                        data-ur="فلٹر کریں">Filter</button>
-                    <button id="accounting-clear-filter-btn" class="btn btn-secondary btn-icon" data-en="Clear"
-                        data-ur="صاف کریں">Clear</button>
-                </div>
-                <div style="overflow-x: auto;">
-                    <table class="data-table" id="accounting-table">
-                        <thead>
-                            <tr>
-                                <th data-en="Date" data-ur="تاریخ">Date</th>
-                                <th data-en="Type" data-ur="قسم">Type</th>
-                                <th data-en="Category" data-ur="زمرہ">Category</th>
-                                <th data-en="Description" data-ur="تفصیل">Description</th>
-                                <th data-en="Amount" data-ur="رقم">Amount</th>
-                                <th data-en="Actions" data-ur="کاروائیاں">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="accounting-table-body"></tbody>
-                    </table>
-                </div>
-                <div style="text-align: right; margin-top: 15px; font-size: 1.1em; font-weight: bold;">
-                    <p><span data-en="Total Income:" data-ur="کل آمدنی:">Total Income:</span> <span
-                            id="accounting-total-income">Rs 0.00</span></p>
-                    <p><span data-en="Total Expenses:" data-ur="کل اخراجات:">Total Expenses:</span> <span
-                            id="accounting-total-expenses">Rs 0.00</span></p>
-                    <p><span data-en="Net Profit:" data-ur="خالص منافع:">Net Profit:</span> <span
-                            id="accounting-net-profit">Rs 0.00</span></p>
-                </div>
-            </div>
-        </div>
-        <div id="reports-page" class="page">
-            <div class="section no-print">
-                <h2 data-en="Reports" data-ur="رپورٹس">Reports</h2>
-                <div class="filter-controls">
-                    <div class="form-group">
-                        <label for="report-type-select" data-en="Report Type" data-ur="رپورٹ کی قسم">Report Type</label>
-                        <select id="report-type-select">
-                            <option value="sales" data-en="Sales Report" data-ur="سیلز رپورٹ">Sales Report</option>
-                            <option value="purchases" data-en="Purchase Report" data-ur="پرچیز رپورٹ">Purchase Report
+<th data-en="Stock" data-ur="اسٹاک">Stock</th>
+<th data-en="Status" data-ur="حیثیت">Status</th>
+<th class="no-print" data-en="Actions" data-ur="کاروائیاں">Actions</th>
+</tr>
+</thead>
+<tbody id="product-table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="page" id="accounting-page">
+<div class="section">
+<div class="section-header">
+<h2 data-en="Income &amp; Expenses" data-ur="آمدنی اور اخراجات">Income &amp; Expenses</h2>
+<div>
+<button class="btn btn-success no-print" data-en="Add Income" data-ur="آمدنی شامل کریں" id="add-income-btn">Add Income</button>
+<button class="btn btn-danger no-print" data-en="Add Expense" data-ur="خرچہ شامل کریں" id="add-expense-btn">Add Expense</button>
+</div>
+</div>
+<div class="filter-controls">
+<label data-en="From:" data-ur="سے:" for="accounting-start-date">From:</label>
+<input id="accounting-start-date" type="date"/>
+<label data-en="To:" data-ur="تک:" for="accounting-end-date">To:</label>
+<input id="accounting-end-date" type="date"/>
+<button class="btn btn-primary btn-icon" data-en="Filter" data-ur="فلٹر کریں" id="accounting-filter-btn">Filter</button>
+<button class="btn btn-secondary btn-icon" data-en="Clear" data-ur="صاف کریں" id="accounting-clear-filter-btn">Clear</button>
+</div>
+<div style="overflow-x: auto;">
+<table class="data-table" id="accounting-table">
+<thead>
+<tr>
+<th data-en="Date" data-ur="تاریخ">Date</th>
+<th data-en="Type" data-ur="قسم">Type</th>
+<th data-en="Category" data-ur="زمرہ">Category</th>
+<th data-en="Description" data-ur="تفصیل">Description</th>
+<th data-en="Amount" data-ur="رقم">Amount</th>
+<th data-en="Actions" data-ur="کاروائیاں">Actions</th>
+</tr>
+</thead>
+<tbody id="accounting-table-body"></tbody>
+</table>
+</div>
+<div style="text-align: right; margin-top: 15px; font-size: 1.1em; font-weight: bold;">
+<p><span data-en="Total Income:" data-ur="کل آمدنی:">Total Income:</span> <span id="accounting-total-income">Rs 0.00</span></p>
+<p><span data-en="Total Expenses:" data-ur="کل اخراجات:">Total Expenses:</span> <span id="accounting-total-expenses">Rs 0.00</span></p>
+<p><span data-en="Net Profit:" data-ur="خالص منافع:">Net Profit:</span> <span id="accounting-net-profit">Rs 0.00</span></p>
+</div>
+</div>
+</div>
+<div class="page" id="reports-page">
+<div class="section no-print">
+<h2 data-en="Reports" data-ur="رپورٹس">Reports</h2>
+<div class="filter-controls">
+<div class="form-group">
+<label data-en="Report Type" data-ur="رپورٹ کی قسم" for="report-type-select">Report Type</label>
+<select id="report-type-select">
+<option data-en="Sales Report" data-ur="سیلز رپورٹ" value="sales">Sales Report</option>
+<option data-en="Purchase Report" data-ur="پرچیز رپورٹ" value="purchases">Purchase Report
                             </option>
-                            <option value="profit_loss_statement" data-en="Profit & Loss Statement"
-                                data-ur="نفع و نقصان کا بیان">Profit & Loss Statement</option>
-                            <option value="inventory" data-en="Inventory Report" data-ur="انوینٹری رپورٹ">Inventory
+<option data-en="Profit &amp; Loss Statement" data-ur="نفع و نقصان کا بیان" value="profit_loss_statement">Profit &amp; Loss Statement</option>
+<option data-en="Inventory Report" data-ur="انوینٹری رپورٹ" value="inventory">Inventory
                                 Report</option>
-                            <option value="customer_ledger" data-en="Customer Ledger" data-ur="کسٹمر لیجر">Customer
+<option data-en="Customer Ledger" data-ur="کسٹمر لیجر" value="customer_ledger">Customer
                                 Ledger</option>
-                            <option value="supplier_ledger" data-en="Supplier Ledger" data-ur="سپلائر لیجر">Supplier
+<option data-en="Supplier Ledger" data-ur="سپلائر لیجر" value="supplier_ledger">Supplier
                                 Ledger</option>
-                            <option value="income_report" data-en="Income Report (Categorized)"
-                                data-ur="آمدنی کی رپورٹ (زمرہ بندی شدہ)">Income Report (Categorized)</option>
-                            <option value="expense_report" data-en="Expense Report (Categorized)"
-                                data-ur="خرچ کی رپورٹ (زمرہ بندی شدہ)">Expense Report (Categorized)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="report-start-date" data-en="Start Date" data-ur="شروعاتی تاریخ">Start Date</label>
-                        <input type="date" id="report-start-date">
-                    </div>
-                    <div class="form-group">
-                        <label for="report-end-date" data-en="End Date" data-ur="اختتامی تاریخ">End Date</label>
-                        <input type="date" id="report-end-date">
-                    </div>
-                    <div class="form-group" id="report-entity-selector-div" style="display:none;">
-                        <label for="report-entity-select" data-en="Select Entity" data-ur="اینٹیٹی منتخب کریں">Select
+<option data-en="Income Report (Categorized)" data-ur="آمدنی کی رپورٹ (زمرہ بندی شدہ)" value="income_report">Income Report (Categorized)</option>
+<option data-en="Expense Report (Categorized)" data-ur="خرچ کی رپورٹ (زمرہ بندی شدہ)" value="expense_report">Expense Report (Categorized)</option>
+</select>
+</div>
+<div class="form-group">
+<label data-en="Start Date" data-ur="شروعاتی تاریخ" for="report-start-date">Start Date</label>
+<input id="report-start-date" type="date"/>
+</div>
+<div class="form-group">
+<label data-en="End Date" data-ur="اختتامی تاریخ" for="report-end-date">End Date</label>
+<input id="report-end-date" type="date"/>
+</div>
+<div class="form-group" id="report-entity-selector-div" style="display:none;">
+<label data-en="Select Entity" data-ur="اینٹیٹی منتخب کریں" for="report-entity-select">Select
                             Entity</label>
-                        <select id="report-entity-select"></select>
-                    </div>
-                </div>
-                <div>
-                    <button id="generate-report-btn" class="btn btn-primary" data-en="Generate Report"
-                        data-ur="رپورٹ بنائیں">Generate Report</button>
-                    <button id="print-report-btn" class="btn btn-secondary" data-en="Print / PDF"
-                        data-ur="پرنٹ / پی ڈی ایف" disabled>Print / PDF</button>
-                    <button id="export-csv-btn" class="btn btn-success" data-en="Export to Excel (CSV)"
-                        data-ur="ایکسل میں ایکسپورٹ" disabled>Export to Excel (CSV)</button>
-                </div>
-            </div>
-            <div id="report-output">
-                <p data-en="Select a report type and date range, then click 'Generate Report'."
-                    data-ur="رپورٹ کی قسم اور تاریخ کی حد منتخب کریں، پھر 'رپورٹ بنائیں' پر کلک کریں۔">Select a report
+<select id="report-entity-select"></select>
+</div>
+</div>
+<div>
+<button class="btn btn-primary" data-en="Generate Report" data-ur="رپورٹ بنائیں" id="generate-report-btn">Generate Report</button>
+<button class="btn btn-secondary" data-en="Print / PDF" data-ur="پرنٹ / پی ڈی ایف" disabled="" id="print-report-btn">Print / PDF</button>
+<button class="btn btn-success" data-en="Export to Excel (CSV)" data-ur="ایکسل میں ایکسپورٹ" disabled="" id="export-csv-btn">Export to Excel (CSV)</button>
+</div>
+</div>
+<div id="report-output">
+<p data-en="Select a report type and date range, then click 'Generate Report'." data-ur="رپورٹ کی قسم اور تاریخ کی حد منتخب کریں، پھر 'رپورٹ بنائیں' پر کلک کریں۔">Select a report
                     type and date range, then click 'Generate Report'.</p>
-            </div>
-        </div>
-        <div id="settings-page" class="page">
-            <div class="section">
-                <h2 data-en="General Settings" data-ur="عمومی سیٹنگز">General Settings</h2>
-                <form id="general-settings-form">
-                    <div class="form-group">
-                        <label for="shop-name" data-en="Shop Name" data-ur="دکان کا نام">Shop Name</label>
-                        <input type="text" id="shop-name" class="ledger-input">
-                    </div>
-                    <div class="form-group">
-                        <label for="shop-phone" data-en="Shop Phone" data-ur="دکان کا فون">Shop Phone</label>
-                        <input type="tel" id="shop-phone" class="ledger-input">
-                    </div>
-                    <div class="form-group">
-                        <label for="shop-address" data-en="Shop Address" data-ur="دکان کا پتہ">Shop Address</label>
-                        <textarea id="shop-address" class="ledger-textarea"></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary" data-en="Save Settings"
-                        data-ur="سیٹنگز محفوظ کریں">Save Settings</button>
-                </form>
-            </div>
-            <div class="section">
-                <h2 data-en="Categories Management" data-ur="اقسام کا انتظام">Categories Management</h2>
-                <h3 data-en="Income Categories" data-ur="آمدنی کی اقسام">Income Categories</h3>
-                <div class="filter-controls">
-                    <input type="text" id="new-income-category-name" placeholder="New Income Category Name"
-                        data-en-placeholder="New Income Category Name" data-ur-placeholder="آمدنی کی نئی قسم کا نام">
-                    <button id="add-income-category-btn" class="btn btn-primary" data-en="Add Income Category"
-                        data-ur="آمدنی کی قسم شامل کریں">Add Income Category</button>
-                </div>
-                <div style="overflow-x: auto;">
-                    <table class="data-table" id="income-categories-table">
-                        <thead>
-                            <tr>
-                                <th>Category Name</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="income-categories-table-body"></tbody>
-                    </table>
-                </div>
-                <h3 data-en="Expense Categories" data-ur="اخراجات کی اقسام">Expense Categories</h3>
-                <div class="filter-controls">
-                    <input type="text" id="new-expense-category-name" placeholder="New Expense Category Name"
-                        data-en-placeholder="New Expense Category Name" data-ur-placeholder="اخراجات کی نئی قسم کا نام">
-                    <button id="add-expense-category-btn" class="btn btn-primary" data-en="Add Expense Category"
-                        data-ur="اخراجات کی قسم شامل کریں">Add Expense Category</button>
-                </div>
-                <div style="overflow-x: auto;">
-                    <table class="data-table" id="expense-categories-table">
-                        <thead>
-                            <tr>
-                                <th>Category Name</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="expense-categories-table-body"></tbody>
-                    </table>
-                </div>
-            </div>
-            <div id="backup-restore-section" class="section no-print">
-                <h3 data-en="Backup & Restore" data-ur="بیک اپ اور بحال کریں">Backup & Restore</h3>
-                <button id="backup-btn" class="btn btn-secondary" data-en="Backup Data (JSON)"
-                    data-ur="ڈیٹا بیک اپ (JSON)">Backup Data (JSON)</button>
-                <label for="restore-file" class="btn btn-warning" data-en="Restore Data (JSON)"
-                    data-ur="ڈیٹا بحال کریں (JSON)">Restore Data (JSON)</label>
-                <input type="file" id="restore-file" accept=".json" style="display: none;">
-            </div>
-            <div class="section no-print">
-                <h3 data-en="Data Import/Export" data-ur="ڈیٹا درآمد/برآمد">Data Import/Export</h3>
-                <button id="export-customers-btn" class="btn btn-info" data-en="Export Customers"
-                    data-ur="صارفین برآمد کریں">Export Customers</button>
-                <button id="export-products-btn" class="btn btn-info" data-en="Export Products"
-                    data-ur="مصنوعات برآمد کریں">Export Products</button>
-                <button id="export-transactions-btn" class="btn btn-info" data-en="Export All Transactions"
-                    data-ur="تمام لین دین برآمد کریں">Export All Transactions</button>
-            </div>
-        </div>
-        <div id="printable-report-content" style="display: none;">
-            <h2 id="printable-report-title"></h2>
-            <h3 id="printable-report-period"></h3>
-            <div id="printable-report-table"></div>
-            <div id="printable-report-summary"
-                style="margin-top: 20px; text-align: right; font-weight: bold; font-size: 1.1em;"></div>
-        </div>
-        <div id="printable-bill-invoice" class="printable-bill-invoice" style="display: none;">
-            <div class="shop-info">
-                <h2 id="print-shop-name">Your Shop Name</h2>
-                <p id="print-shop-phone">Phone: N/A</p>
-                <p id="print-shop-address">Address: N/A</p>
-            </div>
-            <h3 id="print-bill-type">Sale Invoice</h3>
-            <div class="header-info">
-                <div id="print-entity-info"></div>
-                <div id="print-transaction-info"></div>
-            </div>
-            <table class="item-table">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th data-en="Product" data-ur="پروڈکٹ">Product</th>
-                        <th data-en="Qty" data-ur="مقدار">Qty</th>
-                        <th data-en="Unit Price" data-ur="فی یونٹ قیمت">Unit Price</th>
-                        <th data-en="Item Total" data-ur="آئٹم کل">Item Total</th>
-                    </tr>
-                </thead>
-                <tbody id="print-item-details"></tbody>
-            </table>
-            <div class="totals">
-                <p><span data-en="Grand Total:" data-ur="کل رقم:">Grand Total:</span> <span id="print-grand-total">Rs
+</div>
+</div>
+<div class="page" id="settings-page">
+<div class="section">
+<h2 data-en="General Settings" data-ur="عمومی سیٹنگز">General Settings</h2>
+<form id="general-settings-form">
+<div class="form-group">
+<label data-en="Shop Name" data-ur="دکان کا نام" for="shop-name">Shop Name</label>
+<input class="ledger-input" id="shop-name" type="text"/>
+</div>
+<div class="form-group">
+<label data-en="Shop Phone" data-ur="دکان کا فون" for="shop-phone">Shop Phone</label>
+<input class="ledger-input" id="shop-phone" type="tel"/>
+</div>
+<div class="form-group">
+<label data-en="Shop Address" data-ur="دکان کا پتہ" for="shop-address">Shop Address</label>
+<textarea class="ledger-textarea" id="shop-address"></textarea>
+</div>
+<button class="btn btn-primary" data-en="Save Settings" data-ur="سیٹنگز محفوظ کریں" type="submit">Save Settings</button>
+</form>
+</div>
+<div class="section">
+<h2 data-en="Categories Management" data-ur="اقسام کا انتظام">Categories Management</h2>
+<h3 data-en="Income Categories" data-ur="آمدنی کی اقسام">Income Categories</h3>
+<div class="filter-controls">
+<input data-en-placeholder="New Income Category Name" data-ur-placeholder="آمدنی کی نئی قسم کا نام" id="new-income-category-name" placeholder="New Income Category Name" type="text"/>
+<button class="btn btn-primary" data-en="Add Income Category" data-ur="آمدنی کی قسم شامل کریں" id="add-income-category-btn">Add Income Category</button>
+</div>
+<div style="overflow-x: auto;">
+<table class="data-table" id="income-categories-table">
+<thead>
+<tr>
+<th>Category Name</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="income-categories-table-body"></tbody>
+</table>
+</div>
+<h3 data-en="Expense Categories" data-ur="اخراجات کی اقسام">Expense Categories</h3>
+<div class="filter-controls">
+<input data-en-placeholder="New Expense Category Name" data-ur-placeholder="اخراجات کی نئی قسم کا نام" id="new-expense-category-name" placeholder="New Expense Category Name" type="text"/>
+<button class="btn btn-primary" data-en="Add Expense Category" data-ur="اخراجات کی قسم شامل کریں" id="add-expense-category-btn">Add Expense Category</button>
+</div>
+<div style="overflow-x: auto;">
+<table class="data-table" id="expense-categories-table">
+<thead>
+<tr>
+<th>Category Name</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="expense-categories-table-body"></tbody>
+</table>
+</div>
+</div>
+<div class="section no-print" id="backup-restore-section">
+<h3 data-en="Backup &amp; Restore" data-ur="بیک اپ اور بحال کریں">Backup &amp; Restore</h3>
+<button class="btn btn-secondary" data-en="Backup Data (JSON)" data-ur="ڈیٹا بیک اپ (JSON)" id="backup-btn">Backup Data (JSON)</button>
+<label class="btn btn-warning" data-en="Restore Data (JSON)" data-ur="ڈیٹا بحال کریں (JSON)" for="restore-file">Restore Data (JSON)</label>
+<input accept=".json" id="restore-file" style="display: none;" type="file"/>
+</div>
+<div class="section no-print">
+<h3 data-en="Data Import/Export" data-ur="ڈیٹا درآمد/برآمد">Data Import/Export</h3>
+<button class="btn btn-info" data-en="Export Customers" data-ur="صارفین برآمد کریں" id="export-customers-btn">Export Customers</button>
+<button class="btn btn-info" data-en="Export Products" data-ur="مصنوعات برآمد کریں" id="export-products-btn">Export Products</button>
+<button class="btn btn-info" data-en="Export All Transactions" data-ur="تمام لین دین برآمد کریں" id="export-transactions-btn">Export All Transactions</button>
+</div>
+</div>
+<div id="printable-report-content" style="display: none;">
+<h2 id="printable-report-title"></h2>
+<h3 id="printable-report-period"></h3>
+<div id="printable-report-table"></div>
+<div id="printable-report-summary" style="margin-top: 20px; text-align: right; font-weight: bold; font-size: 1.1em;"></div>
+</div>
+<div class="printable-bill-invoice" id="printable-bill-invoice" style="display: none;">
+<div class="shop-info">
+<h2 id="print-shop-name">Your Shop Name</h2>
+<p id="print-shop-phone">Phone: N/A</p>
+<p id="print-shop-address">Address: N/A</p>
+</div>
+<h3 id="print-bill-type">Sale Invoice</h3>
+<div class="header-info">
+<div id="print-entity-info"></div>
+<div id="print-transaction-info"></div>
+</div>
+<table class="item-table">
+<thead>
+<tr>
+<th>#</th>
+<th data-en="Product" data-ur="پروڈکٹ">Product</th>
+<th data-en="Qty" data-ur="مقدار">Qty</th>
+<th data-en="Unit Price" data-ur="فی یونٹ قیمت">Unit Price</th>
+<th data-en="Item Total" data-ur="آئٹم کل">Item Total</th>
+</tr>
+</thead>
+<tbody id="print-item-details"></tbody>
+</table>
+<div class="totals">
+<p><span data-en="Grand Total:" data-ur="کل رقم:">Grand Total:</span> <span id="print-grand-total">Rs
                         0.00</span></p>
-                <p id="print-amount-paid-line"><span data-en="Amount Paid:" data-ur="ادا شدہ رقم:">Amount Paid:</span>
-                    <span id="print-amount-paid">Rs 0.00</span>
+<p id="print-amount-paid-line"><span data-en="Amount Paid:" data-ur="ادا شدہ رقم:">Amount Paid:</span>
+<span id="print-amount-paid">Rs 0.00</span>
+</p>
+<p id="print-balance-due-line"><span data-en="Balance Due:" data-ur="بقایا رقم:">Balance Due:</span>
+<span id="print-balance-due">Rs 0.00</span>
+</p>
+</div>
+<div class="footer-notes">
+<p data-en="Thank you for your business!" data-ur="آپ کے کاروبار کا شکریہ!">Thank you for your business!
                 </p>
-                <p id="print-balance-due-line"><span data-en="Balance Due:" data-ur="بقایا رقم:">Balance Due:</span>
-                    <span id="print-balance-due">Rs 0.00</span>
-                </p>
-            </div>
-            <div class="footer-notes">
-                <p data-en="Thank you for your business!" data-ur="آپ کے کاروبار کا شکریہ!">Thank you for your business!
-                </p>
-            </div>
-        </div>
-    </div>
-    <div id="customer-form-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('customer-form-modal')">&times;</span>
-            <h3 id="customer-modal-title">Add New Customer</h3>
-            <form id="customer-form">
-                <input type="hidden" id="customer-id">
-                <div class="form-group">
-                    <label for="customer-name" data-en="Name" data-ur="نام">Name</label>
-                    <input type="text" id="customer-name" class="ledger-input" required>
-                </div>
-                <div class="form-group">
-                    <label for="customer-phone" data-en="Phone (Optional)" data-ur="فون (اختیاری)">Phone</label>
-                    <input type="tel" id="customer-phone" class="ledger-input">
-                </div>
-                <div class="form-group">
-                    <label for="customer-address" data-en="Address (Optional)" data-ur="پتہ (اختیاری)">Address</label>
-                    <textarea id="customer-address" class="ledger-textarea"></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" data-en="Save Customer" data-ur="صارف محفوظ کریں">Save
+</div>
+</div>
+</div>
+<div class="modal" id="customer-form-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('customer-form-modal')">×</span>
+<h3 id="customer-modal-title">Add New Customer</h3>
+<form id="customer-form">
+<input id="customer-id" type="hidden"/>
+<div class="form-group">
+<label data-en="Name" data-ur="نام" for="customer-name">Name</label>
+<input class="ledger-input" id="customer-name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label data-en="Phone (Optional)" data-ur="فون (اختیاری)" for="customer-phone">Phone</label>
+<input class="ledger-input" id="customer-phone" type="tel"/>
+</div>
+<div class="form-group">
+<label data-en="Address (Optional)" data-ur="پتہ (اختیاری)" for="customer-address">Address</label>
+<textarea class="ledger-textarea" id="customer-address"></textarea>
+</div>
+<button class="btn btn-primary" data-en="Save Customer" data-ur="صارف محفوظ کریں" type="submit">Save
                     Customer</button>
-            </form>
-        </div>
-    </div>
-    <div id="supplier-form-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('supplier-form-modal')">&times;</span>
-            <h3 id="supplier-modal-title">Add New Supplier</h3>
-            <form id="supplier-form">
-                <input type="hidden" id="supplier-id">
-                <div class="form-group">
-                    <label for="supplier-name" data-en="Name" data-ur="نام">Name</label>
-                    <input type="text" id="supplier-name" class="ledger-input" required>
-                </div>
-                <div class="form-group">
-                    <label for="supplier-phone" data-en="Phone (Optional)" data-ur="فون (اختیاری)">Phone</label>
-                    <input type="tel" id="supplier-phone" class="ledger-input">
-                </div>
-                <div class="form-group">
-                    <label for="supplier-address" data-en="Address (Optional)" data-ur="پتہ (اختیاری)">Address</label>
-                    <textarea id="supplier-address" class="ledger-textarea"></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" data-en="Save Supplier" data-ur="سپلائر محفوظ کریں">Save
+</form>
+</div>
+</div>
+<div class="modal" id="supplier-form-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('supplier-form-modal')">×</span>
+<h3 id="supplier-modal-title">Add New Supplier</h3>
+<form id="supplier-form">
+<input id="supplier-id" type="hidden"/>
+<div class="form-group">
+<label data-en="Name" data-ur="نام" for="supplier-name">Name</label>
+<input class="ledger-input" id="supplier-name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label data-en="Phone (Optional)" data-ur="فون (اختیاری)" for="supplier-phone">Phone</label>
+<input class="ledger-input" id="supplier-phone" type="tel"/>
+</div>
+<div class="form-group">
+<label data-en="Address (Optional)" data-ur="پتہ (اختیاری)" for="supplier-address">Address</label>
+<textarea class="ledger-textarea" id="supplier-address"></textarea>
+</div>
+<button class="btn btn-primary" data-en="Save Supplier" data-ur="سپلائر محفوظ کریں" type="submit">Save
                     Supplier</button>
-            </form>
-        </div>
-    </div>
-    <div id="product-form-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('product-form-modal')">&times;</span>
-            <h3 id="product-modal-title">Add New Product</h3>
-            <form id="product-form">
-                <input type="hidden" id="product-id">
-                <div class="form-group">
-                    <label for="product-name" data-en="Product Name" data-ur="پروڈکٹ کا نام">Product Name</label>
-                    <input type="text" id="product-name" class="ledger-input" required>
-                </div>
-                <div class="form-group">
-                    <label for="product-category" data-en="Category (Optional)"
-                        data-ur="زمرہ (اختیاری)">Category</label>
-                    <input type="text" id="product-category" class="ledger-input">
-                </div>
-                <div class="form-group">
-                    <label for="product-sku" data-en="SKU / Barcode (Optional)"
-                        data-ur="ایس کے یو / بار کوڈ (اختیاری)">SKU / Barcode</label>
-                    <input type="text" id="product-sku" class="ledger-input">
-                </div>
-                <div class="form-group">
-                    <label for="product-sale-price" data-en="Sale Price (Rs)" data-ur="فروخت کی قیمت (روپے)">Sale
+</form>
+</div>
+</div>
+<div class="modal" id="product-form-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('product-form-modal')">×</span>
+<h3 id="product-modal-title">Add New Product</h3>
+<form id="product-form">
+<input id="product-id" type="hidden"/>
+<div class="form-group">
+<label data-en="Product Name" data-ur="پروڈکٹ کا نام" for="product-name">Product Name</label>
+<input class="ledger-input" id="product-name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label data-en="Category (Optional)" data-ur="زمرہ (اختیاری)" for="product-category">Category</label>
+<input class="ledger-input" id="product-category" type="text"/>
+</div>
+<div class="form-group">
+<label data-en="SKU / Barcode (Optional)" data-ur="ایس کے یو / بار کوڈ (اختیاری)" for="product-sku">SKU / Barcode</label>
+<input class="ledger-input" id="product-sku" type="text"/>
+</div>
+<div class="form-group">
+<label data-en="Sale Price (Rs)" data-ur="فروخت کی قیمت (روپے)" for="product-sale-price">Sale
                         Price</label>
-                    <input type="number" id="product-sale-price" class="ledger-input" step="0.01" min="0" required>
-                </div>
-                <div class="form-group">
-                    <label for="product-purchase-price" data-en="Purchase Price (Rs)"
-                        data-ur="خریداری کی قیمت (روپے)">Purchase Price</label>
-                    <input type="number" id="product-purchase-price" class="ledger-input" step="0.01" min="0" required>
-                </div>
-                <div class="form-group">
-                    <label for="product-quantity" data-en="Initial Stock Quantity" data-ur="ابتدائی اسٹاک مقدار">Initial
+<input class="ledger-input" id="product-sale-price" min="0" required="" step="0.01" type="number"/>
+</div>
+<div class="form-group">
+<label data-en="Purchase Price (Rs)" data-ur="خریداری کی قیمت (روپے)" for="product-purchase-price">Purchase Price</label>
+<input class="ledger-input" id="product-purchase-price" min="0" required="" step="0.01" type="number"/>
+</div>
+<div class="form-group">
+<label data-en="Initial Stock Quantity" data-ur="ابتدائی اسٹاک مقدار" for="product-quantity">Initial
                         Stock Quantity</label>
-                    <input type="number" id="product-quantity" class="ledger-input" step="1" min="0" required>
-                </div>
-                <div class="form-group">
-                    <label for="product-low-stock" data-en="Low Stock Alert Level" data-ur="کم اسٹاک الرٹ لیول">Low
+<input class="ledger-input" id="product-quantity" min="0" required="" step="1" type="number"/>
+</div>
+<div class="form-group">
+<label data-en="Low Stock Alert Level" data-ur="کم اسٹاک الرٹ لیول" for="product-low-stock">Low
                         Stock Alert Level</label>
-                    <input type="number" id="product-low-stock" class="ledger-input" step="1" min="0" value="5">
-                </div>
-                <button type="submit" class="btn btn-primary" data-en="Save Product" data-ur="پروڈکٹ محفوظ کریں">Save
+<input class="ledger-input" id="product-low-stock" min="0" step="1" type="number" value="5"/>
+</div>
+<button class="btn btn-primary" data-en="Save Product" data-ur="پروڈکٹ محفوظ کریں" type="submit">Save
                     Product</button>
-            </form>
-        </div>
-    </div>
-    <div id="stock-adjustment-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('stock-adjustment-modal')">&times;</span>
-            <h3>
-                <span data-en="Adjust Stock for" data-ur="اسٹاک ایڈجسٹ کریں">Adjust Stock for</span>
-                <span id="adj-product-name"></span>
-            </h3>
-            <form id="stock-adjustment-form">
-                <input type="hidden" id="adj-product-id">
-                <div class="form-group">
-                    <label for="adj-current-stock" data-en="Current Stock" data-ur="موجودہ اسٹاک">Current Stock</label>
-                    <input type="number" id="adj-current-stock" class="ledger-input" disabled>
-                </div>
-                <div class="form-group">
-                    <label for="adj-type" data-en="Adjustment Type" data-ur="ایڈجسٹمنٹ کی قسم">Adjustment Type</label>
-                    <select id="adj-type" class="ledger-select">
-                        <option value="add" data-en="Add Stock" data-ur="اسٹاک شامل کریں">Add Stock</option>
-                        <option value="deduct" data-en="Deduct Stock" data-ur="اسٹاک کم کریں">Deduct Stock</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="adj-quantity" data-en="Quantity to Adjust" data-ur="ایڈجسٹ کرنے کی مقدار">Quantity to
+</form>
+</div>
+</div>
+<div class="modal" id="stock-adjustment-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('stock-adjustment-modal')">×</span>
+<h3>
+<span data-en="Adjust Stock for" data-ur="اسٹاک ایڈجسٹ کریں">Adjust Stock for</span>
+<span id="adj-product-name"></span>
+</h3>
+<form id="stock-adjustment-form">
+<input id="adj-product-id" type="hidden"/>
+<div class="form-group">
+<label data-en="Current Stock" data-ur="موجودہ اسٹاک" for="adj-current-stock">Current Stock</label>
+<input class="ledger-input" disabled="" id="adj-current-stock" type="number"/>
+</div>
+<div class="form-group">
+<label data-en="Adjustment Type" data-ur="ایڈجسٹمنٹ کی قسم" for="adj-type">Adjustment Type</label>
+<select class="ledger-select" id="adj-type">
+<option data-en="Add Stock" data-ur="اسٹاک شامل کریں" value="add">Add Stock</option>
+<option data-en="Deduct Stock" data-ur="اسٹاک کم کریں" value="deduct">Deduct Stock</option>
+</select>
+</div>
+<div class="form-group">
+<label data-en="Quantity to Adjust" data-ur="ایڈجسٹ کرنے کی مقدار" for="adj-quantity">Quantity to
                         Adjust</label>
-                    <input type="number" id="adj-quantity" class="ledger-input" min="1" required>
-                </div>
-                <div class="form-group">
-                    <label for="adj-reason" data-en="Reason (e.g., Damage, Theft)"
-                        data-ur="وجہ (مثلاً، نقصان، چوری)">Reason</label>
-                    <textarea id="adj-reason" class="ledger-textarea" required></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" data-en="Apply Adjustment"
-                    data-ur="ایڈجسٹمنٹ لاگو کریں">Apply Adjustment</button>
-            </form>
-        </div>
-    </div>
-    <div id="transaction-form-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('transaction-form-modal')">&times;</span>
-            <h3><span data-en="Add Manual Transaction for" data-ur="کے لیے دستی لین دین شامل کریں"></span> <span
-                    id="transaction-modal-entity-name"></span></h3>
-            <form id="transaction-form">
-                <input type="hidden" id="transaction-id">
-                <input type="hidden" id="transaction-entity-id">
-                <input type="hidden" id="transaction-entity-type">
-                <div class="form-group">
-                    <label for="transaction-date" data-en="Date" data-ur="تاریخ">Date</label>
-                    <input type="date" id="transaction-date" class="ledger-input" required>
-                </div>
-                <div class="form-group">
-                    <label for="transaction-type" data-en="Transaction Type" data-ur="لین دین کی قسم">Transaction
+<input class="ledger-input" id="adj-quantity" min="1" required="" type="number"/>
+</div>
+<div class="form-group">
+<label data-en="Reason (e.g., Damage, Theft)" data-ur="وجہ (مثلاً، نقصان، چوری)" for="adj-reason">Reason</label>
+<textarea class="ledger-textarea" id="adj-reason" required=""></textarea>
+</div>
+<button class="btn btn-primary" data-en="Apply Adjustment" data-ur="ایڈجسٹمنٹ لاگو کریں" type="submit">Apply Adjustment</button>
+</form>
+</div>
+</div>
+<div class="modal" id="transaction-form-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('transaction-form-modal')">×</span>
+<h3><span data-en="Add Manual Transaction for" data-ur="کے لیے دستی لین دین شامل کریں"></span> <span id="transaction-modal-entity-name"></span></h3>
+<form id="transaction-form">
+<input id="transaction-id" type="hidden"/>
+<input id="transaction-entity-id" type="hidden"/>
+<input id="transaction-entity-type" type="hidden"/>
+<div class="form-group">
+<label data-en="Date" data-ur="تاریخ" for="transaction-date">Date</label>
+<input class="ledger-input" id="transaction-date" required="" type="date"/>
+</div>
+<div class="form-group">
+<label data-en="Transaction Type" data-ur="لین دین کی قسم" for="transaction-type">Transaction
                         Type</label>
-                    <select id="transaction-type" class="ledger-select" required>
-                        <option value="debit" data-en="Debit (Payment Made / Sale)" data-ur="ڈیبٹ (ادائیگی کی / فروخت)">
+<select class="ledger-select" id="transaction-type" required="">
+<option data-en="Debit (Payment Made / Sale)" data-ur="ڈیبٹ (ادائیگی کی / فروخت)" value="debit">
                             Debit (Payment Made / Sale)</option>
-                        <option value="credit" data-en="Credit (Payment Received)" data-ur="کریڈٹ (ادائیگی وصول کی)">
+<option data-en="Credit (Payment Received)" data-ur="کریڈٹ (ادائیگی وصول کی)" value="credit">
                             Credit (Payment Received)</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="transaction-amount" data-en="Amount (Rs)" data-ur="رقم (روپے)">Amount (Rs)</label>
-                    <input type="number" id="transaction-amount" class="ledger-input" step="0.01" min="0.01" required>
-                </div>
-                <div class="form-group">
-                    <label for="transaction-description" data-en="Description" data-ur="تفصیل">Description</label>
-                    <textarea id="transaction-description" class="ledger-textarea" required></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" data-en="Save Transaction"
-                    data-ur="لین دین محفوظ کریں">Save Transaction</button>
-            </form>
-        </div>
-    </div>
-    <div id="accounting-form-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('accounting-form-modal')">&times;</span>
-            <h3 id="accounting-modal-title">Add Income</h3>
-            <form id="accounting-form">
-                <input type="hidden" id="accounting-entry-id">
-                <input type="hidden" id="accounting-entry-type">
-                <div class="form-group">
-                    <label for="accounting-date" data-en="Date" data-ur="تاریخ">Date</label>
-                    <input type="date" id="accounting-date" class="ledger-input" required>
-                </div>
-                <div class="form-group">
-                    <label for="accounting-category" data-en="Category" data-ur="زمرہ">Category</label>
-                    <select id="accounting-category" class="ledger-select" required></select>
-                </div>
-                <div class="form-group" id="accounting-supplier-group" style="display:none;">
-                    <label for="accounting-supplier" data-en="Supplier (Optional)"
-                        data-ur="سپلائر (اختیاری)">Supplier</label>
-                    <select id="accounting-supplier" class="ledger-select"></select>
-                </div>
-                <div class="form-group">
-                    <label for="accounting-amount" data-en="Amount (Rs)" data-ur="رقم (روپے)">Amount (Rs)</label>
-                    <input type="number" id="accounting-amount" class="ledger-input" step="0.01" min="0.01" required>
-                </div>
-                <div class="form-group">
-                    <label for="accounting-description" data-en="Description" data-ur="تفصیل">Description</label>
-                    <textarea id="accounting-description" class="ledger-textarea"></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" data-en="Save Entry" data-ur="اندراج محفوظ کریں">Save
+</select>
+</div>
+<div class="form-group">
+<label data-en="Amount (Rs)" data-ur="رقم (روپے)" for="transaction-amount">Amount (Rs)</label>
+<input class="ledger-input" id="transaction-amount" min="0.01" required="" step="0.01" type="number"/>
+</div>
+<div class="form-group">
+<label data-en="Description" data-ur="تفصیل" for="transaction-description">Description</label>
+<textarea class="ledger-textarea" id="transaction-description" required=""></textarea>
+</div>
+<button class="btn btn-primary" data-en="Save Transaction" data-ur="لین دین محفوظ کریں" type="submit">Save Transaction</button>
+</form>
+</div>
+</div>
+<div class="modal" id="accounting-form-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('accounting-form-modal')">×</span>
+<h3 id="accounting-modal-title">Add Income</h3>
+<form id="accounting-form">
+<input id="accounting-entry-id" type="hidden"/>
+<input id="accounting-entry-type" type="hidden"/>
+<div class="form-group">
+<label data-en="Date" data-ur="تاریخ" for="accounting-date">Date</label>
+<input class="ledger-input" id="accounting-date" required="" type="date"/>
+</div>
+<div class="form-group">
+<label data-en="Category" data-ur="زمرہ" for="accounting-category">Category</label>
+<select class="ledger-select" id="accounting-category" required=""></select>
+</div>
+<div class="form-group" id="accounting-supplier-group" style="display:none;">
+<label data-en="Supplier (Optional)" data-ur="سپلائر (اختیاری)" for="accounting-supplier">Supplier</label>
+<select class="ledger-select" id="accounting-supplier"></select>
+</div>
+<div class="form-group">
+<label data-en="Amount (Rs)" data-ur="رقم (روپے)" for="accounting-amount">Amount (Rs)</label>
+<input class="ledger-input" id="accounting-amount" min="0.01" required="" step="0.01" type="number"/>
+</div>
+<div class="form-group">
+<label data-en="Description" data-ur="تفصیل" for="accounting-description">Description</label>
+<textarea class="ledger-textarea" id="accounting-description"></textarea>
+</div>
+<button class="btn btn-primary" data-en="Save Entry" data-ur="اندراج محفوظ کریں" type="submit">Save
                     Entry</button>
-            </form>
-        </div>
-    </div>
-    <div id="sale-form-modal" class="modal">
-        <div class="modal-content modal-lg">
-            <span class="modal-close" onclick="closeModal('sale-form-modal')">&times;</span>
-            <h3 data-en="New Sale / Invoice" data-ur="نئی فروخت / انوائس">New Sale / Invoice</h3>
-            <form id="sale-form">
-                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                    <div class="form-group" style="flex: 1;">
-                        <label for="sale-customer" data-en="Customer (Optional)"
-                            data-ur="صارف (اختیاری)">Customer</label>
-                        <select id="sale-customer" class="ledger-select"></select>
-                    </div>
-                    <div class="form-group" style="flex: 1;">
-                        <label for="sale-date" data-en="Date" data-ur="تاریخ">Date</label>
-                        <input type="date" id="sale-date" class="ledger-input" required>
-                    </div>
-                </div>
-                <div class="section">
-                    <h4 data-en="Add Products" data-ur="مصنوعات شامل کریں">Add Products</h4>
-                    <div class="item-entry-form">
-                        <div class="form-group">
-                            <label for="sale-product-select" data-en="Product" data-ur="پروڈکٹ">Product</label>
-                            <select id="sale-product-select" class="ledger-select"></select>
-                        </div>
-                        <div class="form-group">
-                            <label for="sale-item-qty" data-en="Quantity" data-ur="مقدار">Quantity</label>
-                            <input type="number" id="sale-item-qty" class="ledger-input" min="1" value="1">
-                        </div>
-                        <button type="button" id="add-sale-item-btn" class="btn btn-primary" data-en="Add Item"
-                            data-ur="آئٹم شامل کریں">Add Item</button>
-                    </div>
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th data-en="Product" data-ur="پروڈکٹ">Product</th>
-                                <th data-en="Qty" data-ur="مقدار">Qty</th>
-                                <th data-en="Price" data-ur="قیمت">Price</th>
-                                <th data-en="Total" data-ur="کل">Total</th>
-                                <th></th>
-                            </tr>
-                        </thead>
-                        <tbody id="sale-items-table-body"></tbody>
-                    </table>
-                </div>
-                <div class="invoice-totals">
-                    <span data-en="Total Amount:" data-ur="کل رقم:">Total Amount:</span> <span id="sale-total-amount">Rs
+</form>
+</div>
+</div>
+<div class="modal" id="sale-form-modal">
+<div class="modal-content modal-lg">
+<span class="modal-close" onclick="closeModal('sale-form-modal')">×</span>
+<h3 data-en="New Sale / Invoice" data-ur="نئی فروخت / انوائس">New Sale / Invoice</h3>
+<form id="sale-form">
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+<div class="form-group" style="flex: 1;">
+<label data-en="Customer (Optional)" data-ur="صارف (اختیاری)" for="sale-customer">Customer</label>
+<select class="ledger-select" id="sale-customer"></select>
+</div>
+<div class="form-group" style="flex: 1;">
+<label data-en="Date" data-ur="تاریخ" for="sale-date">Date</label>
+<input class="ledger-input" id="sale-date" required="" type="date"/>
+</div>
+</div>
+<div class="section">
+<h4 data-en="Add Products" data-ur="مصنوعات شامل کریں">Add Products</h4>
+<div class="item-entry-form">
+<div class="form-group">
+<label data-en="Product" data-ur="پروڈکٹ" for="sale-product-select">Product</label>
+<select class="ledger-select" id="sale-product-select"></select>
+</div>
+<div class="form-group">
+<label data-en="Quantity" data-ur="مقدار" for="sale-item-qty">Quantity</label>
+<input class="ledger-input" id="sale-item-qty" min="1" type="number" value="1"/>
+</div>
+<button class="btn btn-primary" data-en="Add Item" data-ur="آئٹم شامل کریں" id="add-sale-item-btn" type="button">Add Item</button>
+</div>
+<table class="data-table">
+<thead>
+<tr>
+<th data-en="Product" data-ur="پروڈکٹ">Product</th>
+<th data-en="Qty" data-ur="مقدار">Qty</th>
+<th data-en="Price" data-ur="قیمت">Price</th>
+<th data-en="Total" data-ur="کل">Total</th>
+<th></th>
+</tr>
+</thead>
+<tbody id="sale-items-table-body"></tbody>
+</table>
+</div>
+<div class="invoice-totals">
+<span data-en="Total Amount:" data-ur="کل رقم:">Total Amount:</span> <span id="sale-total-amount">Rs
                         0.00</span>
-                </div>
-                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                    <div class="form-group" style="flex: 1;">
-                        <label for="sale-payment-status" data-en="Payment Status" data-ur="ادائیگی کی حیثیت">Payment
+</div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+<div class="form-group" style="flex: 1;">
+<label data-en="Payment Status" data-ur="ادائیگی کی حیثیت" for="sale-payment-status">Payment
                             Status</label>
-                        <select id="sale-payment-status" class="ledger-select" required>
-                            <option value="paid" data-en="Paid (Cash Sale)" data-ur="ادا شدہ (نقد فروخت)">Paid (Cash
+<select class="ledger-select" id="sale-payment-status" required="">
+<option data-en="Paid (Cash Sale)" data-ur="ادا شدہ (نقد فروخت)" value="paid">Paid (Cash
                                 Sale)</option>
-                            <option value="credit" data-en="Credit (Add to Khata)"
-                                data-ur="ادھار (کھاتہ میں شامل کریں)">Credit (Add to Khata)</option>
-                            <option value="partially_paid" data-en="Partially Paid" data-ur="جزوی طور پر ادا شدہ">
+<option data-en="Credit (Add to Khata)" data-ur="ادھار (کھاتہ میں شامل کریں)" value="credit">Credit (Add to Khata)</option>
+<option data-en="Partially Paid" data-ur="جزوی طور پر ادا شدہ" value="partially_paid">
                                 Partially Paid</option>
-                        </select>
-                    </div>
-                    <div class="form-group" id="sale-amount-paid-div" style="flex: 1; display: none;">
-                        <label for="sale-amount-paid" data-en="Amount Paid" data-ur="ادا شدہ رقم">Amount Paid</label>
-                        <input type="number" id="sale-amount-paid" class="ledger-input" min="0" step="0.01">
-                    </div>
-                </div>
-                <button type="submit" class="btn btn-success" data-en="Complete Sale" data-ur="فروخت مکمل کریں">Complete
+</select>
+</div>
+<div class="form-group" id="sale-amount-paid-div" style="flex: 1; display: none;">
+<label data-en="Amount Paid" data-ur="ادا شدہ رقم" for="sale-amount-paid">Amount Paid</label>
+<input class="ledger-input" id="sale-amount-paid" min="0" step="0.01" type="number"/>
+</div>
+</div>
+<button class="btn btn-success" data-en="Complete Sale" data-ur="فروخت مکمل کریں" type="submit">Complete
                     Sale</button>
-            </form>
-        </div>
-    </div>
-    <div id="purchase-form-modal" class="modal">
-        <div class="modal-content modal-lg">
-            <span class="modal-close" onclick="closeModal('purchase-form-modal')">&times;</span>
-            <h3 data-en="New Purchase" data-ur="نئی خریداری">New Purchase</h3>
-            <form id="purchase-form">
-                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                    <div class="form-group" style="flex: 1;">
-                        <label for="purchase-supplier" data-en="Supplier" data-ur="سپلائر">Supplier</label>
-                        <select id="purchase-supplier" class="ledger-select" required></select>
-                    </div>
-                    <div class="form-group" style="flex: 1;">
-                        <label for="purchase-date" data-en="Date" data-ur="تاریخ">Date</label>
-                        <input type="date" id="purchase-date" class="ledger-input" required>
-                    </div>
-                </div>
-                <div class="section">
-                    <h4 data-en="Add Products" data-ur="مصنوعات شامل کریں">Add Products</h4>
-                    <div class="item-entry-form">
-                        <div class="form-group">
-                            <label for="purchase-product-select" data-en="Product" data-ur="پروڈکٹ">Product</label>
-                            <select id="purchase-product-select" class="ledger-select"></select>
-                        </div>
-                        <div class="form-group">
-                            <label for="purchase-item-qty" data-en="Quantity" data-ur="مقدار">Quantity</label>
-                            <input type="number" id="purchase-item-qty" class="ledger-input" min="1" value="1">
-                        </div>
-                        <div class="form-group">
-                            <label for="purchase-item-price" data-en="Unit Price" data-ur="فی یونٹ قیمت">Unit
+</form>
+</div>
+</div>
+<div class="modal" id="purchase-form-modal">
+<div class="modal-content modal-lg">
+<span class="modal-close" onclick="closeModal('purchase-form-modal')">×</span>
+<h3 data-en="New Purchase" data-ur="نئی خریداری">New Purchase</h3>
+<form id="purchase-form">
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+<div class="form-group" style="flex: 1;">
+<label data-en="Supplier" data-ur="سپلائر" for="purchase-supplier">Supplier</label>
+<select class="ledger-select" id="purchase-supplier" required=""></select>
+</div>
+<div class="form-group" style="flex: 1;">
+<label data-en="Date" data-ur="تاریخ" for="purchase-date">Date</label>
+<input class="ledger-input" id="purchase-date" required="" type="date"/>
+</div>
+</div>
+<div class="section">
+<h4 data-en="Add Products" data-ur="مصنوعات شامل کریں">Add Products</h4>
+<div class="item-entry-form">
+<div class="form-group">
+<label data-en="Product" data-ur="پروڈکٹ" for="purchase-product-select">Product</label>
+<select class="ledger-select" id="purchase-product-select"></select>
+</div>
+<div class="form-group">
+<label data-en="Quantity" data-ur="مقدار" for="purchase-item-qty">Quantity</label>
+<input class="ledger-input" id="purchase-item-qty" min="1" type="number" value="1"/>
+</div>
+<div class="form-group">
+<label data-en="Unit Price" data-ur="فی یونٹ قیمت" for="purchase-item-price">Unit
                                 Price</label>
-                            <input type="number" id="purchase-item-price" class="ledger-input" min="0" step="0.01">
-                        </div>
-                        <button type="button" id="add-purchase-item-btn" class="btn btn-primary" data-en="Add Item"
-                            data-ur="آئٹم شامل کریں">Add Item</button>
-                    </div>
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th data-en="Product" data-ur="پروڈکٹ">Product</th>
-                                <th data-en="Qty" data-ur="مقدار">Qty</th>
-                                <th data-en="Price" data-ur="قیمت">Price</th>
-                                <th data-en="Total" data-ur="کل">Total</th>
-                                <th></th>
-                            </tr>
-                        </thead>
-                        <tbody id="purchase-items-table-body"></tbody>
-                    </table>
-                </div>
-                <div class="invoice-totals">
-                    <span data-en="Total Amount:" data-ur="کل رقم:">Total Amount:</span> <span
-                        id="purchase-total-amount">Rs 0.00</span>
-                </div>
-                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                    <div class="form-group" style="flex: 1;">
-                        <label for="purchase-payment-status" data-en="Payment Status" data-ur="ادائیگی کی حیثیت">Payment
+<input class="ledger-input" id="purchase-item-price" min="0" step="0.01" type="number"/>
+</div>
+<button class="btn btn-primary" data-en="Add Item" data-ur="آئٹم شامل کریں" id="add-purchase-item-btn" type="button">Add Item</button>
+</div>
+<table class="data-table">
+<thead>
+<tr>
+<th data-en="Product" data-ur="پروڈکٹ">Product</th>
+<th data-en="Qty" data-ur="مقدار">Qty</th>
+<th data-en="Price" data-ur="قیمت">Price</th>
+<th data-en="Total" data-ur="کل">Total</th>
+<th></th>
+</tr>
+</thead>
+<tbody id="purchase-items-table-body"></tbody>
+</table>
+</div>
+<div class="invoice-totals">
+<span data-en="Total Amount:" data-ur="کل رقم:">Total Amount:</span> <span id="purchase-total-amount">Rs 0.00</span>
+</div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+<div class="form-group" style="flex: 1;">
+<label data-en="Payment Status" data-ur="ادائیگی کی حیثیت" for="purchase-payment-status">Payment
                             Status</label>
-                        <select id="purchase-payment-status" class="ledger-select" required>
-                            <option value="paid" data-en="Paid" data-ur="ادا شدہ">Paid</option>
-                            <option value="credit" data-en="Credit (Add to Khata)"
-                                data-ur="ادھار (کھاتہ میں شامل کریں)">Credit (Add to Khata)</option>
-                            <option value="partially_paid" data-en="Partially Paid" data-ur="جزوی طور پر ادا شدہ">
+<select class="ledger-select" id="purchase-payment-status" required="">
+<option data-en="Paid" data-ur="ادا شدہ" value="paid">Paid</option>
+<option data-en="Credit (Add to Khata)" data-ur="ادھار (کھاتہ میں شامل کریں)" value="credit">Credit (Add to Khata)</option>
+<option data-en="Partially Paid" data-ur="جزوی طور پر ادا شدہ" value="partially_paid">
                                 Partially Paid</option>
-                        </select>
-                    </div>
-                    <div class="form-group" id="purchase-amount-paid-div" style="flex: 1; display: none;">
-                        <label for="purchase-amount-paid" data-en="Amount Paid" data-ur="ادا شدہ رقم">Amount
+</select>
+</div>
+<div class="form-group" id="purchase-amount-paid-div" style="flex: 1; display: none;">
+<label data-en="Amount Paid" data-ur="ادا شدہ رقم" for="purchase-amount-paid">Amount
                             Paid</label>
-                        <input type="number" id="purchase-amount-paid" class="ledger-input" min="0" step="0.01">
-                    </div>
-                </div>
-                <button type="submit" class="btn btn-success" data-en="Complete Purchase"
-                    data-ur="خریداری مکمل کریں">Complete Purchase</button>
-            </form>
-        </div>
-    </div>
-    <div id="transaction-details-modal" class="modal">
-        <div class="modal-content modal-lg">
-            <span class="modal-close" onclick="closeModal('transaction-details-modal')">&times;</span>
-            <h3 id="transaction-details-title">Sale Details</h3>
-            <div id="transaction-details-content">
-                <p><strong><span data-en="Date:" data-ur="تاریخ:">Date:</span></strong> <span id="detail-date"></span>
-                </p>
-                <p><strong><span data-en="Associated Entity:" data-ur="متعلقہ اینٹیٹی:">Associated
+<input class="ledger-input" id="purchase-amount-paid" min="0" step="0.01" type="number"/>
+</div>
+</div>
+<button class="btn btn-success" data-en="Complete Purchase" data-ur="خریداری مکمل کریں" type="submit">Complete Purchase</button>
+</form>
+</div>
+</div>
+<div class="modal" id="transaction-details-modal">
+<div class="modal-content modal-lg">
+<span class="modal-close" onclick="closeModal('transaction-details-modal')">×</span>
+<h3 id="transaction-details-title">Sale Details</h3>
+<div id="transaction-details-content">
+<p><strong><span data-en="Date:" data-ur="تاریخ:">Date:</span></strong> <span id="detail-date"></span>
+</p>
+<p><strong><span data-en="Associated Entity:" data-ur="متعلقہ اینٹیٹی:">Associated
                             Entity:</span></strong> <span id="detail-entity"></span></p>
-                <p><strong><span data-en="Total Amount:" data-ur="کل رقم:">Total Amount:</span></strong> <span
-                        id="detail-total-amount"></span></p>
-                <p><strong><span data-en="Payment Status:" data-ur="ادائیگی کی حیثیت:">Payment Status:</span></strong>
-                    <span id="detail-payment-status"></span>
-                </p>
-                <p id="detail-amount-paid-row" style="display: none;"><strong><span data-en="Amount Paid:"
-                            data-ur="ادا شدہ رقم:">Amount Paid:</span></strong> <span id="detail-amount-paid"></span>
-                </p>
-                <h4 style="margin-top: 20px;" data-en="Items" data-ur="آئٹمز">Items</h4>
-                <div style="overflow-x: auto;">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th data-en="Product" data-ur="پروڈکٹ">Product</th>
-                                <th data-en="Quantity" data-ur="مقدار">Quantity</th>
-                                <th data-en="Unit Price" data-ur="فی یونٹ قیمت">Unit Price</th>
-                                <th data-en="Item Total" data-ur="آئٹم کل">Item Total</th>
-                            </tr>
-                        </thead>
-                        <tbody id="detail-items-table-body"></tbody>
-                    </table>
-                </div>
-            </div>
-            <div style="text-align: right; margin-top: 20px;">
-                <button id="print-bill-btn" class="btn btn-info no-print" data-en="Print Bill"
-                    data-ur="بل پرنٹ کریں">Print Bill</button>
-                <button id="delete-sale-purchase-btn" class="btn btn-danger no-print" data-en="Delete Transaction"
-                    data-ur="لین دین حذف کریں">Delete Transaction</button>
-                <button id="process-return-btn" class="btn btn-warning no-print" data-en="Process Return"
-                    data-ur="واپسی پروسیس کریں" style="display: none;">Process Return</button>
-            </div>
-        </div>
-    </div>
-    <div id="return-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('return-modal')">&times;</span>
-            <h3 id="return-modal-title">Process Return</h3>
-            <p><span data-en="Transaction ID:" data-ur="لین دین ID:">Transaction ID:</span> <span
-                    id="return-transaction-id"></span></p>
-            <p><span data-en="Customer/Supplier:" data-ur="صارف/سپلائر:">Customer/Supplier:</span> <span
-                    id="return-entity-name"></span></p>
-            <p><span data-en="Original Amount:" data-ur="اصل رقم:">Original Amount:</span> <span
-                    id="return-original-amount"></span></p>
-            <h4 data-en="Items to Return" data-ur="واپس کرنے کے آئٹمز">Items to Return</h4>
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th data-en="Product" data-ur="پروڈکٹ">Product</th>
-                        <th data-en="Max Qty" data-ur="زیادہ سے زیادہ مقدار">Max Qty</th>
-                        <th data-en="Return Qty" data-ur="واپس کی مقدار">Return Qty</th>
-                        <th data-en="Price" data-ur="قیمت">Price</th>
-                    </tr>
-                </thead>
-                <tbody id="return-items-table-body"></tbody>
-            </table>
-            <div class="form-group" style="margin-top: 15px;">
-                <label for="return-refund-amount" data-en="Refund/Credit Amount"
-                    data-ur="رقم کی واپسی/کریڈٹ">Refund/Credit Amount</label>
-                <input type="number" id="return-refund-amount" class="ledger-input" step="0.01" min="0" readonly>
-            </div>
-            <div class="form-group">
-                <label for="return-notes" data-en="Return Notes (Optional)" data-ur="واپسی کے نوٹس (اختیاری)">Return
+<p><strong><span data-en="Total Amount:" data-ur="کل رقم:">Total Amount:</span></strong> <span id="detail-total-amount"></span></p>
+<p><strong><span data-en="Payment Status:" data-ur="ادائیگی کی حیثیت:">Payment Status:</span></strong>
+<span id="detail-payment-status"></span>
+</p>
+<p id="detail-amount-paid-row" style="display: none;"><strong><span data-en="Amount Paid:" data-ur="ادا شدہ رقم:">Amount Paid:</span></strong> <span id="detail-amount-paid"></span>
+</p>
+<h4 data-en="Items" data-ur="آئٹمز" style="margin-top: 20px;">Items</h4>
+<div style="overflow-x: auto;">
+<table class="data-table">
+<thead>
+<tr>
+<th data-en="Product" data-ur="پروڈکٹ">Product</th>
+<th data-en="Quantity" data-ur="مقدار">Quantity</th>
+<th data-en="Unit Price" data-ur="فی یونٹ قیمت">Unit Price</th>
+<th data-en="Item Total" data-ur="آئٹم کل">Item Total</th>
+</tr>
+</thead>
+<tbody id="detail-items-table-body"></tbody>
+</table>
+</div>
+</div>
+<div style="text-align: right; margin-top: 20px;">
+<button class="btn btn-info no-print" data-en="Print Bill" data-ur="بل پرنٹ کریں" id="print-bill-btn">Print Bill</button>
+<button class="btn btn-danger no-print" data-en="Delete Transaction" data-ur="لین دین حذف کریں" id="delete-sale-purchase-btn">Delete Transaction</button>
+<button class="btn btn-warning no-print" data-en="Process Return" data-ur="واپسی پروسیس کریں" id="process-return-btn" style="display: none;">Process Return</button>
+</div>
+</div>
+</div>
+<div class="modal" id="return-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('return-modal')">×</span>
+<h3 id="return-modal-title">Process Return</h3>
+<p><span data-en="Transaction ID:" data-ur="لین دین ID:">Transaction ID:</span> <span id="return-transaction-id"></span></p>
+<p><span data-en="Customer/Supplier:" data-ur="صارف/سپلائر:">Customer/Supplier:</span> <span id="return-entity-name"></span></p>
+<p><span data-en="Original Amount:" data-ur="اصل رقم:">Original Amount:</span> <span id="return-original-amount"></span></p>
+<h4 data-en="Items to Return" data-ur="واپس کرنے کے آئٹمز">Items to Return</h4>
+<table class="data-table">
+<thead>
+<tr>
+<th data-en="Product" data-ur="پروڈکٹ">Product</th>
+<th data-en="Max Qty" data-ur="زیادہ سے زیادہ مقدار">Max Qty</th>
+<th data-en="Return Qty" data-ur="واپس کی مقدار">Return Qty</th>
+<th data-en="Price" data-ur="قیمت">Price</th>
+</tr>
+</thead>
+<tbody id="return-items-table-body"></tbody>
+</table>
+<div class="form-group" style="margin-top: 15px;">
+<label data-en="Refund/Credit Amount" data-ur="رقم کی واپسی/کریڈٹ" for="return-refund-amount">Refund/Credit Amount</label>
+<input class="ledger-input" id="return-refund-amount" min="0" readonly="" step="0.01" type="number"/>
+</div>
+<div class="form-group">
+<label data-en="Return Notes (Optional)" data-ur="واپسی کے نوٹس (اختیاری)" for="return-notes">Return
                     Notes</label>
-                <textarea id="return-notes" class="ledger-textarea"></textarea>
-            </div>
-            <button type="button" id="confirm-return-btn" class="btn btn-success" data-en="Confirm Return"
-                data-ur="واپسی کی تصدیق کریں">Confirm Return</button>
-        </div>
-    </div>
-    <div id="alert-modal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal('alert-modal')">&times;</span>
-            <h4 id="alert-title">Alert</h4>
-            <p id="alert-message" style="margin: 15px 0;"></p>
-            <div id="alert-buttons" style="text-align: right;">
-                <button id="alert-ok-btn" class="btn btn-primary" onclick="closeModal('alert-modal')">OK</button>
-                <button id="alert-confirm-btn" class="btn btn-danger" style="display: none;">Confirm</button>
-                <button id="alert-cancel-btn" class="btn btn-secondary" style="display: none;"
-                    onclick="closeModal('alert-modal')">Cancel</button>
-            </div>
-        </div>
-    </div>
-    <script>
+<textarea class="ledger-textarea" id="return-notes"></textarea>
+</div>
+<button class="btn btn-success" data-en="Confirm Return" data-ur="واپسی کی تصدیق کریں" id="confirm-return-btn" type="button">Confirm Return</button>
+</div>
+</div>
+<div class="modal" id="alert-modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal('alert-modal')">×</span>
+<h4 id="alert-title">Alert</h4>
+<p id="alert-message" style="margin: 15px 0;"></p>
+<div id="alert-buttons" style="text-align: right;">
+<button class="btn btn-primary" id="alert-ok-btn" onclick="closeModal('alert-modal')">OK</button>
+<button class="btn btn-danger" id="alert-confirm-btn" style="display: none;">Confirm</button>
+<button class="btn btn-secondary" id="alert-cancel-btn" onclick="closeModal('alert-modal')" style="display: none;">Cancel</button>
+</div>
+</div>
+</div>
+<script>
         const DB_NAME = 'CompleteShopDB';
         const DB_VERSION = 4;
         const STORES = {
@@ -3647,11 +3571,9 @@
             }
         });
     </script>
-
-    <div id="pos-iframe-modal" class="pos-iframe-modal">
-        <span id="pos-iframe-close-btn" class="pos-iframe-close">×</span>
-        <iframe id="pos-iframe" src=""></iframe>
-    </div>
-</body>
-
+<div class="pos-iframe-modal" id="pos-iframe-modal">
+<span class="pos-iframe-close" id="pos-iframe-close-btn">×</span>
+<iframe id="pos-iframe" src=""></iframe>
+</div>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

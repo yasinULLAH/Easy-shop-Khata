@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
 
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Easy Sells - Quick POS</title>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Easy Sells - Quick POS</title>
+<style>
         :root {
             --primary-color: #006400;
             --secondary-color: #f4f4f4;
@@ -234,21 +234,18 @@
             background-color: var(--secondary-color);
         }
     </style>
-</head>
-
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-    <div class="container">
-        <div id="product-grid"></div>
-        <div id="history-panel">
-            <h2>Recent Transactions</h2>
-            <div id="history-list"></div>
-        </div>
-    </div>
-
-    <div id="toast-notification"></div>
-    <div id="customer-context-menu" class="context-menu"></div>
-
-    <script>
+<div class="container">
+<div id="product-grid"></div>
+<div id="history-panel">
+<h2>Recent Transactions</h2>
+<div id="history-list"></div>
+</div>
+</div>
+<div id="toast-notification"></div>
+<div class="context-menu" id="customer-context-menu"></div>
+<script>
         const DB_NAME = 'CompleteShopDB';
         const DB_VERSION = 4;
         const STORES = {
@@ -492,6 +489,5 @@
             }
         });
     </script>
-</body>
-
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

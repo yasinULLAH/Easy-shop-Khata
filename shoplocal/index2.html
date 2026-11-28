@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+
+<html dir="rtl" lang="ur">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>رسید سسٹم</title>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>رسید سسٹم</title>
+<style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap');
 
         :root {
@@ -485,123 +486,105 @@
         }
 
     </style>
-</head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-    <header style="text-align: center; margin-bottom: 10px;" class="no-print">
-        <h1>رسید مینجمنٹ سسٹم</h1>
-    </header>
-
-    <div class="container">
-        <div class="tab-container no-print">
-            <button class="tab-button active" onclick="openTab(event, 'receiptTab')">نئی رسید</button>
-            <button class="tab-button" onclick="openTab(event, 'customersTab')">کسٹمرز</button>
-            <button class="tab-button" onclick="openTab(event, 'productsTab')">پروڈکٹس</button>
-             <button class="tab-button" onclick="openTab(event, 'khataTab')">کھاتہ دیکھیں</button>
-            <button class="tab-button" onclick="openTab(event, 'settingsTab')">سیٹنگز</button>
-        </div>
-
-        <!-- Receipt Creation Tab -->
-        <div id="receiptTab" class="tab-content active">
-            <h2>نئی رسید بنائیں / لوڈ کریں</h2>
-            <form id="receiptCreationForm">
-                <div class="form-grid">
-                    <label for="receiptCustomer">کسٹمر (بل بنام):</label>
-                    <select id="receiptCustomer" name="receiptCustomer" required onchange="handleCustomerSelectionForReceipt()">
-                        <option value="">کسٹمر منتخب کریں...</option>
-                        <option value="new">نیا کسٹمر شامل کریں...</option>
-                    </select>
-
-                    <label for="receiptNumber">رسید نمبر:</label>
-                    <input type="text" id="receiptNumber" name="receiptNumber" readonly>
-
-                    <label for="receiptDate">تاریخ:</label>
-                    <input type="date" id="receiptDate" name="receiptDate" required>
-
-                    <label for="loadReceiptNumber">رسید لوڈ کریں (نمبر):</label>
-                    <div style="display: flex; gap: 5px;">
-                        <input type="number" id="loadReceiptNumber" placeholder="لوڈ کرنے کیلئے نمبر درج کریں">
-                        <button type="button" onclick="loadReceipt()">لوڈ کریں</button>
-                        <button type="button" onclick="clearReceiptForm()">نئی رسید</button>
-                    </div>
-                </div>
-
-                <hr style="margin: 20px 0;">
-
-                <h3>اشیاء</h3>
-                <table class="data-table" id="receiptItemsTable"> <!-- Use data-table style for consistency in UI -->
-                    <thead>
-                        <tr>
-                            <th style="width: 10%;">تعداد</th>
-                            <th style="width: 45%;">تفصیل</th>
-                            <th style="width: 15%;">نرخ</th>
-                            <th style="width: 20%;">روپے</th>
-                            <th class="actions-column no-print" style="width: 10%;">عمل</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Item rows will be added here dynamically -->
-                    </tbody>
-                </table>
-                 <button type="button" onclick="addReceiptItemRow()" class="no-print" style="margin-bottom: 15px;">+ آئٹم شامل کریں</button>
-
-                <hr style="margin: 20px 0;">
-
-                <!-- Keep these fields for calculation and data storage, but they won't show in the specific image-matched preview -->
-                <div class="form-grid" style="max-width: 400px; margin-right: auto; margin-left: 0;">
-                     <label>کل رقم (بغیر رعایت):</label>
-                     <input type="text" id="receiptTotal" readonly style="font-weight: bold; background-color: #eee;">
-
-                     <label for="receiptDiscount">رعایت (Discount):</label>
-                     <input type="number" id="receiptDiscount" name="receiptDiscount" value="0" min="0" oninput="calculateTotals()">
-
-                     <label>قابلِ ادا رقم:</label>
-                     <input type="text" id="receiptGrandTotal" readonly style="font-weight: bold; background-color: #eee;">
-
-                     <label for="receiptAmountPaid">ادا شدہ رقم:</label>
-                     <input type="number" id="receiptAmountPaid" name="receiptAmountPaid" value="0" min="0" required oninput="calculateTotals()">
-
-                     <label>بقایا:</label>
-                     <input type="text" id="receiptBalance" readonly style="font-weight: bold; background-color: #eee; color: red;">
-                </div>
-
-                <div class="action-buttons no-print">
-                    <button type="button" onclick="saveReceipt()">رسید محفوظ کریں</button>
-                    <button type="button" onclick="generateReceiptPreview()">پیش منظر دیکھیں</button>
-                </div>
-            </form>
-
-             <!-- Receipt Preview Area - Styled to match the image -->
-             <div id="receipt-preview-area">
-                 <div id="receipt-content">
-                     <div class="receipt-header">
-                         <!-- Logo removed as per image -->
-                         <h2 id="previewShopName">بہاولپور ووڈ ورکس</h2>
-                         <div class="shop-contact-bar">
-                             <p id="previewShopAddress"></p> <span style="margin: 0 10px;">|</span> <p id="previewShopPhone"></p>
-                         </div>
-                     </div>
-
-                     <div class="receipt-meta-info">
-                          <div class="meta-date"><span>تاریخ:</span> <span id="previewDate"></span></div>
-                          <div class="meta-number"><span>نمبر:</span> <span id="previewReceiptNumber"></span></div>
-                          <div class="meta-bill-to"><span>بل بنام:</span> <span id="previewCustomerName"></span></div>
-                     </div>
-
-                     <!-- Customer details box removed as per image -->
-
-                     <div class="receipt-table-container">
-                         <table class="receipt-table" id="previewItemsTable">
-                             <thead>
-                                 <tr>
-                                     <th class="col-qty">تعداد</th>
-                                     <th class="col-desc">تفصیل</th>
-                                     <th class="col-rate">نرخ</th>
-                                     <th class="col-amount">روپے</th>
-                                 </tr>
-                             </thead>
-                             <tbody>
-                                 <!-- Preview items here -->
-                                 <!-- Example Row Structure:
+<header class="no-print" style="text-align: center; margin-bottom: 10px;">
+<h1>رسید مینجمنٹ سسٹم</h1>
+</header>
+<div class="container">
+<div class="tab-container no-print">
+<button class="tab-button active" onclick="openTab(event, 'receiptTab')">نئی رسید</button>
+<button class="tab-button" onclick="openTab(event, 'customersTab')">کسٹمرز</button>
+<button class="tab-button" onclick="openTab(event, 'productsTab')">پروڈکٹس</button>
+<button class="tab-button" onclick="openTab(event, 'khataTab')">کھاتہ دیکھیں</button>
+<button class="tab-button" onclick="openTab(event, 'settingsTab')">سیٹنگز</button>
+</div>
+<!-- Receipt Creation Tab -->
+<div class="tab-content active" id="receiptTab">
+<h2>نئی رسید بنائیں / لوڈ کریں</h2>
+<form id="receiptCreationForm">
+<div class="form-grid">
+<label for="receiptCustomer">کسٹمر (بل بنام):</label>
+<select id="receiptCustomer" name="receiptCustomer" onchange="handleCustomerSelectionForReceipt()" required="">
+<option value="">کسٹمر منتخب کریں...</option>
+<option value="new">نیا کسٹمر شامل کریں...</option>
+</select>
+<label for="receiptNumber">رسید نمبر:</label>
+<input id="receiptNumber" name="receiptNumber" readonly="" type="text"/>
+<label for="receiptDate">تاریخ:</label>
+<input id="receiptDate" name="receiptDate" required="" type="date"/>
+<label for="loadReceiptNumber">رسید لوڈ کریں (نمبر):</label>
+<div style="display: flex; gap: 5px;">
+<input id="loadReceiptNumber" placeholder="لوڈ کرنے کیلئے نمبر درج کریں" type="number"/>
+<button onclick="loadReceipt()" type="button">لوڈ کریں</button>
+<button onclick="clearReceiptForm()" type="button">نئی رسید</button>
+</div>
+</div>
+<hr style="margin: 20px 0;"/>
+<h3>اشیاء</h3>
+<table class="data-table" id="receiptItemsTable"> <!-- Use data-table style for consistency in UI -->
+<thead>
+<tr>
+<th style="width: 10%;">تعداد</th>
+<th style="width: 45%;">تفصیل</th>
+<th style="width: 15%;">نرخ</th>
+<th style="width: 20%;">روپے</th>
+<th class="actions-column no-print" style="width: 10%;">عمل</th>
+</tr>
+</thead>
+<tbody>
+<!-- Item rows will be added here dynamically -->
+</tbody>
+</table>
+<button class="no-print" onclick="addReceiptItemRow()" style="margin-bottom: 15px;" type="button">+ آئٹم شامل کریں</button>
+<hr style="margin: 20px 0;"/>
+<!-- Keep these fields for calculation and data storage, but they won't show in the specific image-matched preview -->
+<div class="form-grid" style="max-width: 400px; margin-right: auto; margin-left: 0;">
+<label>کل رقم (بغیر رعایت):</label>
+<input id="receiptTotal" readonly="" style="font-weight: bold; background-color: #eee;" type="text"/>
+<label for="receiptDiscount">رعایت (Discount):</label>
+<input id="receiptDiscount" min="0" name="receiptDiscount" oninput="calculateTotals()" type="number" value="0"/>
+<label>قابلِ ادا رقم:</label>
+<input id="receiptGrandTotal" readonly="" style="font-weight: bold; background-color: #eee;" type="text"/>
+<label for="receiptAmountPaid">ادا شدہ رقم:</label>
+<input id="receiptAmountPaid" min="0" name="receiptAmountPaid" oninput="calculateTotals()" required="" type="number" value="0"/>
+<label>بقایا:</label>
+<input id="receiptBalance" readonly="" style="font-weight: bold; background-color: #eee; color: red;" type="text"/>
+</div>
+<div class="action-buttons no-print">
+<button onclick="saveReceipt()" type="button">رسید محفوظ کریں</button>
+<button onclick="generateReceiptPreview()" type="button">پیش منظر دیکھیں</button>
+</div>
+</form>
+<!-- Receipt Preview Area - Styled to match the image -->
+<div id="receipt-preview-area">
+<div id="receipt-content">
+<div class="receipt-header">
+<!-- Logo removed as per image -->
+<h2 id="previewShopName">بہاولپور ووڈ ورکس</h2>
+<div class="shop-contact-bar">
+<p id="previewShopAddress"></p> <span style="margin: 0 10px;">|</span> <p id="previewShopPhone"></p>
+</div>
+</div>
+<div class="receipt-meta-info">
+<div class="meta-date"><span>تاریخ:</span> <span id="previewDate"></span></div>
+<div class="meta-number"><span>نمبر:</span> <span id="previewReceiptNumber"></span></div>
+<div class="meta-bill-to"><span>بل بنام:</span> <span id="previewCustomerName"></span></div>
+</div>
+<!-- Customer details box removed as per image -->
+<div class="receipt-table-container">
+<table class="receipt-table" id="previewItemsTable">
+<thead>
+<tr>
+<th class="col-qty">تعداد</th>
+<th class="col-desc">تفصیل</th>
+<th class="col-rate">نرخ</th>
+<th class="col-amount">روپے</th>
+</tr>
+</thead>
+<tbody>
+<!-- Preview items here -->
+<!-- Example Row Structure:
                                  <tr>
                                      <td>1</td>
                                      <td class="item-description">آئٹم کا نام یہاں آئے گا</td>
@@ -609,184 +592,168 @@
                                      <td>1500.00</td>
                                  </tr>
                                  -->
-                             </tbody>
-                             <tfoot>
-                                 <tr>
-                                      <!-- Span label across first 3 cols, value in last -->
-                                      <td colspan="3" class="total-label">ٹوٹل:</td>
-                                      <td class="total-value" id="previewTotal">0.00</td>
-                                 </tr>
-                             </tfoot>
-                         </table>
-                     </div>
-
-                     <!-- Original totals grid removed as per image -->
-
-                     <div class="receipt-footer">
-                          <span class="signature-line">دستخط</span>
-                     </div>
-                 </div>
-                 <div class="action-buttons no-print" id="printButtonContainer" style="text-align: center; margin-top: 20px;">
-                      <button type="button" onclick="window.print()" class="print-only">پرنٹ کریں / PDF بنائیں</button>
-                      <button type="button" onclick="hideReceiptPreview()">پیش منظر بند کریں</button>
-                 </div>
-             </div>
-
-        </div>
-
-        <!-- Customers Tab -->
-        <div id="customersTab" class="tab-content">
-            <h2>کسٹمر مینجمنٹ</h2>
-            <form id="customerForm">
-                <input type="hidden" id="customerId">
-                 <div class="form-grid-three">
-                    <div>
-                        <label for="customerName">نام:</label>
-                        <input type="text" id="customerName" required>
-                    </div>
-                    <div>
-                        <label for="customerPhone">فون نمبر:</label>
-                        <input type="tel" id="customerPhone">
-                    </div>
-                    <div>
-                        <label for="customerAddress">پتہ:</label>
-                        <input type="text" id="customerAddress">
-                    </div>
-                 </div>
-                <div class="action-buttons">
-                    <button type="button" onclick="saveCustomer()">محفوظ کریں</button>
-                    <button type="button" onclick="clearCustomerForm()">صاف کریں</button>
-                </div>
-            </form>
-            <hr style="margin: 25px 0;">
-            <h3>کسٹمرز کی فہرست</h3>
-             <input type="text" id="customerSearch" onkeyup="filterCustomers()" placeholder="کسٹمر تلاش کریں (نام یا فون)" style="margin-bottom: 10px; max-width: 300px;">
-            <table class="data-table" id="customersTable">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>نام</th>
-                        <th>فون نمبر</th>
-                        <th>پتہ</th>
-                        <th>کل بقایا</th>
-                        <th class="action-cell">عمل</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Customer rows will be added here -->
-                </tbody>
-            </table>
-        </div>
-
-        <!-- Products Tab -->
-        <div id="productsTab" class="tab-content">
-            <h2>پروڈکٹ مینجمنٹ</h2>
-            <form id="productForm">
-                <input type="hidden" id="productId">
-                 <div class="form-grid-three">
-                     <div>
-                         <label for="productDescription">تفصیل:</label>
-                         <input type="text" id="productDescription" required>
-                     </div>
-                    <div>
-                         <label for="productRate">نرخ (Rate):</label>
-                         <input type="number" id="productRate" required min="0" step="0.01">
-                     </div>
-                </div>
-                <div class="action-buttons">
-                    <button type="button" onclick="saveProduct()">محفوظ کریں</button>
-                     <button type="button" onclick="clearProductForm()">صاف کریں</button>
-                </div>
-            </form>
-            <hr style="margin: 25px 0;">
-            <h3>پروڈکٹس کی فہرست</h3>
-            <input type="text" id="productSearch" onkeyup="filterProducts()" placeholder="پروڈکٹ تلاش کریں (تفصیل)" style="margin-bottom: 10px; max-width: 300px;">
-            <table class="data-table" id="productsTable">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>تفصیل</th>
-                        <th>نرخ</th>
-                        <th class="action-cell">عمل</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Product rows will be added here -->
-                </tbody>
-            </table>
-        </div>
-
-         <!-- Khata Tab -->
-         <div id="khataTab" class="tab-content">
-             <h2>کسٹمر کھاتہ</h2>
-             <div class="form-grid">
-                  <label for="khataCustomerSelect">کسٹمر منتخب کریں:</label>
-                  <select id="khataCustomerSelect" onchange="loadKhata()">
-                      <option value="">-- کسٹمر منتخب کریں --</option>
-                  </select>
-             </div>
-
-             <div id="khataDetails" style="display: none;">
-                 <div class="khata-summary">
-                    <h3 id="khataCustomerName"></h3>
-                    <p>کل بقایا رقم: <strong id="khataTotalBalance" style="color: red;">0.00</strong></p>
-                    </div>
-                 <hr style="margin: 20px 0;">
-                 <h3>ٹرانزیکشنز</h3>
-                 <table class="data-table" id="khataTable">
-                     <thead>
-                         <tr>
-                             <th>تاریخ</th>
-                             <th>تفصیل (رسید #)</th>
-                             <th>رقم (Debit)</th>
-                             <th>وصول شدہ (Credit)</th>
-                             <th>بقایا</th>
-                         </tr>
-                     </thead>
-                     <tbody>
-                         <!-- Khata entries will be added here -->
-                     </tbody>
-                 </table>
-             </div>
-         </div>
-
-
-        <!-- Settings Tab -->
-        <div id="settingsTab" class="tab-content">
-            <h2>شاپ سیٹنگز</h2>
-            <form id="settingsForm" class="form-grid">
-                <label for="shopName">شاپ کا نام:</label>
-                <input type="text" id="shopName" required placeholder="مثال: بہاولپور ووڈ ورکس">
-
-                <label for="shopAddress">پتہ:</label>
-                <textarea id="shopAddress" rows="2" placeholder="مثال: F-11/1, مین سروس گولڑہ روڈ..."></textarea>
-
-                <label for="shopPhone">فون/سیل نمبر:</label>
-                <input type="tel" id="shopPhone" placeholder="مثال: 0343-5154855">
-
-                <label for="shopLogo">لوگو:</label>
-                 <div>
-                     <input type="file" id="shopLogo" accept="image/*" onchange="previewLogo(event)">
-                     <img id="shopLogoPreview" src="#" alt="Logo Preview" style="display: none;">
-                     <small>(اختیاری، موجودہ رسید ڈیزائن میں استعمال نہیں ہوگا)</small>
-                 </div>
-
-                 <label for="nextReceiptNumber">اگلا رسید نمبر:</label>
-                 <input type="number" id="nextReceiptNumber" min="1" value="1">
-
-            </form>
-             <div class="action-buttons">
-                    <button type="button" onclick="saveSettings()">سیٹنگز محفوظ کریں</button>
-             </div>
-        </div>
-    </div>
-
-    <footer style="text-align: center; margin-top: 20px; font-size: 0.8em; color: #555;" class="no-print">
-        <p> بنایا گیا بذریعہ Perplexity</p>
-        <p id="currentDateTime"></p>
-    </footer>
-
-    <script>
+</tbody>
+<tfoot>
+<tr>
+<!-- Span label across first 3 cols, value in last -->
+<td class="total-label" colspan="3">ٹوٹل:</td>
+<td class="total-value" id="previewTotal">0.00</td>
+</tr>
+</tfoot>
+</table>
+</div>
+<!-- Original totals grid removed as per image -->
+<div class="receipt-footer">
+<span class="signature-line">دستخط</span>
+</div>
+</div>
+<div class="action-buttons no-print" id="printButtonContainer" style="text-align: center; margin-top: 20px;">
+<button class="print-only" onclick="window.print()" type="button">پرنٹ کریں / PDF بنائیں</button>
+<button onclick="hideReceiptPreview()" type="button">پیش منظر بند کریں</button>
+</div>
+</div>
+</div>
+<!-- Customers Tab -->
+<div class="tab-content" id="customersTab">
+<h2>کسٹمر مینجمنٹ</h2>
+<form id="customerForm">
+<input id="customerId" type="hidden"/>
+<div class="form-grid-three">
+<div>
+<label for="customerName">نام:</label>
+<input id="customerName" required="" type="text"/>
+</div>
+<div>
+<label for="customerPhone">فون نمبر:</label>
+<input id="customerPhone" type="tel"/>
+</div>
+<div>
+<label for="customerAddress">پتہ:</label>
+<input id="customerAddress" type="text"/>
+</div>
+</div>
+<div class="action-buttons">
+<button onclick="saveCustomer()" type="button">محفوظ کریں</button>
+<button onclick="clearCustomerForm()" type="button">صاف کریں</button>
+</div>
+</form>
+<hr style="margin: 25px 0;"/>
+<h3>کسٹمرز کی فہرست</h3>
+<input id="customerSearch" onkeyup="filterCustomers()" placeholder="کسٹمر تلاش کریں (نام یا فون)" style="margin-bottom: 10px; max-width: 300px;" type="text"/>
+<table class="data-table" id="customersTable">
+<thead>
+<tr>
+<th>ID</th>
+<th>نام</th>
+<th>فون نمبر</th>
+<th>پتہ</th>
+<th>کل بقایا</th>
+<th class="action-cell">عمل</th>
+</tr>
+</thead>
+<tbody>
+<!-- Customer rows will be added here -->
+</tbody>
+</table>
+</div>
+<!-- Products Tab -->
+<div class="tab-content" id="productsTab">
+<h2>پروڈکٹ مینجمنٹ</h2>
+<form id="productForm">
+<input id="productId" type="hidden"/>
+<div class="form-grid-three">
+<div>
+<label for="productDescription">تفصیل:</label>
+<input id="productDescription" required="" type="text"/>
+</div>
+<div>
+<label for="productRate">نرخ (Rate):</label>
+<input id="productRate" min="0" required="" step="0.01" type="number"/>
+</div>
+</div>
+<div class="action-buttons">
+<button onclick="saveProduct()" type="button">محفوظ کریں</button>
+<button onclick="clearProductForm()" type="button">صاف کریں</button>
+</div>
+</form>
+<hr style="margin: 25px 0;"/>
+<h3>پروڈکٹس کی فہرست</h3>
+<input id="productSearch" onkeyup="filterProducts()" placeholder="پروڈکٹ تلاش کریں (تفصیل)" style="margin-bottom: 10px; max-width: 300px;" type="text"/>
+<table class="data-table" id="productsTable">
+<thead>
+<tr>
+<th>ID</th>
+<th>تفصیل</th>
+<th>نرخ</th>
+<th class="action-cell">عمل</th>
+</tr>
+</thead>
+<tbody>
+<!-- Product rows will be added here -->
+</tbody>
+</table>
+</div>
+<!-- Khata Tab -->
+<div class="tab-content" id="khataTab">
+<h2>کسٹمر کھاتہ</h2>
+<div class="form-grid">
+<label for="khataCustomerSelect">کسٹمر منتخب کریں:</label>
+<select id="khataCustomerSelect" onchange="loadKhata()">
+<option value="">-- کسٹمر منتخب کریں --</option>
+</select>
+</div>
+<div id="khataDetails" style="display: none;">
+<div class="khata-summary">
+<h3 id="khataCustomerName"></h3>
+<p>کل بقایا رقم: <strong id="khataTotalBalance" style="color: red;">0.00</strong></p>
+</div>
+<hr style="margin: 20px 0;"/>
+<h3>ٹرانزیکشنز</h3>
+<table class="data-table" id="khataTable">
+<thead>
+<tr>
+<th>تاریخ</th>
+<th>تفصیل (رسید #)</th>
+<th>رقم (Debit)</th>
+<th>وصول شدہ (Credit)</th>
+<th>بقایا</th>
+</tr>
+</thead>
+<tbody>
+<!-- Khata entries will be added here -->
+</tbody>
+</table>
+</div>
+</div>
+<!-- Settings Tab -->
+<div class="tab-content" id="settingsTab">
+<h2>شاپ سیٹنگز</h2>
+<form class="form-grid" id="settingsForm">
+<label for="shopName">شاپ کا نام:</label>
+<input id="shopName" placeholder="مثال: بہاولپور ووڈ ورکس" required="" type="text"/>
+<label for="shopAddress">پتہ:</label>
+<textarea id="shopAddress" placeholder="مثال: F-11/1, مین سروس گولڑہ روڈ..." rows="2"></textarea>
+<label for="shopPhone">فون/سیل نمبر:</label>
+<input id="shopPhone" placeholder="مثال: 0343-5154855" type="tel"/>
+<label for="shopLogo">لوگو:</label>
+<div>
+<input accept="image/*" id="shopLogo" onchange="previewLogo(event)" type="file"/>
+<img alt="Logo Preview" id="shopLogoPreview" src="#" style="display: none;"/>
+<small>(اختیاری، موجودہ رسید ڈیزائن میں استعمال نہیں ہوگا)</small>
+</div>
+<label for="nextReceiptNumber">اگلا رسید نمبر:</label>
+<input id="nextReceiptNumber" min="1" type="number" value="1"/>
+</form>
+<div class="action-buttons">
+<button onclick="saveSettings()" type="button">سیٹنگز محفوظ کریں</button>
+</div>
+</div>
+</div>
+<footer class="no-print" style="text-align: center; margin-top: 20px; font-size: 0.8em; color: #555;">
+<p> بنایا گیا بذریعہ Perplexity</p>
+<p id="currentDateTime"></p>
+</footer>
+<script>
         let db;
         const DB_NAME = "UrduReceiptAppDB_v2"; // Increment DB name slightly if schema changes significantly, though not strictly needed here
         const DB_VERSION = 1; // Keep version unless object stores change structure
@@ -1900,6 +1867,5 @@
         });
 
     </script>
-
-</body>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>
